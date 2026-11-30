@@ -43,7 +43,7 @@ The SEO Management form lets you pick any page, post or other public content typ
 
 = Does it work with Yoast SEO or Rank Math? =
 
-It has not been tested next to other SEO plugins yet. Use only one SEO plugin at a time so that titles and descriptions are not printed twice.
+When another SEO plugin is active (Yoast SEO, Rank Math, All in One SEO, SEOPress, The SEO Framework or SmartCrawl), Site Owner SEO stops printing titles, descriptions and canonical addresses on your live pages, so nothing appears twice, and shows a notice on its own pages. Turn the other plugin off if you want Site Owner SEO to control the live pages. Developers can override this with the `sos_output_enabled` filter.
 
 = Why does the H1 card say some pages could not be read? =
 
@@ -62,6 +62,7 @@ No. This version focuses on titles, descriptions, canonical addresses and headin
 = 0.3.0 =
 * New: H1 check with a "Check again now" button.
 * New: Arabic translation.
+* New: detects other SEO plugins and stops printing on live pages so nothing is doubled.
 * New: the score now includes the H1 check.
 * Fixed: the theme could print a second meta description next to the saved one.
 * Improved: safer cleanup when the plugin is deleted, and the dashboard reports why a page could not be read.

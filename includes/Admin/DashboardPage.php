@@ -11,6 +11,7 @@ namespace SiteOwnerSEO\Admin;
 
 use SiteOwnerSEO\Checks\CanonicalCheck;
 use SiteOwnerSEO\Checks\H1Check;
+use SiteOwnerSEO\Compatibility;
 use SiteOwnerSEO\Checks\MetaDescriptionCheck;
 use SiteOwnerSEO\Checks\Score;
 use SiteOwnerSEO\Checks\TitleCheck;
@@ -46,6 +47,7 @@ final class DashboardPage {
 		?>
 		<div class="wrap sos-wrap">
 			<h1><?php esc_html_e( 'SEO Insights', 'site-owner-seo' ); ?></h1>
+			<?php Compatibility::render_notice(); ?>
 			<div class="sos-card">
 				<h2><?php esc_html_e( 'Your SEO score', 'site-owner-seo' ); ?></h2>
 				<?php $this->render_score( $summary ); ?>

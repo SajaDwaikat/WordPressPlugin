@@ -9,6 +9,7 @@ declare( strict_types=1 );
 
 namespace SiteOwnerSEO\Admin;
 
+use SiteOwnerSEO\Compatibility;
 use SiteOwnerSEO\PostTypes;
 use SiteOwnerSEO\SeoFields;
 
@@ -255,6 +256,7 @@ final class FormPage {
 		?>
 		<div class="wrap sos-wrap">
 			<h1><?php esc_html_e( 'SEO Management', 'site-owner-seo' ); ?></h1>
+			<?php Compatibility::render_notice(); ?>
 			<?php $this->render_notice( $message ); ?>
 
 			<div class="sos-card">

@@ -8,370 +8,370 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: site-owner-seo\n"
 
-#: includes/Admin/DashboardPage.php:33 includes/Admin/FormPage.php:51
+#: includes/Admin/DashboardPage.php:34 includes/Admin/FormPage.php:52
 #: includes/Admin/SettingsPage.php:57
 msgid "You do not have permission to open this page."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:48 includes/Admin/Menu.php:64
+#: includes/Admin/DashboardPage.php:49 includes/Admin/Menu.php:64
 #: includes/Admin/Menu.php:65 includes/Admin/Menu.php:76
 msgid "SEO Insights"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:50
+#: includes/Admin/DashboardPage.php:52
 msgid "Your SEO score"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:55
+#: includes/Admin/DashboardPage.php:57
 msgid "Meta descriptions"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:60
+#: includes/Admin/DashboardPage.php:62
 msgid "Page titles"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:65
+#: includes/Admin/DashboardPage.php:67
 msgid "Canonical addresses"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:70
+#: includes/Admin/DashboardPage.php:72
 msgid "Main heading (H1)"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:100 includes/Admin/DashboardPage.php:145
-#: includes/Admin/DashboardPage.php:221 includes/Admin/DashboardPage.php:268
+#: includes/Admin/DashboardPage.php:102 includes/Admin/DashboardPage.php:147
+#: includes/Admin/DashboardPage.php:223 includes/Admin/DashboardPage.php:270
 msgid "No published pages or posts were found."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:105
+#: includes/Admin/DashboardPage.php:107
 msgid "No description"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:106 includes/Admin/DashboardPage.php:151
+#: includes/Admin/DashboardPage.php:108 includes/Admin/DashboardPage.php:153
 msgid "Too short"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:107 includes/Admin/DashboardPage.php:152
+#: includes/Admin/DashboardPage.php:109 includes/Admin/DashboardPage.php:154
 msgid "Too long"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:118
+#: includes/Admin/DashboardPage.php:120
 msgid "All your published pages have a good meta description."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:128
+#: includes/Admin/DashboardPage.php:130
 #, php-format
 msgid "of %s published pages need a better meta description."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:134
+#: includes/Admin/DashboardPage.php:136
 msgid "Edit description"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:150
+#: includes/Admin/DashboardPage.php:152
 msgid "No title"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:153
+#: includes/Admin/DashboardPage.php:155
 msgid "Same title as another page"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:165
+#: includes/Admin/DashboardPage.php:167
 msgid "All your published pages have a good title."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:175
+#: includes/Admin/DashboardPage.php:177
 #, php-format
 msgid "of %s published pages need a better title."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:181
+#: includes/Admin/DashboardPage.php:183
 msgid "Edit title"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:204 includes/Admin/DashboardPage.php:317
-#: includes/Admin/FormPage.php:312 includes/Admin/FormPage.php:350
+#: includes/Admin/DashboardPage.php:206 includes/Admin/DashboardPage.php:319
+#: includes/Admin/FormPage.php:314 includes/Admin/FormPage.php:352
 msgid "(no title)"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:226
+#: includes/Admin/DashboardPage.php:228
 msgid "Not a full web address"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:227
+#: includes/Admin/DashboardPage.php:229
 msgid "Points to another website"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:228
+#: includes/Admin/DashboardPage.php:230
 msgid "Uses http instead of https"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:229
+#: includes/Admin/DashboardPage.php:231
 msgid "Points to a different page"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:240
+#: includes/Admin/DashboardPage.php:242
 msgid "No canonical problems found."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:245
+#: includes/Admin/DashboardPage.php:247
 msgid ""
 "pages have a canonical address worth a look. If it is on purpose, you can "
 "leave it."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:247
+#: includes/Admin/DashboardPage.php:249
 msgid "Edit canonical"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:253
+#: includes/Admin/DashboardPage.php:255
 #, php-format
 msgid ""
 "%1$s of %2$s pages have their own canonical address. The others use the "
 "default one from WordPress."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:275
+#: includes/Admin/DashboardPage.php:277
 msgid "Check again now"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:279
+#: includes/Admin/DashboardPage.php:281
 msgid "No H1 heading"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:280
+#: includes/Admin/DashboardPage.php:282
 msgid "More than one H1 heading"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:291
+#: includes/Admin/DashboardPage.php:293
 msgid "Every page we could read has exactly one H1 heading."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:296
+#: includes/Admin/DashboardPage.php:298
 msgid ""
 "pages need a fix to their main heading. The heading comes from your theme or"
 " page content, not from this plugin."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:298
+#: includes/Admin/DashboardPage.php:300
 msgid ""
 "Open the page in the editor and make sure the page title is the only H1."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:299
+#: includes/Admin/DashboardPage.php:301
 msgid "Open page"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:306
+#: includes/Admin/DashboardPage.php:308
 #, php-format
 msgid ""
 "Read %1$s of %2$s pages. The others could not be read, or will be read on "
 "your next visit."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:318
+#: includes/Admin/DashboardPage.php:320
 msgid "Will be read on your next visit"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:332
+#: includes/Admin/DashboardPage.php:334
 msgid "Pages with no meta description"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:333
+#: includes/Admin/DashboardPage.php:335
 msgid "Pages with a meta description that is too short"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:334
+#: includes/Admin/DashboardPage.php:336
 msgid "Pages with a meta description that is too long"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:335
+#: includes/Admin/DashboardPage.php:337
 msgid "Pages with no title"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:336
+#: includes/Admin/DashboardPage.php:338
 msgid "Pages with a title that is too short"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:337
+#: includes/Admin/DashboardPage.php:339
 msgid "Pages with a title that is too long"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:338
+#: includes/Admin/DashboardPage.php:340
 msgid "Pages that share a title with another page"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:339
+#: includes/Admin/DashboardPage.php:341
 msgid "Pages whose canonical is not a full web address"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:340
+#: includes/Admin/DashboardPage.php:342
 msgid "Pages whose canonical points to another website"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:341
+#: includes/Admin/DashboardPage.php:343
 msgid "Pages whose canonical uses http instead of https"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:342
+#: includes/Admin/DashboardPage.php:344
 msgid "Pages whose canonical points to a different page"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:343
+#: includes/Admin/DashboardPage.php:345
 msgid "Pages with no H1 heading"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:344
+#: includes/Admin/DashboardPage.php:346
 msgid "Pages with more than one H1 heading"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:356
+#: includes/Admin/DashboardPage.php:358
 msgid ""
 "No published pages or posts were found, so there is nothing to score yet."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:370
+#: includes/Admin/DashboardPage.php:372
 msgid "No problems found. Your pages pass every check."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:372
+#: includes/Admin/DashboardPage.php:374
 msgid "Fix these first"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:390
+#: includes/Admin/DashboardPage.php:392
 msgid "Fix the first one"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:396
+#: includes/Admin/DashboardPage.php:398
 msgid ""
 "The score is the share of checks your pages pass: a good description, a good"
 " title, a sound canonical address and a single H1 heading for every "
 "published page. Page speed will be added later."
 msgstr ""
 
-#: includes/Admin/FormPage.php:94
+#: includes/Admin/FormPage.php:95
 #, php-format
 msgid "The page title is too long. Please keep it under %d characters."
 msgstr ""
 
-#: includes/Admin/FormPage.php:98
+#: includes/Admin/FormPage.php:99
 #, php-format
 msgid "The description is too long. Please keep it under %d characters."
 msgstr ""
 
-#: includes/Admin/FormPage.php:101
+#: includes/Admin/FormPage.php:102
 msgid "The page address cannot be empty for a page that is live."
 msgstr ""
 
-#: includes/Admin/FormPage.php:102
+#: includes/Admin/FormPage.php:103
 msgid "The page address is too long."
 msgstr ""
 
-#: includes/Admin/FormPage.php:105
+#: includes/Admin/FormPage.php:106
 msgid ""
 "The canonical address must be a full web address that starts with http:// or"
 " https://."
 msgstr ""
 
-#: includes/Admin/FormPage.php:106
+#: includes/Admin/FormPage.php:107
 msgid "The canonical address is too long."
 msgstr ""
 
-#: includes/Admin/FormPage.php:138
+#: includes/Admin/FormPage.php:139
 msgid "You are not allowed to edit this page."
 msgstr ""
 
-#: includes/Admin/FormPage.php:257 includes/Admin/Menu.php:85
+#: includes/Admin/FormPage.php:258 includes/Admin/Menu.php:85
 #: includes/Admin/Menu.php:86
 msgid "SEO Management"
 msgstr ""
 
-#: includes/Admin/FormPage.php:261
+#: includes/Admin/FormPage.php:263
 msgid "Choose a page"
 msgstr ""
 
-#: includes/Admin/FormPage.php:280
+#: includes/Admin/FormPage.php:282
 msgid "Saved. Your changes are stored for this page."
 msgstr ""
 
-#: includes/Admin/FormPage.php:281
+#: includes/Admin/FormPage.php:283
 msgid ""
 "Saved, but another page already uses that address, so a different one was "
 "chosen. Check the page address below."
 msgstr ""
 
-#: includes/Admin/FormPage.php:282
+#: includes/Admin/FormPage.php:284
 msgid ""
 "The title, description and canonical address were saved, but the page "
 "address could not be changed."
 msgstr ""
 
-#: includes/Admin/FormPage.php:283
+#: includes/Admin/FormPage.php:285
 msgid "Nothing was saved. Please fix the problems marked below."
 msgstr ""
 
-#: includes/Admin/FormPage.php:307
+#: includes/Admin/FormPage.php:309
 msgid "Page"
 msgstr ""
 
-#: includes/Admin/FormPage.php:309
+#: includes/Admin/FormPage.php:311
 msgid "Select a page…"
 msgstr ""
 
-#: includes/Admin/FormPage.php:323
+#: includes/Admin/FormPage.php:325
 msgid "Open"
 msgstr ""
 
-#: includes/Admin/FormPage.php:353
+#: includes/Admin/FormPage.php:355
 msgid "View this page"
 msgstr ""
 
-#: includes/Admin/FormPage.php:366
+#: includes/Admin/FormPage.php:368
 msgid "Page title"
 msgstr ""
 
-#: includes/Admin/FormPage.php:372
+#: includes/Admin/FormPage.php:374
 msgid ""
 "This is the title people see in Google. Leave empty to use the page's normal"
 " title."
 msgstr ""
 
-#: includes/Admin/FormPage.php:376
+#: includes/Admin/FormPage.php:378
 msgid "Meta description"
 msgstr ""
 
-#: includes/Admin/FormPage.php:382
+#: includes/Admin/FormPage.php:384
 msgid ""
 "A short summary shown under the title in Google. Leave empty to let Google "
 "choose."
 msgstr ""
 
-#: includes/Admin/FormPage.php:386
+#: includes/Admin/FormPage.php:388
 msgid "Page address (URL slug)"
 msgstr ""
 
-#: includes/Admin/FormPage.php:393
+#: includes/Admin/FormPage.php:395
 msgid ""
 "This page is live. If you change its address, visitors who use the old "
 "address are sent to the new one automatically."
 msgstr ""
 
-#: includes/Admin/FormPage.php:394
+#: includes/Admin/FormPage.php:396
 msgid ""
 "The last part of the page web address. Leave empty to let WordPress choose."
 msgstr ""
 
-#: includes/Admin/FormPage.php:398
+#: includes/Admin/FormPage.php:400
 msgid "Canonical address"
 msgstr ""
 
-#: includes/Admin/FormPage.php:404
+#: includes/Admin/FormPage.php:406
 msgid ""
 "The main web address for this page, starting with https://. Leave empty to "
 "use the page's own address."
 msgstr ""
 
-#: includes/Admin/FormPage.php:409
+#: includes/Admin/FormPage.php:411
 msgid "Save changes"
 msgstr ""
 
@@ -380,7 +380,7 @@ msgid "Dashboard"
 msgstr ""
 
 #: includes/Admin/Menu.php:94 includes/Admin/Menu.php:95
-#: includes/Admin/SettingsPage.php:67 includes/Plugin.php:59
+#: includes/Admin/SettingsPage.php:67 includes/Plugin.php:68
 msgid "Settings"
 msgstr ""
 
@@ -400,6 +400,15 @@ msgstr ""
 msgid ""
 "Leave this unticked to keep your page titles, descriptions and canonical "
 "addresses if you remove the plugin."
+msgstr ""
+
+#: includes/Compatibility.php:76
+#, php-format
+msgid ""
+"%s is active. To avoid showing your titles, descriptions and canonical "
+"addresses twice, Site Owner SEO is not printing them on your live pages. The"
+" dashboard and the form still work, but the values you save here will not "
+"appear on your site until you turn the other SEO plugin off."
 msgstr ""
 
 #: site-owner-seo.php:71

@@ -39,7 +39,16 @@ final class Plugin {
 			( new Admin\FormPage() )->register();
 			add_filter( 'plugin_action_links_' . plugin_basename( SOS_FILE ), array( self::class, 'action_links' ) );
 		} else {
-			( new Frontend\HeadOutput() )->register();
+			// Decided on init, so a theme or plugin can still use the sos_output_enabled filter.
+			// If another SEO plugin is active it keeps control of the live pages, so nothing is printed twice.
+			add_action(
+				'init',
+				static function (): void {
+					if ( Compatibility::output_enabled() ) {
+						( new Frontend\HeadOutput() )->register();
+					}
+				}
+			);
 		}
 	}
 
