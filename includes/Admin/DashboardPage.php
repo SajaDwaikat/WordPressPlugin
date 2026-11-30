@@ -11,6 +11,8 @@ namespace SiteOwnerSEO\Admin;
 
 use SiteOwnerSEO\Checks\CanonicalCheck;
 use SiteOwnerSEO\Checks\H1Check;
+use SiteOwnerSEO\Checks\ImageAltCheck;
+use SiteOwnerSEO\Checks\PageScan;
 use SiteOwnerSEO\Compatibility;
 use SiteOwnerSEO\Checks\MetaDescriptionCheck;
 use SiteOwnerSEO\Checks\Score;
@@ -42,8 +44,10 @@ final class DashboardPage {
 		$meta      = MetaDescriptionCheck::run();
 		$titles    = TitleCheck::run();
 		$canonical = CanonicalCheck::run();
-		$h1        = H1Check::run();
-		$summary   = Score::compute( $meta, $titles, $canonical, $h1 );
+		$scan      = PageScan::run();
+		$h1        = H1Check::from_scan( $scan );
+		$alt       = ImageAltCheck::from_scan( $scan );
+		$summary   = Score::compute( $meta, $titles, $canonical, $h1, $alt );
 		?>
 		<div class="wrap sos-wrap">
 			<h1><?php esc_html_e( 'SEO Insights', 'site-owner-seo' ); ?></h1>
@@ -72,6 +76,11 @@ final class DashboardPage {
 				<h2><?php esc_html_e( 'Main heading (H1)', 'site-owner-seo' ); ?></h2>
 				<?php $this->render_h1( $h1 ); ?>
 			</div>
+
+			<div class="sos-card">
+				<h2><?php esc_html_e( 'Image descriptions (alt text)', 'site-owner-seo' ); ?></h2>
+				<?php $this->render_alt( $alt ); ?>
+			</div>
 		</div>
 		<?php
 	}
@@ -88,7 +97,7 @@ final class DashboardPage {
 			return;
 		}
 		check_admin_referer( 'sos_recheck' );
-		update_option( H1Check::EPOCH_OPTION, (string) time(), false );
+		update_option( PageScan::EPOCH_OPTION, (string) time(), false );
 	}
 
 	/**
@@ -260,6 +269,56 @@ final class DashboardPage {
 	}
 
 	/**
+	 * Prints the button that reads the pages again instead of using the saved results.
+	 *
+	 * @return void
+	 */
+	private function render_recheck_button(): void {
+		printf(
+			'<p><a class="button" href="%1$s">%2$s</a></p>',
+			esc_url( wp_nonce_url( add_query_arg( 'sos_recheck', '1', admin_url( 'admin.php?page=' . Menu::DASHBOARD_SLUG ) ), 'sos_recheck' ) ),
+			esc_html__( 'Check again now', 'site-owner-seo' )
+		);
+	}
+
+	/**
+	 * Prints the result of the image alt text check.
+	 *
+	 * @param array{total:int,checked:int,images:int,problems:array<string,int[]>,counts:array<int,int>} $result Result of ImageAltCheck::from_scan().
+	 * @return void
+	 */
+	private function render_alt( array $result ): void {
+		if ( 0 === $result['total'] ) {
+			echo '<p>' . esc_html__( 'No published pages or posts were found.', 'site-owner-seo' ) . '</p>';
+			return;
+		}
+
+		$this->render_recheck_button();
+
+		$by_page = array();
+		foreach ( $result['counts'] as $post_id => $count ) {
+			/* translators: %s: number of images on the page that have no alt text */
+			$by_page[ $post_id ][] = sprintf( __( 'Images without a description: %s', 'site-owner-seo' ), number_format_i18n( $count ) );
+		}
+
+		if ( ! $by_page ) {
+			echo '<p class="sos-ok">' . esc_html__( 'Every image we could read has a description.', 'site-owner-seo' ) . '</p>';
+		} else {
+			printf(
+				'<p class="sos-number"><strong>%1$s</strong> %2$s</p>',
+				esc_html( number_format_i18n( count( $by_page ) ) ),
+				esc_html__( 'pages have images without a description. If an image is only decoration, you can leave it.', 'site-owner-seo' )
+			);
+			echo '<p class="description">' . esc_html__( 'Open the page in the editor, select the image and fill in "Alternative text". Describe what the image shows in a short sentence.', 'site-owner-seo' ) . '</p>';
+			$this->render_problem_list( $by_page, __( 'Open page', 'site-owner-seo' ), true );
+		}
+
+		if ( $result['checked'] < $result['total'] ) {
+			echo '<p class="description">' . esc_html__( 'Some pages could not be read yet. They are listed in the Main heading card above.', 'site-owner-seo' ) . '</p>';
+		}
+	}
+
+	/**
 	 * Prints the result of the H1 check.
 	 *
 	 * @param array{total:int,checked:int,problems:array<string,int[]>} $result Result of H1Check::run().
@@ -271,11 +330,7 @@ final class DashboardPage {
 			return;
 		}
 
-		printf(
-			'<p><a class="button" href="%1$s">%2$s</a></p>',
-			esc_url( wp_nonce_url( add_query_arg( 'sos_recheck', '1', admin_url( 'admin.php?page=' . Menu::DASHBOARD_SLUG ) ), 'sos_recheck' ) ),
-			esc_html__( 'Check again now', 'site-owner-seo' )
-		);
+		$this->render_recheck_button();
 
 		$labels = array(
 			'missing'  => __( 'No H1 heading', 'site-owner-seo' ),
@@ -344,6 +399,7 @@ final class DashboardPage {
 			'canonical_other_page'   => __( 'Pages whose canonical points to a different page', 'site-owner-seo' ),
 			'h1_missing'             => __( 'Pages with no H1 heading', 'site-owner-seo' ),
 			'h1_multiple'            => __( 'Pages with more than one H1 heading', 'site-owner-seo' ),
+			'alt_missing'            => __( 'Pages with images that have no description (alt text)', 'site-owner-seo' ),
 		);
 	}
 
@@ -375,7 +431,7 @@ final class DashboardPage {
 			echo '<ol class="sos-top-issues">';
 			$labels = self::issue_labels();
 			foreach ( $summary['issues'] as $issue ) {
-				$url = 0 === strpos( $issue['key'], 'h1_' )
+				$url = 1 === preg_match( '/^(h1|alt)_/', $issue['key'] )
 					? (string) get_edit_post_link( $issue['post_ids'][0], 'raw' )
 					: add_query_arg(
 						array(
@@ -395,6 +451,6 @@ final class DashboardPage {
 			echo '</ol>';
 		}
 
-		echo '<p class="description">' . esc_html__( 'The score is the share of checks your pages pass: a good description, a good title, a sound canonical address and a single H1 heading for every published page. Page speed will be added later.', 'site-owner-seo' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'The score is the share of checks your pages pass: a good description, a good title, a sound canonical address, a single H1 heading, and a description for every image on every published page. Page speed will be added later.', 'site-owner-seo' ) . '</p>';
 	}
 }

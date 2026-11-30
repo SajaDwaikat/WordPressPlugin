@@ -4,7 +4,8 @@
 - New: H1 check on the dashboard, with a "Check again now" button and the reason for any page that could not be read.
 - New: Arabic translation and refreshed translation template.
 - New: detects other SEO plugins (Yoast, Rank Math, All in One SEO, SEOPress, The SEO Framework, SmartCrawl); while one is active, nothing is printed on live pages and a notice explains why. Filter: `sos_output_enabled`.
-- New: the score includes the H1 check.
+- New: image alt text check (main content only; decorative images, tracking pixels, header and footer are skipped).
+- New: the score includes the H1 and alt text checks. Both read each page once and share the saved result.
 - Fixed: the theme could print a second meta description next to the saved one.
 - Improved: temporary results are cleared when the plugin is deleted.
 

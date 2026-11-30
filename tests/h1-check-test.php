@@ -25,6 +25,21 @@ $cases = array(
 	'classify 3'              => array( Check::classify( 3 ), 'multiple' ),
 );
 
+$scan = array(
+	'total'   => 4,
+	'checked' => 3,
+	'unread'  => array( 4 => 'HTTP 404' ),
+	'pages'   => array(
+		1 => array( 'h1' => 1, 'images' => 0, 'alt_missing' => 0 ),
+		2 => array( 'h1' => 0, 'images' => 0, 'alt_missing' => 0 ),
+		3 => array( 'h1' => 2, 'images' => 0, 'alt_missing' => 0 ),
+	),
+);
+$r = Check::from_scan( $scan );
+$cases['from_scan missing']  = array( $r['problems']['missing'], array( 2 ) );
+$cases['from_scan multiple'] = array( $r['problems']['multiple'], array( 3 ) );
+$cases['from_scan unread']   = array( $r['unread'], array( 4 => 'HTTP 404' ) );
+
 $failed = 0;
 foreach ( $cases as $name => $case ) {
 	$ok = $case[0] === $case[1];

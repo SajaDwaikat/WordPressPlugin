@@ -69,4 +69,21 @@ check( 'pages whose H1 could not be read do not hurt the score', 100 === $r['sco
 $r = Score::compute( t_meta( array() ), t_titles( 5 ), t_canon(), t_h1( 5, array( 'missing' => array( 1 ), 'multiple' => array( 1 ) ) ) );
 check( 'a page with H1 missing and multiple fails H1 once', 95 === $r['score'] );
 
+
+function t_alt( int $checked, array $missing = array() ): array {
+	return array( 'total' => $checked, 'checked' => $checked, 'images' => 0, 'counts' => array(), 'problems' => array( 'missing' => $missing ) );
+}
+
+$r = Score::compute( t_meta( array() ), t_titles( 5 ), t_canon(), t_h1( 5 ), t_alt( 5 ) );
+check( 'alt all fine is still 100', 100 === $r['score'] );
+
+$r = Score::compute( t_meta( array() ), t_titles( 5 ), t_canon(), t_h1( 5 ), t_alt( 5, array( 1, 2 ) ) );
+check( 'two pages with missing alt: 2 of 25 fail = 92', 92 === $r['score'] && 'alt_missing' === $r['issues'][0]['key'] );
+
+$r = Score::compute( t_meta( array() ), t_titles( 5 ), t_canon(), t_h1( 5 ), t_alt( 0 ) );
+check( 'pages whose images could not be read do not hurt the score', 100 === $r['score'] );
+
+$r = Score::compute( t_meta( array() ), t_titles( 5 ), t_canon(), null, t_alt( 5, array( 1 ) ) );
+check( 'alt works without the H1 test: 1 of 20 fails = 95', 95 === $r['score'] );
+
 exit( $failed ? 1 : 0 );

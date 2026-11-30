@@ -20,6 +20,7 @@ Site Owner SEO is made for people who own a website but are not SEO specialists.
 * Page titles: missing, too short, too long or the same as another page.
 * Canonical addresses: not a full web address, another website, http instead of https, or another page.
 * Main heading: every page should have exactly one H1.
+* Image descriptions (alt text): images in the page content should say what they show. Decorative images and tracking pixels are skipped, and the header and footer are not judged.
 
 **What you can change**
 
@@ -30,7 +31,7 @@ The SEO Management form lets you pick any page, post or other public content typ
 * Works in English and Arabic (right-to-left supported).
 * Editors can use the form only for pages they are already allowed to edit. You can turn this off in Settings.
 * Your SEO data is kept if you uninstall the plugin, unless you tick the option to delete it.
-* The H1 check opens your own pages from your own server, like a visitor would. Nothing is sent to other websites.
+* The heading and image checks open your own pages from your own server, like a visitor would. Nothing is sent to other websites.
 
 == Installation ==
 
@@ -45,9 +46,9 @@ The SEO Management form lets you pick any page, post or other public content typ
 
 When another SEO plugin is active (Yoast SEO, Rank Math, All in One SEO, SEOPress, The SEO Framework or SmartCrawl), Site Owner SEO stops printing titles, descriptions and canonical addresses on your live pages, so nothing appears twice, and shows a notice on its own pages. Turn the other plugin off if you want Site Owner SEO to control the live pages. Developers can override this with the `sos_output_enabled` filter.
 
-= Why does the H1 card say some pages could not be read? =
+= Why does the dashboard say some pages could not be read? =
 
-The check opens each page from your server. If a page is slow, password protected or blocked, it is listed with the reason, and it does not lower your score.
+The heading and image checks open each page from your server, a few per visit, and keep the results for a few hours. Use "Check again now" after you fix something. If a page is slow, password protected or blocked, it is listed with the reason, and it does not lower your score.
 
 = Where is the H1 heading set? =
 
@@ -63,7 +64,8 @@ No. This version focuses on titles, descriptions, canonical addresses and headin
 * New: H1 check with a "Check again now" button.
 * New: Arabic translation.
 * New: detects other SEO plugins and stops printing on live pages so nothing is doubled.
-* New: the score now includes the H1 check.
+* New: image alt text check.
+* New: the score now includes the H1 and alt text checks.
 * Fixed: the theme could print a second meta description next to the saved one.
 * Improved: safer cleanup when the plugin is deleted, and the dashboard reports why a page could not be read.
 
