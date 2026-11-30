@@ -1,0 +1,14 @@
+# Changelog
+
+## 0.3.0 (2026-11-30)
+- New: H1 check on the dashboard, with a "Check again now" button and the reason for any page that could not be read.
+- New: Arabic translation and refreshed translation template.
+- New: the score includes the H1 check.
+- Fixed: the theme could print a second meta description next to the saved one.
+- Improved: temporary results are cleared when the plugin is deleted.
+
+## 0.2.0
+- SEO score and top 5 issues, meta description / title / canonical checks, saved values printed on live pages, all public content types.
+
+## Planned for 1.0 (target March 15, 2027)
+- Image alt-text check, compatibility testing, release packaging. See the Trello board.
