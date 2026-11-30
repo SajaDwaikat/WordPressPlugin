@@ -280,11 +280,22 @@ final class DashboardPage {
 			echo '<p class="description">' . esc_html(
 				sprintf(
 					/* translators: 1: pages read, 2: total published pages and posts */
-					__( 'Read %1$s of %2$s pages. The rest could not be opened or will be read on your next visit.', 'site-owner-seo' ),
+					__( 'Read %1$s of %2$s pages. The others could not be read, or will be read on your next visit.', 'site-owner-seo' ),
 					number_format_i18n( $result['checked'] ),
 					number_format_i18n( $result['total'] )
 				)
 			) . '</p>';
+
+			echo '<ul class="sos-list">';
+			foreach ( array_slice( $result['unread'], 0, 10, true ) as $post_id => $reason ) {
+				$title = get_the_title( $post_id );
+				printf(
+					'<li><span dir="auto">%1$s</span> <span class="description">%2$s</span></li>',
+					esc_html( '' !== $title ? $title : __( '(no title)', 'site-owner-seo' ) ),
+					esc_html( 'later' === $reason ? __( 'Will be read on your next visit', 'site-owner-seo' ) : $reason )
+				);
+			}
+			echo '</ul>';
 		}
 	}
 

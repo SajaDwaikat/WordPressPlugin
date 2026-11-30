@@ -55,8 +55,9 @@ final class H1Check {
 	/**
 	 * Runs the check on all published pages and posts.
 	 *
-	 * @return array{total:int,checked:int,problems:array<string,int[]>} Total pages, pages that could be read,
-	 *                                                                   and page IDs per problem (missing, multiple).
+	 * @return array{total:int,checked:int,problems:array<string,int[]>,unread:array<int,string>} Total pages, pages that could be read,
+	 *                                                                   page IDs per problem (missing, multiple), and the
+	 *                                                                   reason for every page that could not be read.
 	 */
 	public static function run(): array {
 		$ids = get_posts(
@@ -76,6 +77,7 @@ final class H1Check {
 			'multiple' => array(),
 		);
 		$checked  = 0;
+		$unread   = array();
 		$fetches  = 0;
 
 		foreach ( $ids as $id ) {
@@ -85,6 +87,7 @@ final class H1Check {
 
 			if ( false === $count ) {
 				if ( $fetches >= self::MAX_FETCHES ) {
+					$unread[ $id ] = 'later';
 					continue;
 				}
 				++$fetches;
@@ -97,7 +100,13 @@ final class H1Check {
 						'user-agent'  => 'SiteOwnerSEO/' . SOS_VERSION,
 					)
 				);
-				if ( is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
+				if ( is_wp_error( $response ) ) {
+					$unread[ $id ] = $response->get_error_message();
+					continue;
+				}
+				$code = (int) wp_remote_retrieve_response_code( $response );
+				if ( 200 !== $code ) {
+					$unread[ $id ] = 'HTTP ' . $code;
 					continue;
 				}
 				$count = self::count_h1( (string) wp_remote_retrieve_body( $response ) );
@@ -115,6 +124,7 @@ final class H1Check {
 			'total'    => count( $ids ),
 			'checked'  => $checked,
 			'problems' => $problems,
+			'unread'   => $unread,
 		);
 	}
 }
