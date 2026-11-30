@@ -1,0 +1,458 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Site Owner SEO 0.2.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/site-owner-seo\n"
+"Last-Translator: Saja Mohammad\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+"X-Domain: site-owner-seo\n"
+
+#: includes/Admin/DashboardPage.php:33 includes/Admin/FormPage.php:51
+#: includes/Admin/SettingsPage.php:57
+msgid "You do not have permission to open this page."
+msgstr "ليس لديك صلاحية لفتح هذه الصفحة."
+
+#: includes/Admin/DashboardPage.php:48 includes/Admin/Menu.php:64
+#: includes/Admin/Menu.php:65 includes/Admin/Menu.php:76
+msgid "SEO Insights"
+msgstr "تحليلات SEO"
+
+#: includes/Admin/DashboardPage.php:50
+msgid "Your SEO score"
+msgstr "نتيجة SEO لموقعك"
+
+#: includes/Admin/DashboardPage.php:55
+msgid "Meta descriptions"
+msgstr "وصف الصفحات (Meta description)"
+
+#: includes/Admin/DashboardPage.php:60
+msgid "Page titles"
+msgstr "عناوين الصفحات"
+
+#: includes/Admin/DashboardPage.php:65
+msgid "Canonical addresses"
+msgstr "الروابط الأساسية (Canonical)"
+
+#: includes/Admin/DashboardPage.php:70
+msgid "Main heading (H1)"
+msgstr "العنوان الرئيسي (H1)"
+
+#: includes/Admin/DashboardPage.php:100 includes/Admin/DashboardPage.php:145
+#: includes/Admin/DashboardPage.php:221 includes/Admin/DashboardPage.php:268
+msgid "No published pages or posts were found."
+msgstr "لم يتم العثور على صفحات أو مقالات منشورة."
+
+#: includes/Admin/DashboardPage.php:105
+msgid "No description"
+msgstr "لا يوجد وصف"
+
+#: includes/Admin/DashboardPage.php:106 includes/Admin/DashboardPage.php:151
+msgid "Too short"
+msgstr "قصير جداً"
+
+#: includes/Admin/DashboardPage.php:107 includes/Admin/DashboardPage.php:152
+msgid "Too long"
+msgstr "طويل جداً"
+
+#: includes/Admin/DashboardPage.php:118
+msgid "All your published pages have a good meta description."
+msgstr "جميع صفحاتك المنشورة لديها وصف جيد."
+
+#: includes/Admin/DashboardPage.php:128
+#, php-format
+msgid "of %s published pages need a better meta description."
+msgstr "من أصل %s صفحة منشورة تحتاج إلى وصف أفضل."
+
+#: includes/Admin/DashboardPage.php:134
+msgid "Edit description"
+msgstr "تعديل الوصف"
+
+#: includes/Admin/DashboardPage.php:150
+msgid "No title"
+msgstr "لا يوجد عنوان"
+
+#: includes/Admin/DashboardPage.php:153
+msgid "Same title as another page"
+msgstr "نفس عنوان صفحة أخرى"
+
+#: includes/Admin/DashboardPage.php:165
+msgid "All your published pages have a good title."
+msgstr "جميع صفحاتك المنشورة لديها عنوان جيد."
+
+#: includes/Admin/DashboardPage.php:175
+#, php-format
+msgid "of %s published pages need a better title."
+msgstr "من أصل %s صفحة منشورة تحتاج إلى عنوان أفضل."
+
+#: includes/Admin/DashboardPage.php:181
+msgid "Edit title"
+msgstr "تعديل العنوان"
+
+#: includes/Admin/DashboardPage.php:204 includes/Admin/DashboardPage.php:317
+#: includes/Admin/FormPage.php:312 includes/Admin/FormPage.php:350
+msgid "(no title)"
+msgstr "(بدون عنوان)"
+
+#: includes/Admin/DashboardPage.php:226
+msgid "Not a full web address"
+msgstr "ليس رابط ويب كاملاً"
+
+#: includes/Admin/DashboardPage.php:227
+msgid "Points to another website"
+msgstr "يشير إلى موقع آخر"
+
+#: includes/Admin/DashboardPage.php:228
+msgid "Uses http instead of https"
+msgstr "يستخدم http بدل https"
+
+#: includes/Admin/DashboardPage.php:229
+msgid "Points to a different page"
+msgstr "يشير إلى صفحة مختلفة"
+
+#: includes/Admin/DashboardPage.php:240
+msgid "No canonical problems found."
+msgstr "لم يتم العثور على مشاكل في الروابط الأساسية."
+
+#: includes/Admin/DashboardPage.php:245
+msgid ""
+"pages have a canonical address worth a look. If it is on purpose, you can "
+"leave it."
+msgstr ""
+"صفحات لديها رابط أساسي يستحق المراجعة. إذا كان مقصوداً يمكنك تركه كما هو."
+
+#: includes/Admin/DashboardPage.php:247
+msgid "Edit canonical"
+msgstr "تعديل الرابط الأساسي"
+
+#: includes/Admin/DashboardPage.php:253
+#, php-format
+msgid ""
+"%1$s of %2$s pages have their own canonical address. The others use the "
+"default one from WordPress."
+msgstr ""
+"%1$s من أصل %2$s صفحة لديها رابط أساسي خاص بها. أما الباقي فيستخدم الرابط "
+"الافتراضي من ووردبريس."
+
+#: includes/Admin/DashboardPage.php:275
+msgid "Check again now"
+msgstr "افحص مرة أخرى الآن"
+
+#: includes/Admin/DashboardPage.php:279
+msgid "No H1 heading"
+msgstr "لا يوجد عنوان H1"
+
+#: includes/Admin/DashboardPage.php:280
+msgid "More than one H1 heading"
+msgstr "أكثر من عنوان H1 واحد"
+
+#: includes/Admin/DashboardPage.php:291
+msgid "Every page we could read has exactly one H1 heading."
+msgstr "كل صفحة تمكنّا من قراءتها فيها عنوان H1 واحد فقط."
+
+#: includes/Admin/DashboardPage.php:296
+msgid ""
+"pages need a fix to their main heading. The heading comes from your theme or"
+" page content, not from this plugin."
+msgstr ""
+"صفحات تحتاج إلى تصحيح عنوانها الرئيسي. العنوان يأتي من القالب أو من محتوى "
+"الصفحة، وليس من هذه الإضافة."
+
+#: includes/Admin/DashboardPage.php:298
+msgid ""
+"Open the page in the editor and make sure the page title is the only H1."
+msgstr "افتح الصفحة في المحرر وتأكد أن عنوان الصفحة هو عنوان H1 الوحيد."
+
+#: includes/Admin/DashboardPage.php:299
+msgid "Open page"
+msgstr "فتح الصفحة"
+
+#: includes/Admin/DashboardPage.php:306
+#, php-format
+msgid ""
+"Read %1$s of %2$s pages. The others could not be read, or will be read on "
+"your next visit."
+msgstr ""
+"تمت قراءة %1$s من أصل %2$s صفحة. الباقي تعذّرت قراءته أو ستتم قراءته في "
+"زيارتك القادمة."
+
+#: includes/Admin/DashboardPage.php:318
+msgid "Will be read on your next visit"
+msgstr "ستتم قراءتها في زيارتك القادمة"
+
+#: includes/Admin/DashboardPage.php:332
+msgid "Pages with no meta description"
+msgstr "صفحات بدون وصف (Meta description)"
+
+#: includes/Admin/DashboardPage.php:333
+msgid "Pages with a meta description that is too short"
+msgstr "صفحات وصفها قصير جداً"
+
+#: includes/Admin/DashboardPage.php:334
+msgid "Pages with a meta description that is too long"
+msgstr "صفحات وصفها طويل جداً"
+
+#: includes/Admin/DashboardPage.php:335
+msgid "Pages with no title"
+msgstr "صفحات بدون عنوان"
+
+#: includes/Admin/DashboardPage.php:336
+msgid "Pages with a title that is too short"
+msgstr "صفحات عنوانها قصير جداً"
+
+#: includes/Admin/DashboardPage.php:337
+msgid "Pages with a title that is too long"
+msgstr "صفحات عنوانها طويل جداً"
+
+#: includes/Admin/DashboardPage.php:338
+msgid "Pages that share a title with another page"
+msgstr "صفحات تشترك في العنوان مع صفحة أخرى"
+
+#: includes/Admin/DashboardPage.php:339
+msgid "Pages whose canonical is not a full web address"
+msgstr "صفحات رابطها الأساسي ليس رابط ويب كاملاً"
+
+#: includes/Admin/DashboardPage.php:340
+msgid "Pages whose canonical points to another website"
+msgstr "صفحات رابطها الأساسي يشير إلى موقع آخر"
+
+#: includes/Admin/DashboardPage.php:341
+msgid "Pages whose canonical uses http instead of https"
+msgstr "صفحات رابطها الأساسي يستخدم http بدل https"
+
+#: includes/Admin/DashboardPage.php:342
+msgid "Pages whose canonical points to a different page"
+msgstr "صفحات رابطها الأساسي يشير إلى صفحة مختلفة"
+
+#: includes/Admin/DashboardPage.php:343
+msgid "Pages with no H1 heading"
+msgstr "صفحات بدون عنوان H1"
+
+#: includes/Admin/DashboardPage.php:344
+msgid "Pages with more than one H1 heading"
+msgstr "صفحات فيها أكثر من عنوان H1"
+
+#: includes/Admin/DashboardPage.php:356
+msgid ""
+"No published pages or posts were found, so there is nothing to score yet."
+msgstr "لم يتم العثور على صفحات أو مقالات منشورة، لذلك لا توجد نتيجة بعد."
+
+#: includes/Admin/DashboardPage.php:370
+msgid "No problems found. Your pages pass every check."
+msgstr "لا توجد مشاكل. صفحاتك تجتاز كل الفحوصات."
+
+#: includes/Admin/DashboardPage.php:372
+msgid "Fix these first"
+msgstr "أصلح هذه أولاً"
+
+#: includes/Admin/DashboardPage.php:390
+msgid "Fix the first one"
+msgstr "أصلح الأولى"
+
+#: includes/Admin/DashboardPage.php:396
+msgid ""
+"The score is the share of checks your pages pass: a good description, a good"
+" title, a sound canonical address and a single H1 heading for every "
+"published page. Page speed will be added later."
+msgstr ""
+"النتيجة هي نسبة الفحوصات التي تجتازها صفحاتك: وصف جيد، وعنوان جيد، ورابط "
+"أساسي سليم، وعنوان H1 واحد لكل صفحة منشورة. سيتم إضافة سرعة الصفحة لاحقاً."
+
+#: includes/Admin/FormPage.php:94
+#, php-format
+msgid "The page title is too long. Please keep it under %d characters."
+msgstr "عنوان الصفحة طويل جداً. الرجاء أن يكون أقل من %d حرفاً."
+
+#: includes/Admin/FormPage.php:98
+#, php-format
+msgid "The description is too long. Please keep it under %d characters."
+msgstr "الوصف طويل جداً. الرجاء أن يكون أقل من %d حرفاً."
+
+#: includes/Admin/FormPage.php:101
+msgid "The page address cannot be empty for a page that is live."
+msgstr "لا يمكن ترك عنوان الصفحة (الـ slug) فارغاً لصفحة منشورة."
+
+#: includes/Admin/FormPage.php:102
+msgid "The page address is too long."
+msgstr "عنوان الصفحة (الـ slug) طويل جداً."
+
+#: includes/Admin/FormPage.php:105
+msgid ""
+"The canonical address must be a full web address that starts with http:// or"
+" https://."
+msgstr ""
+"يجب أن يكون الرابط الأساسي رابط ويب كاملاً يبدأ بـ http:// أو https://."
+
+#: includes/Admin/FormPage.php:106
+msgid "The canonical address is too long."
+msgstr "الرابط الأساسي طويل جداً."
+
+#: includes/Admin/FormPage.php:138
+msgid "You are not allowed to edit this page."
+msgstr "غير مسموح لك بتعديل هذه الصفحة."
+
+#: includes/Admin/FormPage.php:257 includes/Admin/Menu.php:85
+#: includes/Admin/Menu.php:86
+msgid "SEO Management"
+msgstr "إدارة SEO"
+
+#: includes/Admin/FormPage.php:261
+msgid "Choose a page"
+msgstr "اختر صفحة"
+
+#: includes/Admin/FormPage.php:280
+msgid "Saved. Your changes are stored for this page."
+msgstr "تم الحفظ. تم تخزين تغييراتك لهذه الصفحة."
+
+#: includes/Admin/FormPage.php:281
+msgid ""
+"Saved, but another page already uses that address, so a different one was "
+"chosen. Check the page address below."
+msgstr ""
+"تم الحفظ، لكن صفحة أخرى تستخدم هذا العنوان فتم اختيار عنوان مختلف. تحقق من "
+"عنوان الصفحة أدناه."
+
+#: includes/Admin/FormPage.php:282
+msgid ""
+"The title, description and canonical address were saved, but the page "
+"address could not be changed."
+msgstr "تم حفظ العنوان والوصف والرابط الأساسي، لكن تعذّر تغيير عنوان الصفحة."
+
+#: includes/Admin/FormPage.php:283
+msgid "Nothing was saved. Please fix the problems marked below."
+msgstr "لم يتم حفظ أي شيء. الرجاء إصلاح المشاكل الموضحة أدناه."
+
+#: includes/Admin/FormPage.php:307
+msgid "Page"
+msgstr "الصفحة"
+
+#: includes/Admin/FormPage.php:309
+msgid "Select a page…"
+msgstr "اختر صفحة…"
+
+#: includes/Admin/FormPage.php:323
+msgid "Open"
+msgstr "فتح"
+
+#: includes/Admin/FormPage.php:353
+msgid "View this page"
+msgstr "عرض هذه الصفحة"
+
+#: includes/Admin/FormPage.php:366
+msgid "Page title"
+msgstr "عنوان الصفحة"
+
+#: includes/Admin/FormPage.php:372
+msgid ""
+"This is the title people see in Google. Leave empty to use the page's normal"
+" title."
+msgstr ""
+"هذا هو العنوان الذي يراه الناس في جوجل. اتركه فارغاً لاستخدام عنوان الصفحة "
+"المعتاد."
+
+#: includes/Admin/FormPage.php:376
+msgid "Meta description"
+msgstr "وصف الصفحة (Meta description)"
+
+#: includes/Admin/FormPage.php:382
+msgid ""
+"A short summary shown under the title in Google. Leave empty to let Google "
+"choose."
+msgstr "ملخص قصير يظهر تحت العنوان في جوجل. اتركه فارغاً ليختار جوجل."
+
+#: includes/Admin/FormPage.php:386
+msgid "Page address (URL slug)"
+msgstr "عنوان الصفحة (URL slug)"
+
+#: includes/Admin/FormPage.php:393
+msgid ""
+"This page is live. If you change its address, visitors who use the old "
+"address are sent to the new one automatically."
+msgstr ""
+"هذه الصفحة منشورة. إذا غيّرت عنوانها، سيتم تحويل الزوار الذين يستخدمون "
+"العنوان القديم إلى الجديد تلقائياً."
+
+#: includes/Admin/FormPage.php:394
+msgid ""
+"The last part of the page web address. Leave empty to let WordPress choose."
+msgstr "الجزء الأخير من رابط الصفحة. اتركه فارغاً ليختار ووردبريس."
+
+#: includes/Admin/FormPage.php:398
+msgid "Canonical address"
+msgstr "الرابط الأساسي (Canonical)"
+
+#: includes/Admin/FormPage.php:404
+msgid ""
+"The main web address for this page, starting with https://. Leave empty to "
+"use the page's own address."
+msgstr ""
+"الرابط الرئيسي لهذه الصفحة، ويبدأ بـ https://. اتركه فارغاً لاستخدام رابط "
+"الصفحة نفسها."
+
+#: includes/Admin/FormPage.php:409
+msgid "Save changes"
+msgstr "حفظ التغييرات"
+
+#: includes/Admin/Menu.php:77
+msgid "Dashboard"
+msgstr "لوحة المعلومات"
+
+#: includes/Admin/Menu.php:94 includes/Admin/Menu.php:95
+#: includes/Admin/SettingsPage.php:67 includes/Plugin.php:59
+msgid "Settings"
+msgstr "الإعدادات"
+
+#: includes/Admin/SettingsPage.php:75
+msgid "Let editors use the SEO Management form"
+msgstr "السماح للمحررين باستخدام نموذج إدارة SEO"
+
+#: includes/Admin/SettingsPage.php:77
+msgid "Editors can only change the pages they are already allowed to edit."
+msgstr "يستطيع المحررون تعديل الصفحات المسموح لهم بتعديلها فقط."
+
+#: includes/Admin/SettingsPage.php:83
+msgid "Delete all SEO data saved by this plugin if it is uninstalled"
+msgstr "حذف كل بيانات SEO التي حفظتها هذه الإضافة عند إزالتها"
+
+#: includes/Admin/SettingsPage.php:85
+msgid ""
+"Leave this unticked to keep your page titles, descriptions and canonical "
+"addresses if you remove the plugin."
+msgstr ""
+"اترك هذا الخيار غير مفعّل للاحتفاظ بعناوين الصفحات وأوصافها وروابطها "
+"الأساسية إذا أزلت الإضافة."
+
+#: site-owner-seo.php:71
+#, php-format
+msgid ""
+"Site Owner SEO needs PHP %1$s or newer, but your site runs PHP %2$s. Ask "
+"your hosting company to switch your PHP version."
+msgstr ""
+"تحتاج Site Owner SEO إلى PHP %1$s أو أحدث، لكن موقعك يعمل بـ PHP %2$s. اطلب "
+"من شركة الاستضافة تغيير إصدار PHP."
+
+#: site-owner-seo.php:84
+#, php-format
+msgid ""
+"Site Owner SEO needs WordPress %1$s or newer, but your site runs WordPress "
+"%2$s. Please update WordPress."
+msgstr ""
+"تحتاج Site Owner SEO إلى ووردبريس %1$s أو أحدث، لكن موقعك يعمل بـ %2$s. "
+"الرجاء تحديث ووردبريس."
+
+#: site-owner-seo.php:105
+#, php-format
+msgid "Site Owner SEO needs PHP %1$s or newer and WordPress %2$s or newer."
+msgstr "تحتاج Site Owner SEO إلى PHP %1$s أو أحدث وووردبريس %2$s أو أحدث."
+
+#. Description of the plugin
+msgid ""
+"A simple SEO health check and editor for site owners: see your score, fix "
+"the five most important problems, and apply changes to your live pages."
+msgstr ""
+"فحص بسيط لصحة SEO ومحرر لأصحاب المواقع: شاهد نتيجتك، وأصلح أهم خمس مشاكل، "
+"وطبّق التغييرات على صفحاتك المنشورة."

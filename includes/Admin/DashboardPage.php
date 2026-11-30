@@ -393,6 +393,6 @@ final class DashboardPage {
 			echo '</ol>';
 		}
 
-		echo '<p class="description">' . esc_html__( 'The score is the share of checks your pages pass: a good description, a good title and a sound canonical address and a single H1 heading for every published page. Page speed will be added later.', 'site-owner-seo' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'The score is the share of checks your pages pass: a good description, a good title, a sound canonical address and a single H1 heading for every published page. Page speed will be added later.', 'site-owner-seo' ) . '</p>';
 	}
 }
