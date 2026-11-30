@@ -20,6 +20,18 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 function sos_uninstall_current_site() {
 	global $wpdb;
 
+	// Temporary results are only a cache, so they are always cleared, whatever the owner chose.
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+	$wpdb->query(
+		$wpdb->prepare(
+			'DELETE FROM ' . $wpdb->options . ' WHERE option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s',
+			$wpdb->esc_like( '_transient_sos_' ) . '%',
+			$wpdb->esc_like( '_transient_timeout_sos_' ) . '%',
+			$wpdb->esc_like( '_site_transient_sos_' ) . '%',
+			$wpdb->esc_like( '_site_transient_timeout_sos_' ) . '%'
+		)
+	);
+
 	$settings = get_option( 'sos_settings' );
 	if ( ! is_array( $settings ) || empty( $settings['delete_on_uninstall'] ) ) {
 		return;
@@ -29,6 +41,7 @@ function sos_uninstall_current_site() {
 	delete_option( 'sos_db_version' );
 	delete_option( 'sos_home_seo' );
 	delete_option( 'sos_scan_state' );
+	delete_option( 'sos_h1_epoch' );
 	delete_transient( 'sos_psi_mobile' );
 	delete_transient( 'sos_psi_desktop' );
 	wp_clear_scheduled_hook( 'sos_daily_scan' );

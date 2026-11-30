@@ -24,7 +24,12 @@ final class H1Check {
 	/**
 	 * Most pages read from the website in one dashboard visit. The rest are checked on the next visit.
 	 */
-	public const MAX_FETCHES = 25;
+	public const MAX_FETCHES = 10;
+
+	/**
+	 * Option that changes when the owner asks for a fresh check, which makes every saved result out of date.
+	 */
+	public const EPOCH_OPTION = 'sos_h1_epoch';
 
 	/**
 	 * Counts the H1 headings in a page's HTML. Pure PHP, so it can be unit tested without WordPress.
@@ -68,6 +73,7 @@ final class H1Check {
 				'posts_per_page' => -1,
 				'orderby'        => 'title',
 				'order'          => 'ASC',
+				'has_password'   => false, // A password form is not the page itself.
 				'no_found_rows'  => true,
 			)
 		);
@@ -76,13 +82,14 @@ final class H1Check {
 			'missing'  => array(),
 			'multiple' => array(),
 		);
+		$epoch    = (string) get_option( self::EPOCH_OPTION, '0' );
 		$checked  = 0;
 		$unread   = array();
 		$fetches  = 0;
 
 		foreach ( $ids as $id ) {
 			$id    = (int) $id;
-			$key   = 'sos_h1_' . $id . '_' . md5( (string) get_post_field( 'post_modified_gmt', $id ) . get_permalink( $id ) );
+			$key   = 'sos_h1_' . $id . '_' . md5( $epoch . get_post_field( 'post_modified_gmt', $id ) . get_permalink( $id ) );
 			$count = get_transient( $key );
 
 			if ( false === $count ) {
@@ -94,9 +101,9 @@ final class H1Check {
 				$response = wp_remote_get(
 					(string) get_permalink( $id ),
 					array(
-						'timeout'     => 8,
+						'timeout'     => 5,
 						'redirection' => 3,
-						'sslverify'   => false, // Local test sites use certificates the server does not trust.
+						'sslverify'   => apply_filters( 'https_local_ssl_verify', false ), // Same rule WordPress uses for requests to itself.
 						'user-agent'  => 'SiteOwnerSEO/' . SOS_VERSION,
 					)
 				);

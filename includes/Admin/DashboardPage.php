@@ -36,6 +36,8 @@ final class DashboardPage {
 			);
 		}
 
+		$this->maybe_recheck();
+
 		$meta      = MetaDescriptionCheck::run();
 		$titles    = TitleCheck::run();
 		$canonical = CanonicalCheck::run();
@@ -70,6 +72,21 @@ final class DashboardPage {
 			</div>
 		</div>
 		<?php
+	}
+
+	/**
+	 * Throws away the saved H1 results when the owner asked for a fresh check.
+	 * The link carries a nonce, so another website cannot trigger it.
+	 *
+	 * @return void
+	 */
+	private function maybe_recheck(): void {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( ! isset( $_GET['sos_recheck'] ) ) {
+			return;
+		}
+		check_admin_referer( 'sos_recheck' );
+		update_option( H1Check::EPOCH_OPTION, (string) time(), false );
 	}
 
 	/**
@@ -251,6 +268,12 @@ final class DashboardPage {
 			echo '<p>' . esc_html__( 'No published pages or posts were found.', 'site-owner-seo' ) . '</p>';
 			return;
 		}
+
+		printf(
+			'<p><a class="button" href="%1$s">%2$s</a></p>',
+			esc_url( wp_nonce_url( add_query_arg( 'sos_recheck', '1', admin_url( 'admin.php?page=' . Menu::DASHBOARD_SLUG ) ), 'sos_recheck' ) ),
+			esc_html__( 'Check again now', 'site-owner-seo' )
+		);
 
 		$labels = array(
 			'missing'  => __( 'No H1 heading', 'site-owner-seo' ),
