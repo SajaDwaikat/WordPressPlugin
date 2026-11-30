@@ -14,8 +14,9 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Combines the results of the three page checks. Pure PHP, so it can be unit tested without WordPress.
  *
- * Every published page is tested three times: has a good description, has a good title, has a sound canonical.
- * The score is the share of those tests that pass, from 0 to 100. All three count the same.
+ * Every published page is tested up to four times: has a good description, has a good title, has a sound canonical,
+ * has exactly one H1. The score is the share of those tests that pass, from 0 to 100. All tests count the same.
+ * A page whose H1 could not be read is not counted against the score.
  */
 final class Score {
 
@@ -36,6 +37,8 @@ final class Score {
 		'meta_too_short',
 		'title_too_short',
 		'canonical_other_page',
+		'h1_missing',
+		'h1_multiple',
 	);
 
 	/**
@@ -44,9 +47,10 @@ final class Score {
 	 * @param array $meta      Result of MetaDescriptionCheck::run().
 	 * @param array $titles    Result of TitleCheck::run().
 	 * @param array $canonical Result of CanonicalCheck::run().
+	 * @param array|null $h1   Result of H1Check::run(), or null to leave the H1 test out.
 	 * @return array{score:?int,issues:array<int,array{key:string,count:int,post_ids:int[]}>} Score is null when there are no pages.
 	 */
-	public static function compute( array $meta, array $titles, array $canonical ): array {
+	public static function compute( array $meta, array $titles, array $canonical, ?array $h1 = null ): array {
 		$total = (int) $titles['total'];
 
 		$issues = array();
@@ -60,12 +64,24 @@ final class Score {
 			$issues[ 'canonical_' . $kind ] = array_map( 'intval', $ids );
 		}
 
+		if ( null !== $h1 ) {
+			foreach ( $h1['problems'] as $kind => $ids ) {
+				$issues[ 'h1_' . $kind ] = array_map( 'intval', $ids );
+			}
+		}
+
 		// A page that has two problems in one check still fails that check only once.
 		$failed = count( self::union( $meta['problems'] ) )
 			+ count( self::union( $titles['problems'] ) )
 			+ count( self::union( $canonical['problems'] ) );
 
-		$score = $total > 0 ? (int) round( 100 * ( 3 * $total - $failed ) / ( 3 * $total ) ) : null;
+		$tests = 3 * $total;
+		if ( null !== $h1 ) {
+			$failed += count( self::union( $h1['problems'] ) );
+			$tests  += min( $total, (int) $h1['checked'] );
+		}
+
+		$score = $total > 0 ? (int) round( 100 * ( $tests - $failed ) / $tests ) : null;
 
 		$list = array();
 		foreach ( $issues as $key => $ids ) {

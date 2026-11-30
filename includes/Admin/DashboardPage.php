@@ -10,6 +10,7 @@ declare( strict_types=1 );
 namespace SiteOwnerSEO\Admin;
 
 use SiteOwnerSEO\Checks\CanonicalCheck;
+use SiteOwnerSEO\Checks\H1Check;
 use SiteOwnerSEO\Checks\MetaDescriptionCheck;
 use SiteOwnerSEO\Checks\Score;
 use SiteOwnerSEO\Checks\TitleCheck;
@@ -38,7 +39,8 @@ final class DashboardPage {
 		$meta      = MetaDescriptionCheck::run();
 		$titles    = TitleCheck::run();
 		$canonical = CanonicalCheck::run();
-		$summary   = Score::compute( $meta, $titles, $canonical );
+		$h1        = H1Check::run();
+		$summary   = Score::compute( $meta, $titles, $canonical, $h1 );
 		?>
 		<div class="wrap sos-wrap">
 			<h1><?php esc_html_e( 'SEO Insights', 'site-owner-seo' ); ?></h1>
@@ -60,6 +62,11 @@ final class DashboardPage {
 			<div class="sos-card">
 				<h2><?php esc_html_e( 'Canonical addresses', 'site-owner-seo' ); ?></h2>
 				<?php $this->render_canonical( $canonical ); ?>
+			</div>
+
+			<div class="sos-card">
+				<h2><?php esc_html_e( 'Main heading (H1)', 'site-owner-seo' ); ?></h2>
+				<?php $this->render_h1( $h1 ); ?>
 			</div>
 		</div>
 		<?php
@@ -164,11 +171,11 @@ final class DashboardPage {
 	 * @param string              $link_text Text of the link.
 	 * @return void
 	 */
-	private function render_problem_list( array $by_page, string $link_text ): void {
+	private function render_problem_list( array $by_page, string $link_text, bool $to_editor = false ): void {
 		echo '<ul class="sos-list">';
 		foreach ( array_slice( $by_page, 0, 10, true ) as $post_id => $problems ) {
 			$title = get_the_title( $post_id );
-			$url   = add_query_arg(
+			$url   = $to_editor ? (string) get_edit_post_link( $post_id, 'raw' ) : add_query_arg(
 				array(
 					'page'    => Menu::FORM_SLUG,
 					'post_id' => $post_id,
@@ -234,6 +241,54 @@ final class DashboardPage {
 	}
 
 	/**
+	 * Prints the result of the H1 check.
+	 *
+	 * @param array{total:int,checked:int,problems:array<string,int[]>} $result Result of H1Check::run().
+	 * @return void
+	 */
+	private function render_h1( array $result ): void {
+		if ( 0 === $result['total'] ) {
+			echo '<p>' . esc_html__( 'No published pages or posts were found.', 'site-owner-seo' ) . '</p>';
+			return;
+		}
+
+		$labels = array(
+			'missing'  => __( 'No H1 heading', 'site-owner-seo' ),
+			'multiple' => __( 'More than one H1 heading', 'site-owner-seo' ),
+		);
+
+		$by_page = array();
+		foreach ( $result['problems'] as $kind => $ids ) {
+			foreach ( $ids as $post_id ) {
+				$by_page[ $post_id ][] = $labels[ $kind ];
+			}
+		}
+
+		if ( ! $by_page ) {
+			echo '<p class="sos-ok">' . esc_html__( 'Every page we could read has exactly one H1 heading.', 'site-owner-seo' ) . '</p>';
+		} else {
+			printf(
+				'<p class="sos-number"><strong>%1$s</strong> %2$s</p>',
+				esc_html( number_format_i18n( count( $by_page ) ) ),
+				esc_html__( 'pages need a fix to their main heading. The heading comes from your theme or page content, not from this plugin.', 'site-owner-seo' )
+			);
+			echo '<p class="description">' . esc_html__( 'Open the page in the editor and make sure the page title is the only H1.', 'site-owner-seo' ) . '</p>';
+			$this->render_problem_list( $by_page, __( 'Open page', 'site-owner-seo' ), true );
+		}
+
+		if ( $result['checked'] < $result['total'] ) {
+			echo '<p class="description">' . esc_html(
+				sprintf(
+					/* translators: 1: pages read, 2: total published pages and posts */
+					__( 'Read %1$s of %2$s pages. The rest could not be opened or will be read on your next visit.', 'site-owner-seo' ),
+					number_format_i18n( $result['checked'] ),
+					number_format_i18n( $result['total'] )
+				)
+			) . '</p>';
+		}
+	}
+
+	/**
 	 * Wording for each issue the score can list.
 	 *
 	 * @return array<string,string>
@@ -251,6 +306,8 @@ final class DashboardPage {
 			'canonical_other_domain' => __( 'Pages whose canonical points to another website', 'site-owner-seo' ),
 			'canonical_insecure'     => __( 'Pages whose canonical uses http instead of https', 'site-owner-seo' ),
 			'canonical_other_page'   => __( 'Pages whose canonical points to a different page', 'site-owner-seo' ),
+			'h1_missing'             => __( 'Pages with no H1 heading', 'site-owner-seo' ),
+			'h1_multiple'            => __( 'Pages with more than one H1 heading', 'site-owner-seo' ),
 		);
 	}
 
@@ -282,13 +339,15 @@ final class DashboardPage {
 			echo '<ol class="sos-top-issues">';
 			$labels = self::issue_labels();
 			foreach ( $summary['issues'] as $issue ) {
-				$url = add_query_arg(
-					array(
-						'page'    => Menu::FORM_SLUG,
-						'post_id' => $issue['post_ids'][0],
-					),
-					admin_url( 'admin.php' )
-				);
+				$url = 0 === strpos( $issue['key'], 'h1_' )
+					? (string) get_edit_post_link( $issue['post_ids'][0], 'raw' )
+					: add_query_arg(
+						array(
+							'page'    => Menu::FORM_SLUG,
+							'post_id' => $issue['post_ids'][0],
+						),
+						admin_url( 'admin.php' )
+					);
 				printf(
 					'<li><span>%1$s <strong>(%2$s)</strong></span> <a href="%3$s">%4$s</a></li>',
 					esc_html( $labels[ $issue['key'] ] ?? $issue['key'] ),
@@ -300,6 +359,6 @@ final class DashboardPage {
 			echo '</ol>';
 		}
 
-		echo '<p class="description">' . esc_html__( 'The score is the share of checks your pages pass: a good description, a good title and a sound canonical address for every published page. Page speed will be added later.', 'site-owner-seo' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'The score is the share of checks your pages pass: a good description, a good title and a sound canonical address and a single H1 heading for every published page. Page speed will be added later.', 'site-owner-seo' ) . '</p>';
 	}
 }
