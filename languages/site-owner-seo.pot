@@ -8,7 +8,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: site-owner-seo\n"
 
-#: includes/Admin/DashboardPage.php:36 includes/Admin/FormPage.php:52
+#: includes/Admin/DashboardPage.php:36 includes/Admin/FormPage.php:54
 #: includes/Admin/SettingsPage.php:57
 msgid "You do not have permission to open this page."
 msgstr ""
@@ -95,7 +95,8 @@ msgid "Edit title"
 msgstr ""
 
 #: includes/Admin/DashboardPage.php:215 includes/Admin/DashboardPage.php:378
-#: includes/Admin/FormPage.php:314 includes/Admin/FormPage.php:352
+#: includes/Admin/FormPage.php:316 includes/Admin/FormPage.php:355
+#: includes/Admin/FormPage.php:429
 msgid "(no title)"
 msgstr ""
 
@@ -297,130 +298,161 @@ msgid ""
 "for every image on every published page. Page speed will be added later."
 msgstr ""
 
-#: includes/Admin/FormPage.php:95
+#: includes/Admin/FormPage.php:97
 #, php-format
 msgid "The page title is too long. Please keep it under %d characters."
 msgstr ""
 
-#: includes/Admin/FormPage.php:99
+#: includes/Admin/FormPage.php:101
 #, php-format
 msgid "The description is too long. Please keep it under %d characters."
 msgstr ""
 
-#: includes/Admin/FormPage.php:102
+#: includes/Admin/FormPage.php:104
 msgid "The page address cannot be empty for a page that is live."
 msgstr ""
 
-#: includes/Admin/FormPage.php:103
+#: includes/Admin/FormPage.php:105
 msgid "The page address is too long."
 msgstr ""
 
-#: includes/Admin/FormPage.php:106
+#: includes/Admin/FormPage.php:108
 msgid ""
 "The canonical address must be a full web address that starts with http:// or"
 " https://."
 msgstr ""
 
-#: includes/Admin/FormPage.php:107
+#: includes/Admin/FormPage.php:109
 msgid "The canonical address is too long."
 msgstr ""
 
-#: includes/Admin/FormPage.php:139
+#: includes/Admin/FormPage.php:141
 msgid "You are not allowed to edit this page."
 msgstr ""
 
-#: includes/Admin/FormPage.php:258 includes/Admin/Menu.php:85
+#: includes/Admin/FormPage.php:260 includes/Admin/Menu.php:85
 #: includes/Admin/Menu.php:86
 msgid "SEO Management"
 msgstr ""
 
-#: includes/Admin/FormPage.php:263
+#: includes/Admin/FormPage.php:265
 msgid "Choose a page"
 msgstr ""
 
-#: includes/Admin/FormPage.php:282
+#: includes/Admin/FormPage.php:284
 msgid "Saved. Your changes are stored for this page."
 msgstr ""
 
-#: includes/Admin/FormPage.php:283
+#: includes/Admin/FormPage.php:285
 msgid ""
 "Saved, but another page already uses that address, so a different one was "
 "chosen. Check the page address below."
 msgstr ""
 
-#: includes/Admin/FormPage.php:284
+#: includes/Admin/FormPage.php:286
 msgid ""
 "The title, description and canonical address were saved, but the page "
 "address could not be changed."
 msgstr ""
 
-#: includes/Admin/FormPage.php:285
+#: includes/Admin/FormPage.php:287
 msgid "Nothing was saved. Please fix the problems marked below."
 msgstr ""
 
-#: includes/Admin/FormPage.php:309
+#: includes/Admin/FormPage.php:311
 msgid "Page"
 msgstr ""
 
-#: includes/Admin/FormPage.php:311
+#: includes/Admin/FormPage.php:313
 msgid "Select a page…"
 msgstr ""
 
-#: includes/Admin/FormPage.php:325
+#: includes/Admin/FormPage.php:327
 msgid "Open"
 msgstr ""
 
-#: includes/Admin/FormPage.php:355
+#: includes/Admin/FormPage.php:358
 msgid "View this page"
 msgstr ""
 
-#: includes/Admin/FormPage.php:368
+#: includes/Admin/FormPage.php:373
 msgid "Page title"
 msgstr ""
 
-#: includes/Admin/FormPage.php:374
+#: includes/Admin/FormPage.php:379
 msgid ""
 "This is the title people see in Google. Leave empty to use the page's normal"
 " title."
 msgstr ""
 
-#: includes/Admin/FormPage.php:378
+#: includes/Admin/FormPage.php:383
 msgid "Meta description"
 msgstr ""
 
-#: includes/Admin/FormPage.php:384
+#: includes/Admin/FormPage.php:389
 msgid ""
 "A short summary shown under the title in Google. Leave empty to let Google "
 "choose."
 msgstr ""
 
-#: includes/Admin/FormPage.php:388
+#: includes/Admin/FormPage.php:393
 msgid "Page address (URL slug)"
 msgstr ""
 
-#: includes/Admin/FormPage.php:395
+#: includes/Admin/FormPage.php:400
 msgid ""
 "This page is live. If you change its address, visitors who use the old "
 "address are sent to the new one automatically."
 msgstr ""
 
-#: includes/Admin/FormPage.php:396
+#: includes/Admin/FormPage.php:401
 msgid ""
 "The last part of the page web address. Leave empty to let WordPress choose."
 msgstr ""
 
-#: includes/Admin/FormPage.php:400
+#: includes/Admin/FormPage.php:405
 msgid "Canonical address"
 msgstr ""
 
-#: includes/Admin/FormPage.php:406
+#: includes/Admin/FormPage.php:411
 msgid ""
 "The main web address for this page, starting with https://. Leave empty to "
 "use the page's own address."
 msgstr ""
 
-#: includes/Admin/FormPage.php:411
+#: includes/Admin/FormPage.php:416
 msgid "Save changes"
+msgstr ""
+
+#: includes/Admin/FormPage.php:435
+msgid "No description yet. Google will choose the text itself."
+msgstr ""
+
+#: includes/Admin/FormPage.php:441
+#, php-format
+msgid "%s characters"
+msgstr ""
+
+#: includes/Admin/FormPage.php:442
+msgid "a little short"
+msgstr ""
+
+#: includes/Admin/FormPage.php:443
+msgid "good length"
+msgstr ""
+
+#: includes/Admin/FormPage.php:444
+msgid "may be cut off in Google"
+msgstr ""
+
+#: includes/Admin/FormPage.php:454
+msgid "How this page may look in Google"
+msgstr ""
+
+#: includes/Admin/FormPage.php:460
+msgid ""
+"This is a guide that updates as you type. Google decides what it really "
+"shows."
 msgstr ""
 
 #: includes/Admin/Menu.php:77

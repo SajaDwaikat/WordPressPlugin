@@ -9,6 +9,8 @@ declare( strict_types=1 );
 
 namespace SiteOwnerSEO\Admin;
 
+use SiteOwnerSEO\Checks\MetaDescriptionCheck;
+use SiteOwnerSEO\Checks\TitleCheck;
 use SiteOwnerSEO\Compatibility;
 use SiteOwnerSEO\PostTypes;
 use SiteOwnerSEO\SeoFields;
@@ -347,6 +349,7 @@ final class FormPage {
 		}
 		$messages = self::error_messages();
 		$is_live  = in_array( $post->post_status, array( 'publish', 'private' ), true );
+		wp_enqueue_script( 'sos-form-preview', SOS_URL . 'assets/js/form-preview.js', array(), SOS_VERSION, true );
 		?>
 		<div class="sos-card">
 			<h2><?php echo esc_html( '' !== trim( $post->post_title ) ? $post->post_title : __( '(no title)', 'site-owner-seo' ) ); ?></h2>
@@ -360,6 +363,8 @@ final class FormPage {
 				<?php wp_nonce_field( self::ACTION ); ?>
 				<input type="hidden" name="action" value="<?php echo esc_attr( self::ACTION ); ?>" />
 				<input type="hidden" name="post_id" value="<?php echo esc_attr( (string) $post->ID ); ?>" />
+
+				<?php $this->render_preview( $post ); ?>
 
 				<table class="form-table" role="presentation">
 					<?php
@@ -415,6 +420,49 @@ final class FormPage {
 	}
 
 	/**
+	 * Prints the Google-style preview. The script fills it and keeps it in step with the fields.
+	 *
+	 * @param \WP_Post $post The page.
+	 * @return void
+	 */
+	private function render_preview( \WP_Post $post ): void {
+		$title = '' !== trim( $post->post_title ) ? $post->post_title : __( '(no title)', 'site-owner-seo' );
+		$attrs = array(
+			'data-site'           => get_bloginfo( 'name' ),
+			'data-url'            => (string) get_permalink( $post ),
+			'data-slug'           => $post->post_name,
+			'data-fallback-title' => $title,
+			'data-no-description' => __( 'No description yet. Google will choose the text itself.', 'site-owner-seo' ),
+			'data-title-min'      => (string) TitleCheck::MIN_LENGTH,
+			'data-title-max'      => (string) TitleCheck::MAX_LENGTH,
+			'data-desc-min'       => (string) MetaDescriptionCheck::MIN_LENGTH,
+			'data-desc-max'       => (string) MetaDescriptionCheck::MAX_LENGTH,
+			/* translators: %s: number of characters */
+			'data-count'          => __( '%s characters', 'site-owner-seo' ),
+			'data-short'          => __( 'a little short', 'site-owner-seo' ),
+			'data-good'           => __( 'good length', 'site-owner-seo' ),
+			'data-long'           => __( 'may be cut off in Google', 'site-owner-seo' ),
+		);
+		?>
+		<div class="sos-preview" id="sos-preview"
+		<?php
+		foreach ( $attrs as $name => $value ) {
+			printf( ' %1$s="%2$s"', esc_attr( $name ), esc_attr( $value ) );
+		}
+		?>
+		>
+			<h3><?php esc_html_e( 'How this page may look in Google', 'site-owner-seo' ); ?></h3>
+			<div class="sos-serp">
+				<div class="sos-serp-site"><span class="sos-serp-name" dir="auto"></span><span class="sos-serp-url" dir="ltr"></span></div>
+				<div class="sos-serp-title" dir="auto"></div>
+				<div class="sos-serp-desc" dir="auto"></div>
+			</div>
+			<p class="description"><?php esc_html_e( 'This is a guide that updates as you type. Google decides what it really shows.', 'site-owner-seo' ); ?></p>
+		</div>
+		<?php
+	}
+
+	/**
 	 * Prints one labelled field with its help text and any problem.
 	 *
 	 * @param string $name     Form field name.
@@ -440,6 +488,9 @@ final class FormPage {
 					<textarea id="<?php echo esc_attr( $name ); ?>" name="<?php echo esc_attr( $name ); ?>" rows="3" class="large-text" dir="<?php echo esc_attr( $dir ); ?>" aria-describedby="<?php echo esc_attr( $name ); ?>-help"><?php echo esc_textarea( $value ); ?></textarea>
 				<?php else : ?>
 					<input type="text" id="<?php echo esc_attr( $name ); ?>" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $value ); ?>" class="large-text" dir="<?php echo esc_attr( $dir ); ?>" aria-describedby="<?php echo esc_attr( $name ); ?>-help" />
+				<?php endif; ?>
+				<?php if ( 'title' === $key || 'description' === $key ) : ?>
+					<p class="sos-counter" id="<?php echo esc_attr( $name ); ?>-counter" aria-live="polite"></p>
 				<?php endif; ?>
 				<?php if ( '' !== $problem ) : ?>
 					<p class="sos-error" role="alert"><?php echo esc_html( $problem ); ?></p>

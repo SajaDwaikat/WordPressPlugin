@@ -1,0 +1,103 @@
+/*
+ * Site Owner SEO: live Google-style preview and character counters in the SEO Management form.
+ * Everything is written with textContent, so typed text is never treated as HTML.
+ */
+( function () {
+	'use strict';
+
+	var box = document.getElementById( 'sos-preview' );
+	if ( ! box ) {
+		return;
+	}
+
+	var data = box.dataset;
+	var fields = {
+		title: document.getElementById( 'sos_title' ),
+		description: document.getElementById( 'sos_description' ),
+		slug: document.getElementById( 'sos_slug' )
+	};
+	var out = {
+		site: box.querySelector( '.sos-serp-name' ),
+		url: box.querySelector( '.sos-serp-url' ),
+		title: box.querySelector( '.sos-serp-title' ),
+		desc: box.querySelector( '.sos-serp-desc' )
+	};
+	var limits = {
+		title: { min: parseInt( data.titleMin, 10 ), max: parseInt( data.titleMax, 10 ) },
+		description: { min: parseInt( data.descMin, 10 ), max: parseInt( data.descMax, 10 ) }
+	};
+
+	function length( text ) {
+		return Array.from( text ).length; // Counts letters, not UTF-16 pieces, so Arabic and emoji are exact.
+	}
+
+	function fill( template, value ) {
+		return template.replace( '%s', String( value ) );
+	}
+
+	function displayUrl() {
+		var parsed;
+		try {
+			parsed = new URL( data.url );
+		} catch ( e ) {
+			return data.url;
+		}
+		var segments = parsed.pathname.split( '/' ).filter( Boolean ).map( function ( part ) {
+			try {
+				return decodeURIComponent( part );
+			} catch ( e ) {
+				return part;
+			}
+		} );
+		var slug = fields.slug ? fields.slug.value.trim().toLowerCase().replace( /\s+/g, '-' ) : '';
+		var index = segments.lastIndexOf( data.slug );
+		if ( slug && data.slug && index !== -1 ) {
+			segments[ index ] = slug;
+		}
+		return [ parsed.host ].concat( segments ).join( ' › ' );
+	}
+
+	function counter( key ) {
+		var field = fields[ key ];
+		var note = document.getElementById( 'sos_' + key + '-counter' );
+		if ( ! field || ! note ) {
+			return;
+		}
+		var count = length( field.value.trim() );
+		var state = 'good';
+		var label = data.good;
+		if ( 0 === count ) {
+			state = 'empty';
+			label = '';
+		} else if ( count < limits[ key ].min ) {
+			state = 'short';
+			label = data.short;
+		} else if ( count > limits[ key ].max ) {
+			state = 'long';
+			label = data.long;
+		}
+		note.textContent = fill( data.count, count ) + ( label ? ' · ' + label : '' );
+		note.className = 'sos-counter sos-counter-' + state;
+	}
+
+	function update() {
+		var title = fields.title ? fields.title.value.trim() : '';
+		var description = fields.description ? fields.description.value.trim() : '';
+
+		out.site.textContent = data.site;
+		out.url.textContent = displayUrl();
+		out.title.textContent = '' !== title ? title : data.fallbackTitle;
+		out.desc.textContent = '' !== description ? description : data.noDescription;
+		out.desc.classList.toggle( 'sos-serp-muted', '' === description );
+
+		counter( 'title' );
+		counter( 'description' );
+	}
+
+	[ fields.title, fields.description, fields.slug ].forEach( function ( field ) {
+		if ( field ) {
+			field.addEventListener( 'input', update );
+		}
+	} );
+	update();
+}() );

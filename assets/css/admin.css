@@ -80,3 +80,83 @@
 	justify-content: space-between;
 	padding-block: 6px;
 }
+
+/* Google-style preview and character counters in the SEO Management form. */
+.sos-preview {
+	margin-block: 12px 4px;
+}
+
+.sos-preview h3 {
+	margin-block: 0 8px;
+}
+
+.sos-serp {
+	background: #fff;
+	border: 1px solid #dadce0;
+	border-radius: 8px;
+	padding: 16px 20px;
+	max-inline-size: 640px;
+	font-family: Arial, sans-serif;
+}
+
+.sos-serp-site {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	align-items: baseline;
+	font-size: 14px;
+	color: #202124;
+}
+
+.sos-serp-url {
+	color: #4d5156;
+	font-size: 12px;
+	overflow-wrap: anywhere;
+}
+
+.sos-serp-title {
+	color: #1a0dab;
+	font-size: 20px;
+	line-height: 1.3;
+	margin-block: 4px;
+	overflow: hidden;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+}
+
+.sos-serp-desc {
+	color: #4d5156;
+	font-size: 14px;
+	line-height: 1.58;
+	overflow: hidden;
+	display: -webkit-box;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+}
+
+.sos-serp-muted {
+	font-style: italic;
+	color: #787c82;
+}
+
+.sos-counter {
+	margin-block: 4px 0;
+	font-size: 12px;
+}
+
+.sos-counter-good {
+	color: #1a7f37;
+}
+
+.sos-counter-short {
+	color: #996800;
+}
+
+.sos-counter-long {
+	color: #b32d2e;
+}
+
+.sos-counter-empty {
+	color: #50575e;
+}

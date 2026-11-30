@@ -6,6 +6,7 @@
 - New: detects other SEO plugins (Yoast, Rank Math, All in One SEO, SEOPress, The SEO Framework, SmartCrawl); while one is active, nothing is printed on live pages and a notice explains why. Filter: `sos_output_enabled`.
 - New: image alt text check (main content only; decorative images, tracking pixels, header and footer are skipped).
 - New: the score includes the H1 and alt text checks. Both read each page once and share the saved result.
+- New: live Google-style preview and character counters (title and description) in the SEO Management form.
 - Improved: the alt text card shows the file names of images without a description and explains that images from the theme or template are not in the page editor.
 - Improved: slow pages get 10 seconds to answer and show a clear message instead of a technical error.
 - Fixed: the theme could print a second meta description next to the saved one.
