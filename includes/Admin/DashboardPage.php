@@ -299,6 +299,10 @@ final class DashboardPage {
 		foreach ( $result['counts'] as $post_id => $count ) {
 			/* translators: %s: number of images on the page that have no alt text */
 			$by_page[ $post_id ][] = sprintf( __( 'Images without a description: %s', 'site-owner-seo' ), number_format_i18n( $count ) );
+			if ( ! empty( $result['files'][ $post_id ] ) ) {
+				/* translators: %s: file names of images without alt text, separated by commas */
+				$by_page[ $post_id ][] = sprintf( __( 'Files: %s', 'site-owner-seo' ), implode( ', ', $result['files'][ $post_id ] ) );
+			}
 		}
 
 		if ( ! $by_page ) {
@@ -309,7 +313,7 @@ final class DashboardPage {
 				esc_html( number_format_i18n( count( $by_page ) ) ),
 				esc_html__( 'pages have images without a description. If an image is only decoration, you can leave it.', 'site-owner-seo' )
 			);
-			echo '<p class="description">' . esc_html__( 'Open the page in the editor, select the image and fill in "Alternative text". Describe what the image shows in a short sentence.', 'site-owner-seo' ) . '</p>';
+			echo '<p class="description">' . esc_html__( 'Open the page in the editor, select the image and fill in "Alternative text". If you cannot find the image in the editor, it comes from your theme or template (for example on a home page). Fix it in the Site Editor, or in the theme files, using the file name shown.', 'site-owner-seo' ) . '</p>';
 			$this->render_problem_list( $by_page, __( 'Open page', 'site-owner-seo' ), true );
 		}
 
@@ -372,7 +376,7 @@ final class DashboardPage {
 				printf(
 					'<li><span dir="auto">%1$s</span> <span class="description">%2$s</span></li>',
 					esc_html( '' !== $title ? $title : __( '(no title)', 'site-owner-seo' ) ),
-					esc_html( 'later' === $reason ? __( 'Will be read on your next visit', 'site-owner-seo' ) : $reason )
+					esc_html( 'later' === $reason ? __( 'Will be read on your next visit', 'site-owner-seo' ) : ( 'timeout' === $reason ? __( 'The page took too long to answer. It will be tried again on your next visit.', 'site-owner-seo' ) : $reason ) )
 				);
 			}
 			echo '</ul>';

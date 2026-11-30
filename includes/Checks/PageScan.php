@@ -35,7 +35,7 @@ final class PageScan {
 	/**
 	 * Version of the saved result format. Raise it when the answers kept per page change.
 	 */
-	private const FORMAT = 2;
+	private const FORMAT = 3;
 
 	/**
 	 * Opens every published page and collects what the page checks need.
@@ -73,6 +73,7 @@ final class PageScan {
 					'h1'          => (int) $kept['h1'],
 					'images'      => (int) $kept['images'],
 					'alt_missing' => (int) $kept['alt_missing'],
+					'alt_files'   => isset( $kept['alt_files'] ) && is_array( $kept['alt_files'] ) ? array_map( 'strval', $kept['alt_files'] ) : array(),
 				);
 				continue;
 			}
@@ -86,14 +87,14 @@ final class PageScan {
 			$response = wp_remote_get(
 				(string) get_permalink( $id ),
 				array(
-					'timeout'     => 5,
+					'timeout'     => 10,
 					'redirection' => 3,
 					'sslverify'   => apply_filters( 'https_local_ssl_verify', false ), // Same rule WordPress uses for requests to itself.
 					'user-agent'  => 'SiteOwnerSEO/' . SOS_VERSION,
 				)
 			);
 			if ( is_wp_error( $response ) ) {
-				$unread[ $id ] = $response->get_error_message();
+				$unread[ $id ] = 0 === strpos( $response->get_error_message(), 'cURL error 28' ) ? 'timeout' : $response->get_error_message();
 				continue;
 			}
 			$code = (int) wp_remote_retrieve_response_code( $response );
@@ -108,6 +109,7 @@ final class PageScan {
 				'h1'          => H1Check::count_h1( $html ),
 				'images'      => $images['images'],
 				'alt_missing' => $images['missing'],
+				'alt_files'   => $images['missing'] > 0 ? ImageAltCheck::missing_files( $html ) : array(),
 			);
 			set_transient( $key, $answer, self::CACHE_SECONDS );
 			$pages[ $id ] = $answer;

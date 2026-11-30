@@ -72,23 +72,12 @@ final class ImageAltCheck {
 	 * @return array{images:int,missing:int}
 	 */
 	public static function analyse( string $html ): array {
-		$html = H1Check::strip_noise( $html );
-		if ( 1 === preg_match( '#<main\b.*?</main>#is', $html, $main ) ) {
-			$html = $main[0];
-		}
-
 		$images  = 0;
 		$missing = 0;
-		if ( preg_match_all( '#<img\b(?:[^>"\']|"[^"]*"|\'[^\']*\')*>#i', $html, $tags ) ) {
-			foreach ( $tags[0] as $tag ) {
-				$attributes = self::attributes( $tag );
-				if ( ! self::needs_alt( $attributes ) ) {
-					continue;
-				}
-				++$images;
-				if ( '' === trim( html_entity_decode( $attributes['alt'] ?? '' ) ) ) {
-					++$missing;
-				}
+		foreach ( self::main_images( $html ) as $attributes ) {
+			++$images;
+			if ( self::lacks_alt( $attributes ) ) {
+				++$missing;
 			}
 		}
 
@@ -96,6 +85,61 @@ final class ImageAltCheck {
 			'images'  => $images,
 			'missing' => $missing,
 		);
+	}
+
+	/**
+	 * File names of the first images in the main content that have no alt text, so the owner can find them. Pure PHP.
+	 *
+	 * @param string $html  Page HTML.
+	 * @param int    $limit Most names to return.
+	 * @return string[]
+	 */
+	public static function missing_files( string $html, int $limit = 3 ): array {
+		$files = array();
+		foreach ( self::main_images( $html ) as $attributes ) {
+			if ( ! self::lacks_alt( $attributes ) ) {
+				continue;
+			}
+			$path    = (string) wp_parse_url( $attributes['src'] ?? '', PHP_URL_PATH );
+			$name    = '' !== $path ? basename( $path ) : '';
+			$files[] = '' !== $name ? $name : '(inline image)';
+			if ( count( $files ) >= $limit ) {
+				break;
+			}
+		}
+		return $files;
+	}
+
+	/**
+	 * Attributes of every image in the main content that needs alt text.
+	 *
+	 * @param string $html Page HTML.
+	 * @return array<int,array<string,string>>
+	 */
+	private static function main_images( string $html ): array {
+		$html = H1Check::strip_noise( $html );
+		if ( 1 === preg_match( '#<main\b.*?</main>#is', $html, $main ) ) {
+			$html = $main[0];
+		}
+
+		$found = array();
+		if ( preg_match_all( '#<img\b(?:[^>"\']|"[^"]*"|\'[^\']*\')*>#i', $html, $tags ) ) {
+			foreach ( $tags[0] as $tag ) {
+				$attributes = self::attributes( $tag );
+				if ( self::needs_alt( $attributes ) ) {
+					$found[] = $attributes;
+				}
+			}
+		}
+		return $found;
+	}
+
+	/**
+	 * @param array<string,string> $attributes Attributes of the image.
+	 * @return bool
+	 */
+	private static function lacks_alt( array $attributes ): bool {
+		return '' === trim( html_entity_decode( $attributes['alt'] ?? '' ) );
 	}
 
 	/**
@@ -108,12 +152,14 @@ final class ImageAltCheck {
 	public static function from_scan( array $scan ): array {
 		$missing = array();
 		$counts  = array();
+		$files   = array();
 		$images  = 0;
 		foreach ( $scan['pages'] as $id => $page ) {
 			$images += (int) $page['images'];
 			if ( (int) $page['alt_missing'] > 0 ) {
 				$missing[]        = (int) $id;
 				$counts[ (int) $id ] = (int) $page['alt_missing'];
+				$files[ (int) $id ]  = (array) ( $page['alt_files'] ?? array() );
 			}
 		}
 
@@ -123,6 +169,7 @@ final class ImageAltCheck {
 			'images'   => $images,
 			'problems' => array( 'missing' => $missing ),
 			'counts'   => $counts,
+			'files'    => $files,
 		);
 	}
 }

@@ -44,7 +44,7 @@ msgstr ""
 
 #: includes/Admin/DashboardPage.php:111 includes/Admin/DashboardPage.php:156
 #: includes/Admin/DashboardPage.php:232 includes/Admin/DashboardPage.php:292
-#: includes/Admin/DashboardPage.php:329
+#: includes/Admin/DashboardPage.php:333
 msgid "No published pages or posts were found."
 msgstr ""
 
@@ -94,7 +94,7 @@ msgstr ""
 msgid "Edit title"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:215 includes/Admin/DashboardPage.php:374
+#: includes/Admin/DashboardPage.php:215 includes/Admin/DashboardPage.php:378
 #: includes/Admin/FormPage.php:314 includes/Admin/FormPage.php:352
 msgid "(no title)"
 msgstr ""
@@ -145,140 +145,152 @@ msgstr ""
 msgid "Images without a description: %s"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:305
+#: includes/Admin/DashboardPage.php:304
+#, php-format
+msgid "Files: %s"
+msgstr ""
+
+#: includes/Admin/DashboardPage.php:309
 msgid "Every image we could read has a description."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:310
+#: includes/Admin/DashboardPage.php:314
 msgid ""
 "pages have images without a description. If an image is only decoration, you"
 " can leave it."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:312
+#: includes/Admin/DashboardPage.php:316
 msgid ""
 "Open the page in the editor, select the image and fill in \"Alternative "
-"text\". Describe what the image shows in a short sentence."
+"text\". If you cannot find the image in the editor, it comes from your theme"
+" or template (for example on a home page). Fix it in the Site Editor, or in "
+"the theme files, using the file name shown."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:313 includes/Admin/DashboardPage.php:356
+#: includes/Admin/DashboardPage.php:317 includes/Admin/DashboardPage.php:360
 msgid "Open page"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:317
+#: includes/Admin/DashboardPage.php:321
 msgid ""
 "Some pages could not be read yet. They are listed in the Main heading card "
 "above."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:336
+#: includes/Admin/DashboardPage.php:340
 msgid "No H1 heading"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:337
+#: includes/Admin/DashboardPage.php:341
 msgid "More than one H1 heading"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:348
+#: includes/Admin/DashboardPage.php:352
 msgid "Every page we could read has exactly one H1 heading."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:353
+#: includes/Admin/DashboardPage.php:357
 msgid ""
 "pages need a fix to their main heading. The heading comes from your theme or"
 " page content, not from this plugin."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:355
+#: includes/Admin/DashboardPage.php:359
 msgid ""
 "Open the page in the editor and make sure the page title is the only H1."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:363
+#: includes/Admin/DashboardPage.php:367
 #, php-format
 msgid ""
 "Read %1$s of %2$s pages. The others could not be read, or will be read on "
 "your next visit."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:375
+#: includes/Admin/DashboardPage.php:379
 msgid "Will be read on your next visit"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:389
-msgid "Pages with no meta description"
-msgstr ""
-
-#: includes/Admin/DashboardPage.php:390
-msgid "Pages with a meta description that is too short"
-msgstr ""
-
-#: includes/Admin/DashboardPage.php:391
-msgid "Pages with a meta description that is too long"
-msgstr ""
-
-#: includes/Admin/DashboardPage.php:392
-msgid "Pages with no title"
+#: includes/Admin/DashboardPage.php:379
+msgid ""
+"The page took too long to answer. It will be tried again on your next visit."
 msgstr ""
 
 #: includes/Admin/DashboardPage.php:393
-msgid "Pages with a title that is too short"
+msgid "Pages with no meta description"
 msgstr ""
 
 #: includes/Admin/DashboardPage.php:394
-msgid "Pages with a title that is too long"
+msgid "Pages with a meta description that is too short"
 msgstr ""
 
 #: includes/Admin/DashboardPage.php:395
-msgid "Pages that share a title with another page"
+msgid "Pages with a meta description that is too long"
 msgstr ""
 
 #: includes/Admin/DashboardPage.php:396
-msgid "Pages whose canonical is not a full web address"
+msgid "Pages with no title"
 msgstr ""
 
 #: includes/Admin/DashboardPage.php:397
-msgid "Pages whose canonical points to another website"
+msgid "Pages with a title that is too short"
 msgstr ""
 
 #: includes/Admin/DashboardPage.php:398
-msgid "Pages whose canonical uses http instead of https"
+msgid "Pages with a title that is too long"
 msgstr ""
 
 #: includes/Admin/DashboardPage.php:399
-msgid "Pages whose canonical points to a different page"
+msgid "Pages that share a title with another page"
 msgstr ""
 
 #: includes/Admin/DashboardPage.php:400
-msgid "Pages with no H1 heading"
+msgid "Pages whose canonical is not a full web address"
 msgstr ""
 
 #: includes/Admin/DashboardPage.php:401
-msgid "Pages with more than one H1 heading"
+msgid "Pages whose canonical points to another website"
 msgstr ""
 
 #: includes/Admin/DashboardPage.php:402
+msgid "Pages whose canonical uses http instead of https"
+msgstr ""
+
+#: includes/Admin/DashboardPage.php:403
+msgid "Pages whose canonical points to a different page"
+msgstr ""
+
+#: includes/Admin/DashboardPage.php:404
+msgid "Pages with no H1 heading"
+msgstr ""
+
+#: includes/Admin/DashboardPage.php:405
+msgid "Pages with more than one H1 heading"
+msgstr ""
+
+#: includes/Admin/DashboardPage.php:406
 msgid "Pages with images that have no description (alt text)"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:414
+#: includes/Admin/DashboardPage.php:418
 msgid ""
 "No published pages or posts were found, so there is nothing to score yet."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:428
+#: includes/Admin/DashboardPage.php:432
 msgid "No problems found. Your pages pass every check."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:430
+#: includes/Admin/DashboardPage.php:434
 msgid "Fix these first"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:448
+#: includes/Admin/DashboardPage.php:452
 msgid "Fix the first one"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:454
+#: includes/Admin/DashboardPage.php:458
 msgid ""
 "The score is the share of checks your pages pass: a good description, a good"
 " title, a sound canonical address, a single H1 heading, and a description "
