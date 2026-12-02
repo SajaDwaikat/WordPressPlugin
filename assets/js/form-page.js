@@ -90,14 +90,81 @@
 		} );
 	} );
 
+	// 2b. Reset or restore every field at once.
+	var toolsMsg = document.getElementById( 'sos-tools-msg' );
+	function all( selector, clear, message ) {
+		Array.prototype.forEach.call( form.querySelectorAll( selector ), function ( btn ) {
+			var el = field( btn.getAttribute( 'data-target' ) );
+			if ( el ) {
+				el.value = clear ? '' : ( el.getAttribute( 'data-initial' ) || '' );
+				el.dispatchEvent( new Event( 'input', { bubbles: true } ) );
+			}
+		} );
+		if ( toolsMsg ) {
+			toolsMsg.textContent = message;
+		}
+	}
+	var resetAll = document.getElementById( 'sos-reset-all' );
+	var restoreAll = document.getElementById( 'sos-restore-all' );
+	if ( resetAll && toolsMsg ) {
+		resetAll.addEventListener( 'click', function () {
+			all( '.sos-clear', true, toolsMsg.getAttribute( 'data-reset' ) || '' );
+		} );
+	}
+	if ( restoreAll && toolsMsg ) {
+		restoreAll.addEventListener( 'click', function () {
+			all( '.sos-reset', false, toolsMsg.getAttribute( 'data-restore' ) || '' );
+		} );
+	}
+
+	// 2c. Confirm before changing the address of a live page.
+	var live = document.getElementById( 'sos-live' );
+	var slugField = field( 'sos_slug' );
+	var dialog = document.getElementById( 'sos-confirm' );
+	var confirmed = false;
+	if ( live && '1' === live.value && slugField && dialog ) {
+		var yes = document.getElementById( 'sos-confirm-yes' );
+		var no = document.getElementById( 'sos-confirm-no' );
+		form.addEventListener( 'submit', function ( event ) {
+			var changed = slugField.value.trim() !== ( slugField.getAttribute( 'data-initial' ) || '' ).trim();
+			if ( confirmed || ! changed ) {
+				return;
+			}
+			event.preventDefault();
+			saving = false;
+			var addr = document.getElementById( 'sos-fulladdr' );
+			document.getElementById( 'sos-confirm-new' ).textContent = addr ? addr.textContent : slugField.value;
+			var preview = document.getElementById( 'sos-preview' );
+			var oldUrl = preview ? preview.getAttribute( 'data-url' ) : '';
+			document.getElementById( 'sos-confirm-old' ).textContent = oldUrl;
+			dialog.hidden = false;
+			yes.focus();
+		}, true );
+		yes.addEventListener( 'click', function () {
+			confirmed = true;
+			saving = true;
+			dialog.hidden = true;
+			form.submit();
+		} );
+		no.addEventListener( 'click', function () {
+			dialog.hidden = true;
+			slugField.focus();
+		} );
+		dialog.addEventListener( 'keydown', function ( event ) {
+			if ( 'Escape' === event.key ) {
+				no.click();
+			}
+		} );
+	}
+
 	// 3. Unsaved changes.
 	Array.prototype.forEach.call( form.querySelectorAll( 'input[name^="sos_alt"]' ), function ( el ) {
 		el.addEventListener( 'input', function () {
 			dirty = true;
 		} );
 	} );
-	form.addEventListener( 'submit', function () {
-		saving = true;
+	form.addEventListener( 'submit', function ( event ) {
+		saving = ! event.defaultPrevented;
 	} );
 	window.addEventListener( 'beforeunload', function ( event ) {
 		if ( dirty && ! saving ) {

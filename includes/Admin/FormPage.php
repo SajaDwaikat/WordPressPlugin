@@ -414,6 +414,8 @@ final class FormPage {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$message = isset( $_GET['sos_msg'] ) ? sanitize_key( wp_unslash( (string) $_GET['sos_msg'] ) ) : '';
 		$post    = $post_id ? get_post( $post_id ) : null;
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$fix = isset( $_GET['sos_fix'] ) ? DashboardPage::issue_line( sanitize_key( wp_unslash( (string) $_GET['sos_fix'] ) ) ) : '';
 
 		if ( $post && ( ! in_array( $post->post_type, self::post_types(), true ) || ! current_user_can( 'edit_post', $post_id ) ) ) {
 			$post = null;
@@ -435,11 +437,17 @@ final class FormPage {
 			<header class="sos-head">
 				<div>
 					<h1><?php esc_html_e( 'SEO Management', 'site-owner-seo' ); ?></h1>
-					<p class="sos-muted"><?php esc_html_e( 'Choose a page, then write the title and description people see in Google.', 'site-owner-seo' ); ?></p>
+					<p class="sos-muted"><?php esc_html_e( 'Choose a page, then change how it looks in search results.', 'site-owner-seo' ); ?></p>
 				</div>
 			</header>
 			<?php Compatibility::render_notice(); ?>
-			<?php $this->render_notice( $message ); ?>
+			<?php $this->render_notice( $message, $post ); ?>
+			<?php if ( $post && '' !== $fix && '' === $message ) : ?>
+				<div class="sos-fixing" role="status">
+					<span><strong><?php esc_html_e( 'You came here to fix:', 'site-owner-seo' ); ?></strong> <?php echo esc_html( $fix ); ?></span>
+					<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . Menu::DASHBOARD_SLUG ) ); ?>"><?php esc_html_e( 'Back to SEO Insights', 'site-owner-seo' ); ?></a>
+				</div>
+			<?php endif; ?>
 
 			<div class="sos-cols">
 				<?php $this->render_finder( $post ? $post->ID : 0 ); ?>
@@ -461,7 +469,7 @@ final class FormPage {
 	 * @param string $message Message code from the address.
 	 * @return void
 	 */
-	private function render_notice( string $message ): void {
+	private function render_notice( string $message, ?\WP_Post $post = null ): void {
 		$notices = array(
 			'saved'         => array( 'success', __( 'Saved. Your changes are stored for this page.', 'site-owner-seo' ) ),
 			'alt_saved'     => array( 'success', __( 'Saved, including the image descriptions. Check the page again to see the new score.', 'site-owner-seo' ) ),
@@ -474,10 +482,20 @@ final class FormPage {
 		if ( ! isset( $notices[ $message ] ) ) {
 			return;
 		}
+		$view = '';
+		if ( $post && in_array( $message, array( 'saved', 'alt_saved', 'slug_adjusted' ), true ) && 'publish' === $post->post_status ) {
+			$view = sprintf(
+				' <a href="%1$s" target="_blank" rel="noopener">%2$s<span class="screen-reader-text"> %3$s</span></a>',
+				esc_url( (string) get_permalink( $post ) ),
+				esc_html__( 'View page', 'site-owner-seo' ),
+				esc_html__( '(opens in a new tab)', 'site-owner-seo' )
+			);
+		}
 		printf(
-			'<div class="notice notice-%1$s is-dismissible"><p>%2$s</p></div>',
+			'<div class="notice notice-%1$s is-dismissible" role="status"><p>%2$s%3$s</p></div>',
 			esc_attr( $notices[ $message ][0] ),
-			esc_html( $notices[ $message ][1] )
+			esc_html( $notices[ $message ][1] ),
+			$view // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above.
 		);
 	}
 
@@ -563,9 +581,11 @@ final class FormPage {
 		$is_live  = in_array( $post->post_status, array( 'publish', 'private' ), true );
 		wp_enqueue_script( 'sos-form-preview', SOS_URL . 'assets/js/form-preview.js', array(), SOS_VERSION, true );
 		?>
-		<h2 class="sos-form-title"><?php esc_html_e( 'SEO settings for', 'site-owner-seo' ); ?> <bdi dir="auto"><?php echo esc_html( '' !== trim( $post->post_title ) ? $post->post_title : __( '(no title)', 'site-owner-seo' ) ); ?></bdi></h2>
-		<p class="sos-muted"><a href="<?php echo esc_url( (string) get_permalink( $post ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'View this page', 'site-owner-seo' ); ?></a></p>
+		<div class="sos-edit">
+		<div class="sos-edit-main">
 		<div class="sos-panel">
+			<h2 class="sos-form-title"><?php esc_html_e( 'SEO settings for', 'site-owner-seo' ); ?> <bdi dir="auto"><?php echo esc_html( '' !== trim( $post->post_title ) ? $post->post_title : __( '(no title)', 'site-owner-seo' ) ); ?></bdi></h2>
+			<p class="sos-muted sos-card-sub"><?php esc_html_e( 'How this page appears in Google and other search engines.', 'site-owner-seo' ); ?> <a href="<?php echo esc_url( (string) get_permalink( $post ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'View this page', 'site-owner-seo' ); ?></a></p>
 
 			<form method="post" class="sos-form" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>"
 				data-unsaved="<?php echo esc_attr__( 'You have changes that are not saved yet.', 'site-owner-seo' ); ?>">
@@ -573,8 +593,7 @@ final class FormPage {
 				<input type="hidden" name="action" value="<?php echo esc_attr( self::ACTION ); ?>" />
 				<input type="hidden" name="post_id" value="<?php echo esc_attr( (string) $post->ID ); ?>" />
 
-				<?php $this->render_preview( $post ); ?>
-
+				<input type="hidden" id="sos-live" value="<?php echo $is_live ? '1' : '0'; ?>" />
 				<div class="sos-fields">
 					<?php
 					$this->render_row(
@@ -624,8 +643,31 @@ final class FormPage {
 
 				<?php $this->render_images( $post ); ?>
 
-				<p class="sos-actions"><button type="submit" class="button button-primary sos-btn-primary"><?php esc_html_e( 'Save changes', 'site-owner-seo' ); ?></button></p>
+				<div class="sos-actionbar">
+					<p class="sos-muted sos-scope"><?php esc_html_e( 'Saves the values for this page only.', 'site-owner-seo' ); ?></p>
+					<button type="submit" class="button button-primary sos-btn-primary"><?php esc_html_e( 'Save changes', 'site-owner-seo' ); ?></button>
+					<button type="button" class="button sos-btn-secondary" id="sos-reset-all"><?php esc_html_e( 'Reset to default', 'site-owner-seo' ); ?></button>
+					<button type="button" class="button sos-btn-secondary" id="sos-restore-all"><?php esc_html_e( 'Restore previous value', 'site-owner-seo' ); ?></button>
+					<p class="sos-muted sos-tools-msg" id="sos-tools-msg" role="status" aria-live="polite"
+						data-reset="<?php echo esc_attr__( 'Fields cleared. Your site will use its default values after you save.', 'site-owner-seo' ); ?>"
+						data-restore="<?php echo esc_attr__( 'Previous values restored. Save to keep them.', 'site-owner-seo' ); ?>"></p>
+				</div>
+
+				<div class="sos-confirm" id="sos-confirm" role="alertdialog" aria-modal="true" aria-labelledby="sos-confirm-h" aria-describedby="sos-confirm-d" hidden>
+					<h3 id="sos-confirm-h"><?php esc_html_e( 'Check before saving', 'site-owner-seo' ); ?></h3>
+					<p id="sos-confirm-d"><?php esc_html_e( 'You are changing the address of a live page. People who saved the old link may see an error page.', 'site-owner-seo' ); ?></p>
+					<p><?php esc_html_e( 'Old:', 'site-owner-seo' ); ?> <bdi dir="ltr" id="sos-confirm-old"></bdi><br /><?php esc_html_e( 'New:', 'site-owner-seo' ); ?> <bdi dir="ltr" id="sos-confirm-new"></bdi></p>
+					<p>
+						<button type="button" class="button button-primary sos-btn-primary" id="sos-confirm-yes"><?php esc_html_e( 'Yes, save these changes', 'site-owner-seo' ); ?></button>
+						<button type="button" class="button sos-btn-secondary" id="sos-confirm-no"><?php esc_html_e( 'Go back and edit', 'site-owner-seo' ); ?></button>
+					</p>
+				</div>
 			</form>
+		</div>
+		</div>
+		<aside class="sos-edit-side" aria-labelledby="sos-prev-h">
+			<?php $this->render_preview( $post ); ?>
+		</aside>
 		</div>
 		<?php
 	}
@@ -708,6 +750,7 @@ final class FormPage {
 			'data-site'           => get_bloginfo( 'name' ),
 			'data-url'            => (string) get_permalink( $post ),
 			'data-slug'           => $post->post_name,
+			'data-live'           => in_array( $post->post_status, array( 'publish', 'private' ), true ) ? '1' : '0',
 			'data-fallback-title' => $title,
 			'data-no-description' => __( 'No description yet. Google will choose the text itself.', 'site-owner-seo' ),
 			'data-title-min'      => (string) TitleCheck::MIN_LENGTH,
@@ -728,7 +771,7 @@ final class FormPage {
 		}
 		?>
 		>
-			<h3><?php esc_html_e( 'How this page may look in Google', 'site-owner-seo' ); ?></h3>
+			<h2 id="sos-prev-h"><?php esc_html_e( 'Search result preview', 'site-owner-seo' ); ?></h2>
 			<div class="sos-serp">
 				<div class="sos-serp-site"><span class="sos-serp-name" dir="auto"></span><span class="sos-serp-url" dir="ltr"></span></div>
 				<div class="sos-serp-title" dir="auto"></div>
@@ -771,6 +814,16 @@ final class FormPage {
 				<input type="text" id="<?php echo esc_attr( $name ); ?>" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $value ); ?>" class="large-text sos-input" dir="<?php echo esc_attr( $dir ); ?>" data-initial="<?php echo esc_attr( $value ); ?>" aria-describedby="<?php echo esc_attr( $name ); ?>-help" />
 			<?php endif; ?>
 			<p class="description sos-help" id="<?php echo esc_attr( $name ); ?>-help"><?php echo esc_html( $help ); ?></p>
+			<?php if ( 'title' === $key ) : ?>
+				<p class="sos-warn-line" id="sos_title-warn" hidden data-text="<?php /* translators: %s: number of characters */ echo esc_attr__( 'This title is %s characters. Google usually shows about 60, so the end will be cut off.', 'site-owner-seo' ); ?>"></p>
+			<?php endif; ?>
+			<?php if ( 'title' === $key || 'description' === $key ) : ?>
+				<p class="sos-help sos-empty-note" id="<?php echo esc_attr( $name ); ?>-empty" hidden><?php esc_html_e( 'Empty, so your site uses the grey text shown in the box.', 'site-owner-seo' ); ?></p>
+			<?php endif; ?>
+			<?php if ( 'slug' === $key ) : ?>
+				<p class="sos-help sos-fulladdr"><?php esc_html_e( 'Full address:', 'site-owner-seo' ); ?> <bdi dir="ltr" id="sos-fulladdr"></bdi></p>
+				<p class="sos-warn-line" id="sos_slug-warn" hidden><?php esc_html_e( 'This page is already live. Changing its address can break links people have saved. You will be asked to confirm when you save.', 'site-owner-seo' ); ?></p>
+			<?php endif; ?>
 			<?php if ( '' !== $problem ) : ?>
 				<p class="sos-error" role="alert"><?php echo DashboardPage::icon( 'critical', 14 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed markup. ?> <?php echo esc_html( $problem ); ?></p>
 			<?php endif; ?>

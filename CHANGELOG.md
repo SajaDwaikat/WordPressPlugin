@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.3.0 (2026-11-30)
+- Changed: SEO Management follows the new design: sticky search preview beside the fields, "You came here to fix" banner from the dashboard, full address under the page address, warnings for a long title or a live page address change, a confirmation step before changing a live address, "View page" after saving, and a bottom action bar.
 - New: H1 check on the dashboard, with a "Check again now" button and the reason for any page that could not be read.
 - New: Arabic translation and refreshed translation template.
 - New: detects other SEO plugins (Yoast, Rank Math, All in One SEO, SEOPress, The SEO Framework, SmartCrawl); while one is active, nothing is printed on live pages and a notice explains why. Filter: `sos_output_enabled`.

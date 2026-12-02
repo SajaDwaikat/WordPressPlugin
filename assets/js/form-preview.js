@@ -80,7 +80,51 @@
 		note.className = 'sos-counter sos-counter-' + state;
 	}
 
+	function fullAddress() {
+		var slug = fields.slug ? fields.slug.value.trim().toLowerCase().replace( /\s+/g, '-' ) : '';
+		var url = data.url;
+		if ( slug && data.slug ) {
+			var at = url.lastIndexOf( data.slug );
+			if ( at !== -1 ) {
+				url = url.slice( 0, at ) + slug + url.slice( at + data.slug.length );
+			}
+		}
+		return url;
+	}
+
+	function extras() {
+		var title = fields.title ? fields.title.value.trim() : '';
+		var warn = document.getElementById( 'sos_title-warn' );
+		if ( warn ) {
+			var n = length( title );
+			warn.hidden = n <= limits.title.max;
+			warn.textContent = fill( warn.getAttribute( 'data-text' ) || '', n );
+		}
+		[ 'title', 'description' ].forEach( function ( key ) {
+			var note = document.getElementById( 'sos_' + key + '-empty' );
+			if ( note && fields[ key ] ) {
+				note.hidden = '' !== fields[ key ].value.trim();
+			}
+		} );
+		var addr = document.getElementById( 'sos-fulladdr' );
+		if ( addr ) {
+			addr.textContent = fullAddress();
+		}
+		var slugWarn = document.getElementById( 'sos_slug-warn' );
+		if ( slugWarn && fields.slug ) {
+			slugWarn.hidden = '1' !== data.live || fields.slug.value.trim() === ( fields.slug.getAttribute( 'data-initial' ) || '' ).trim();
+		}
+	}
+
+	if ( fields.title ) {
+		fields.title.placeholder = data.fallbackTitle + ' – ' + data.site;
+	}
+	if ( fields.description ) {
+		fields.description.placeholder = data.noDescription;
+	}
+
 	function update() {
+		extras();
 		var title = fields.title ? fields.title.value.trim() : '';
 		var description = fields.description ? fields.description.value.trim() : '';
 

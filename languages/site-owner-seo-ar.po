@@ -46,7 +46,7 @@ msgstr "الروابط الأساسية (Canonical)"
 msgid "Main heading (H1)"
 msgstr "العنوان الرئيسي (H1)"
 
-#: includes/Admin/DashboardPage.php:106 includes/Admin/FormPage.php:641
+#: includes/Admin/DashboardPage.php:106 includes/Admin/FormPage.php:683
 msgid "Image descriptions (alt text)"
 msgstr "وصف الصور (Alt text)"
 
@@ -138,9 +138,9 @@ msgid "Edit title"
 msgstr "تعديل العنوان"
 
 #: includes/Admin/DashboardPage.php:315 includes/Admin/DashboardPage.php:519
-#: includes/Admin/DashboardPage.php:901 includes/Admin/DashboardPage.php:985
-#: includes/Admin/DashboardPage.php:998 includes/Admin/FormPage.php:510
-#: includes/Admin/FormPage.php:566 includes/Admin/FormPage.php:706
+#: includes/Admin/DashboardPage.php:913 includes/Admin/DashboardPage.php:997
+#: includes/Admin/DashboardPage.php:1010 includes/Admin/FormPage.php:528
+#: includes/Admin/FormPage.php:587 includes/Admin/FormPage.php:748
 msgid "(no title)"
 msgstr "(بدون عنوان)"
 
@@ -301,7 +301,7 @@ msgid ""
 msgstr ""
 "تمت قراءة %1$s من %2$s صفحة. الباقي تعذّرت قراءته أو ما زالت قراءته جارية."
 
-#: includes/Admin/DashboardPage.php:520 includes/Admin/DashboardPage.php:974
+#: includes/Admin/DashboardPage.php:520 includes/Admin/DashboardPage.php:986
 msgid "Waiting to be read"
 msgstr "بانتظار القراءة"
 
@@ -379,7 +379,7 @@ msgstr "لم يتم الفحص بعد."
 msgid "Last checked %s ago."
 msgstr "آخر فحص قبل %s."
 
-#: includes/Admin/DashboardPage.php:632 includes/Admin/DashboardPage.php:919
+#: includes/Admin/DashboardPage.php:632 includes/Admin/DashboardPage.php:931
 msgid "Critical"
 msgstr "حرج"
 
@@ -387,8 +387,8 @@ msgstr "حرج"
 msgid "Warning"
 msgstr "تحذير"
 
-#: includes/Admin/DashboardPage.php:634 includes/Admin/DashboardPage.php:815
-#: includes/Admin/DashboardPage.php:1039 includes/Admin/FormPage.php:496
+#: includes/Admin/DashboardPage.php:634 includes/Admin/DashboardPage.php:827
+#: includes/Admin/DashboardPage.php:1051 includes/Admin/FormPage.php:514
 msgid "Good"
 msgstr "جيد"
 
@@ -590,49 +590,49 @@ msgid ""
 "A setting tells search engines to skip it, so nobody finds it in search."
 msgstr "إعداد في الصفحة يطلب من محركات البحث تجاهلها، فلا يجدها أحد في البحث."
 
-#: includes/Admin/DashboardPage.php:808
+#: includes/Admin/DashboardPage.php:820
 msgid ""
 "No published pages or posts were found, so there is nothing to score yet."
 msgstr "لم يتم العثور على صفحات أو مقالات منشورة، لذلك لا توجد نتيجة بعد."
 
-#: includes/Admin/DashboardPage.php:816 includes/Admin/DashboardPage.php:1040
-#: includes/Admin/FormPage.php:495
+#: includes/Admin/DashboardPage.php:828 includes/Admin/DashboardPage.php:1052
+#: includes/Admin/FormPage.php:513
 msgid "Needs work"
 msgstr "يحتاج تحسين"
 
-#: includes/Admin/DashboardPage.php:817 includes/Admin/DashboardPage.php:1041
+#: includes/Admin/DashboardPage.php:829 includes/Admin/DashboardPage.php:1053
 msgid "Poor"
 msgstr "ضعيف"
 
-#: includes/Admin/DashboardPage.php:820
+#: includes/Admin/DashboardPage.php:832
 msgid "Your site is in good shape. Keep an eye on new pages."
 msgstr "موقعك في حالة جيدة. تابِع الصفحات الجديدة."
 
-#: includes/Admin/DashboardPage.php:821
+#: includes/Admin/DashboardPage.php:833
 msgid "Fix the issues below to raise your score."
 msgstr "أصلِح المشكلات أدناه لترفع نتيجتك."
 
-#: includes/Admin/DashboardPage.php:822
+#: includes/Admin/DashboardPage.php:834
 msgid "Start with the critical issues below. They hurt the most."
 msgstr "ابدأ بالمشكلات الحرجة أدناه، فهي الأكثر ضررًا."
 
-#: includes/Admin/DashboardPage.php:840
+#: includes/Admin/DashboardPage.php:852
 msgid "Overall score"
 msgstr "النتيجة العامة"
 
-#: includes/Admin/DashboardPage.php:841
+#: includes/Admin/DashboardPage.php:853
 msgid "All published pages"
 msgstr "كل الصفحات المنشورة"
 
-#: includes/Admin/DashboardPage.php:848 includes/Admin/DashboardPage.php:1065
+#: includes/Admin/DashboardPage.php:860 includes/Admin/DashboardPage.php:1077
 msgid "out of 100"
 msgstr "من 100"
 
-#: includes/Admin/DashboardPage.php:853
+#: includes/Admin/DashboardPage.php:865
 msgid "Good 80-100 · Needs work 50-79 · Poor 0-49"
 msgstr "جيد 80-100 · يحتاج تحسين 50-79 · ضعيف 0-49"
 
-#: includes/Admin/DashboardPage.php:856
+#: includes/Admin/DashboardPage.php:868
 msgid ""
 "The score is the share of checks your pages pass: a good description, a good"
 " title, a sound canonical address, a single H1 heading, a description for "
@@ -642,120 +642,120 @@ msgstr ""
 "Canonical سليم، وعنوان رئيسي H1 واحد، ووصف لكل صورة، وأن تكون الصفحة ظاهرة "
 "لمحركات البحث، على كل صفحة منشورة."
 
-#: includes/Admin/DashboardPage.php:864
+#: includes/Admin/DashboardPage.php:876
 msgid "Top 5 issues to fix first"
 msgstr "أهم 5 مشكلات لإصلاحها أولًا"
 
-#: includes/Admin/DashboardPage.php:867
+#: includes/Admin/DashboardPage.php:879
 msgid "Showing only: Critical"
 msgstr "المعروض فقط: الحرجة"
 
-#: includes/Admin/DashboardPage.php:867
+#: includes/Admin/DashboardPage.php:879
 msgid "Showing only: Warnings"
 msgstr "المعروض فقط: التحذيرات"
 
-#: includes/Admin/DashboardPage.php:868
+#: includes/Admin/DashboardPage.php:880
 msgid "Show all"
 msgstr "اعرض الكل"
 
-#: includes/Admin/DashboardPage.php:876
+#: includes/Admin/DashboardPage.php:888
 msgid "Nothing to fix right now"
 msgstr "لا شيء يحتاج إلى إصلاح الآن"
 
-#: includes/Admin/DashboardPage.php:878
+#: includes/Admin/DashboardPage.php:890
 #, php-format
 msgid "All %s checks passed. Look again after you publish or change pages."
 msgstr ""
 "نجحت جميع الفحوصات وعددها %s. افحص مرة أخرى بعد نشر الصفحات أو تعديلها."
 
-#: includes/Admin/DashboardPage.php:882
+#: includes/Admin/DashboardPage.php:894
 msgid "Nothing to show for this filter."
 msgstr "لا شيء لعرضه بهذا الفلتر."
 
-#: includes/Admin/DashboardPage.php:900
+#: includes/Admin/DashboardPage.php:912
 msgid "Start with:"
 msgstr "ابدأ بـ:"
 
-#: includes/Admin/DashboardPage.php:900
+#: includes/Admin/DashboardPage.php:912
 msgid "Page:"
 msgstr "الصفحة:"
 
-#: includes/Admin/DashboardPage.php:904
+#: includes/Admin/DashboardPage.php:916
 msgid "Why it matters:"
 msgstr "لماذا يهم:"
 
-#: includes/Admin/DashboardPage.php:907 includes/Admin/DashboardPage.php:988
+#: includes/Admin/DashboardPage.php:919 includes/Admin/DashboardPage.php:1000
 msgid "Fix this"
 msgstr "أصلح هذا"
 
-#: includes/Admin/DashboardPage.php:915
+#: includes/Admin/DashboardPage.php:927
 msgid "Results by severity"
 msgstr "النتائج حسب الخطورة"
 
-#: includes/Admin/DashboardPage.php:920
+#: includes/Admin/DashboardPage.php:932
 msgid "Warnings"
 msgstr "تحذيرات"
 
-#: includes/Admin/DashboardPage.php:921
+#: includes/Admin/DashboardPage.php:933
 msgid "Passed"
 msgstr "ناجحة"
 
-#: includes/Admin/DashboardPage.php:931
+#: includes/Admin/DashboardPage.php:943
 #, php-format
 msgid "out of %s checks"
 msgstr "من أصل %s فحص"
 
-#: includes/Admin/DashboardPage.php:934
+#: includes/Admin/DashboardPage.php:946
 msgid "Showing these now"
 msgstr "معروضة الآن"
 
-#: includes/Admin/DashboardPage.php:934
+#: includes/Admin/DashboardPage.php:946
 msgid "Show only these"
 msgstr "اعرض هذه فقط"
 
-#: includes/Admin/DashboardPage.php:975
+#: includes/Admin/DashboardPage.php:987
 msgid "The page took too long to open"
 msgstr "استغرق فتح الصفحة وقتًا طويلًا"
 
-#: includes/Admin/DashboardPage.php:979
+#: includes/Admin/DashboardPage.php:991
 msgid "Pages that need attention"
 msgstr "الصفحات التي تحتاج إلى انتباه"
 
-#: includes/Admin/DashboardPage.php:1000
+#: includes/Admin/DashboardPage.php:1012
 msgid "Not checked"
 msgstr "لم تُفحص"
 
-#: includes/Admin/DashboardPage.php:1000
+#: includes/Admin/DashboardPage.php:1012
 #, php-format
 msgid "The page could not be read (%s)"
 msgstr "تعذّرت قراءة الصفحة (%s)"
 
-#: includes/Admin/DashboardPage.php:1029
+#: includes/Admin/DashboardPage.php:1041
 msgid "On phones"
 msgstr "على الهواتف"
 
-#: includes/Admin/DashboardPage.php:1030
+#: includes/Admin/DashboardPage.php:1042
 msgid "On computers"
 msgstr "على الحواسيب"
 
-#: includes/Admin/DashboardPage.php:1055 includes/Admin/SettingsPage.php:92
+#: includes/Admin/DashboardPage.php:1067 includes/Admin/SettingsPage.php:92
 msgid "Page speed"
 msgstr "سرعة الصفحة"
 
-#: includes/Admin/DashboardPage.php:1056
+#: includes/Admin/DashboardPage.php:1068
 msgid "How fast your home page opens, from Google PageSpeed:"
 msgstr "مدى سرعة فتح صفحتك الرئيسية، حسب Google PageSpeed:"
 
-#: includes/Admin/DashboardPage.php:1072
+#: includes/Admin/DashboardPage.php:1084
 msgid "Checking page speed…"
 msgstr "جارٍ فحص سرعة الصفحة…"
 
-#: includes/Admin/DashboardPage.php:1076
+#: includes/Admin/DashboardPage.php:1088
 msgid ""
 "We couldn’t reach Google PageSpeed. Your other results are still up to date."
 msgstr "تعذّر الوصول إلى Google PageSpeed. نتائجك الأخرى ما زالت محدّثة."
 
-#: includes/Admin/DashboardPage.php:1077
+#: includes/Admin/DashboardPage.php:1089
 msgid ""
 "Google PageSpeed is busy or has reached its free limit. Add your own free "
 "key in Settings to avoid this. Your other results are still up to date."
@@ -763,7 +763,7 @@ msgstr ""
 "Google PageSpeed مشغول أو وصل إلى حدّه المجاني. أضف مفتاحك المجاني في "
 "الإعدادات لتجنب ذلك. نتائجك الأخرى ما زالت محدّثة."
 
-#: includes/Admin/DashboardPage.php:1078
+#: includes/Admin/DashboardPage.php:1090
 msgid ""
 "Google can’t open this website because it runs on your own computer. Page "
 "speed works once the website is online. Your other results are still up to "
@@ -772,7 +772,7 @@ msgstr ""
 "لا يستطيع Google فتح هذا الموقع لأنه يعمل على جهازك الشخصي. تعمل سرعة الصفحة"
 " عندما يصبح الموقع على الإنترنت. نتائجك الأخرى ما زالت محدّثة."
 
-#: includes/Admin/DashboardPage.php:1079
+#: includes/Admin/DashboardPage.php:1091
 msgid ""
 "Google could not open your home page. Check that the website is online and "
 "open to the public, then try again. Your other results are still up to date."
@@ -780,7 +780,7 @@ msgstr ""
 "تعذّر على Google فتح صفحتك الرئيسية. تأكد أن الموقع على الإنترنت ومتاح "
 "للجميع ثم حاول مرة أخرى. نتائجك الأخرى ما زالت محدّثة."
 
-#: includes/Admin/DashboardPage.php:1080
+#: includes/Admin/DashboardPage.php:1092
 msgid ""
 "Google did not accept your PageSpeed key. Check it in Settings. Your other "
 "results are still up to date."
@@ -788,55 +788,55 @@ msgstr ""
 "لم يقبل Google مفتاح PageSpeed الذي أدخلته. تحقق منه في الإعدادات. نتائجك "
 "الأخرى ما زالت محدّثة."
 
-#: includes/Admin/DashboardPage.php:1082
+#: includes/Admin/DashboardPage.php:1094
 msgid "Retry"
 msgstr "أعِد المحاولة"
 
-#: includes/Admin/DashboardPage.php:1098
+#: includes/Admin/DashboardPage.php:1110
 msgid "Titles"
 msgstr "العناوين"
 
-#: includes/Admin/DashboardPage.php:1098
+#: includes/Admin/DashboardPage.php:1110
 msgid "The headline people see in search results."
 msgstr "العنوان الذي يراه الناس في نتائج البحث."
 
-#: includes/Admin/DashboardPage.php:1099
+#: includes/Admin/DashboardPage.php:1111
 msgid "Descriptions"
 msgstr "الأوصاف"
 
-#: includes/Admin/DashboardPage.php:1099
+#: includes/Admin/DashboardPage.php:1111
 msgid "The short text under your link in search results."
 msgstr "النص القصير تحت رابطك في نتائج البحث."
 
-#: includes/Admin/DashboardPage.php:1100
+#: includes/Admin/DashboardPage.php:1112
 msgid "Canonicals"
 msgstr "الروابط الأساسية (Canonical)"
 
-#: includes/Admin/DashboardPage.php:1100
+#: includes/Admin/DashboardPage.php:1112
 msgid "Tells Google which address is the main one for a page."
 msgstr "تخبر Google بالعنوان الرئيسي للصفحة."
 
-#: includes/Admin/DashboardPage.php:1101
+#: includes/Admin/DashboardPage.php:1113
 msgid "Page content"
 msgstr "محتوى الصفحة"
 
-#: includes/Admin/DashboardPage.php:1101
+#: includes/Admin/DashboardPage.php:1113
 msgid "Headings, images and whether search engines may show the page."
 msgstr "العناوين والصور وهل يُسمح لمحركات البحث بعرض الصفحة."
 
-#: includes/Admin/DashboardPage.php:1116
+#: includes/Admin/DashboardPage.php:1128
 msgid "Recommendations"
 msgstr "التوصيات"
 
-#: includes/Admin/DashboardPage.php:1118
+#: includes/Admin/DashboardPage.php:1130
 msgid "No recommendations right now."
 msgstr "لا توجد توصيات الآن."
 
-#: includes/Admin/DashboardPage.php:1135
+#: includes/Admin/DashboardPage.php:1147
 msgid "Nothing to fix here."
 msgstr "لا شيء لإصلاحه هنا."
 
-#: includes/Admin/DashboardPage.php:1138
+#: includes/Admin/DashboardPage.php:1150
 msgid "Show pages"
 msgstr "اعرض الصفحات"
 
@@ -873,25 +873,32 @@ msgstr "الرابط الأساسي طويل جداً."
 msgid "You are not allowed to edit this page."
 msgstr "غير مسموح لك بتعديل هذه الصفحة."
 
-#: includes/Admin/FormPage.php:437 includes/Admin/Menu.php:85
+#: includes/Admin/FormPage.php:439 includes/Admin/Menu.php:85
 #: includes/Admin/Menu.php:86
 msgid "SEO Management"
 msgstr "إدارة SEO"
 
-#: includes/Admin/FormPage.php:438
-msgid ""
-"Choose a page, then write the title and description people see in Google."
-msgstr "اختر صفحة ثم اكتب العنوان والوصف اللذين يراهما الناس في Google."
+#: includes/Admin/FormPage.php:440
+msgid "Choose a page, then change how it looks in search results."
+msgstr "اختر صفحة ثم غيّر طريقة ظهورها في نتائج البحث."
 
-#: includes/Admin/FormPage.php:450
+#: includes/Admin/FormPage.php:447
+msgid "You came here to fix:"
+msgstr "جئت لإصلاح:"
+
+#: includes/Admin/FormPage.php:448
+msgid "Back to SEO Insights"
+msgstr "العودة إلى تحليلات SEO"
+
+#: includes/Admin/FormPage.php:458
 msgid "Select a page on the left to start."
 msgstr "اختر صفحة من القائمة لتبدأ."
 
-#: includes/Admin/FormPage.php:466
+#: includes/Admin/FormPage.php:474
 msgid "Saved. Your changes are stored for this page."
 msgstr "تم الحفظ. تم تخزين تغييراتك لهذه الصفحة."
 
-#: includes/Admin/FormPage.php:467
+#: includes/Admin/FormPage.php:475
 msgid ""
 "Saved, including the image descriptions. Check the page again to see the new"
 " score."
@@ -899,7 +906,7 @@ msgstr ""
 "تم الحفظ، بما في ذلك أوصاف الصور. افحصي الصفحة مرة أخرى لرؤية الدرجة "
 "الجديدة."
 
-#: includes/Admin/FormPage.php:468
+#: includes/Admin/FormPage.php:476
 msgid ""
 "Saved, but another page already uses that address, so a different one was "
 "chosen. Check the page address below."
@@ -907,75 +914,87 @@ msgstr ""
 "تم الحفظ، لكن صفحة أخرى تستخدم هذا العنوان فتم اختيار عنوان مختلف. تحقق من "
 "عنوان الصفحة أدناه."
 
-#: includes/Admin/FormPage.php:469
+#: includes/Admin/FormPage.php:477
 msgid ""
 "The title, description and canonical address were saved, but the page "
 "address could not be changed."
 msgstr "تم حفظ العنوان والوصف والرابط الأساسي، لكن تعذّر تغيير عنوان الصفحة."
 
-#: includes/Admin/FormPage.php:470
+#: includes/Admin/FormPage.php:478
 msgid "Checked. The images of this page are listed below."
 msgstr "تم الفحص. صور هذه الصفحة مدرجة أدناه."
 
-#: includes/Admin/FormPage.php:471
+#: includes/Admin/FormPage.php:479
 msgid ""
 "This page could not be read in time. Please try again in a few minutes."
 msgstr "تعذّرت قراءة هذه الصفحة في الوقت المناسب. حاول مرة أخرى بعد دقائق."
 
-#: includes/Admin/FormPage.php:472
+#: includes/Admin/FormPage.php:480
 msgid "Nothing was saved. Please fix the problems marked below."
 msgstr "لم يتم حفظ أي شيء. الرجاء إصلاح المشاكل الموضحة أدناه."
 
-#: includes/Admin/FormPage.php:494
+#: includes/Admin/FormPage.php:490
+msgid "View page"
+msgstr "اعرض الصفحة"
+
+#: includes/Admin/FormPage.php:491
+msgid "(opens in a new tab)"
+msgstr "(تُفتح في علامة تبويب جديدة)"
+
+#: includes/Admin/FormPage.php:512
 msgid "Critical problem"
 msgstr "مشكلة حرجة"
 
-#: includes/Admin/FormPage.php:500
+#: includes/Admin/FormPage.php:518
 msgid "Showing 1 page"
 msgstr "عرض صفحة واحدة"
 
-#: includes/Admin/FormPage.php:501
+#: includes/Admin/FormPage.php:519
 #, php-format
 msgid "Showing %s pages"
 msgstr "عرض %s صفحة"
 
-#: includes/Admin/FormPage.php:502
+#: includes/Admin/FormPage.php:520
 msgid "No page matches your search."
 msgstr "لا توجد صفحة تطابق بحثك."
 
-#: includes/Admin/FormPage.php:503 includes/Admin/FormPage.php:504
+#: includes/Admin/FormPage.php:521 includes/Admin/FormPage.php:522
 msgid "Find a page"
 msgstr "ابحث عن صفحة"
 
-#: includes/Admin/FormPage.php:505
+#: includes/Admin/FormPage.php:523
 msgid "Search by title or address"
 msgstr "ابحث بالعنوان أو بالرابط"
 
-#: includes/Admin/FormPage.php:507
+#: includes/Admin/FormPage.php:525
 msgid "Pages"
 msgstr "الصفحات"
 
-#: includes/Admin/FormPage.php:534
+#: includes/Admin/FormPage.php:552
 msgid "Not published"
 msgstr "غير منشورة"
 
-#: includes/Admin/FormPage.php:566
+#: includes/Admin/FormPage.php:587
 msgid "SEO settings for"
 msgstr "إعدادات SEO لصفحة"
 
-#: includes/Admin/FormPage.php:567
+#: includes/Admin/FormPage.php:588
+msgid "How this page appears in Google and other search engines."
+msgstr "كيف تظهر هذه الصفحة في Google ومحركات البحث الأخرى."
+
+#: includes/Admin/FormPage.php:588
 msgid "View this page"
 msgstr "عرض هذه الصفحة"
 
-#: includes/Admin/FormPage.php:571
+#: includes/Admin/FormPage.php:591
 msgid "You have changes that are not saved yet."
 msgstr "لديك تغييرات لم تُحفظ بعد."
 
-#: includes/Admin/FormPage.php:582
+#: includes/Admin/FormPage.php:601
 msgid "Page title"
 msgstr "عنوان الصفحة"
 
-#: includes/Admin/FormPage.php:588
+#: includes/Admin/FormPage.php:607
 msgid ""
 "This is the title people see in Google. Leave empty to use the page's normal"
 " title."
@@ -983,21 +1002,21 @@ msgstr ""
 "هذا هو العنوان الذي يراه الناس في جوجل. اتركه فارغاً لاستخدام عنوان الصفحة "
 "المعتاد."
 
-#: includes/Admin/FormPage.php:592
+#: includes/Admin/FormPage.php:611
 msgid "Meta description"
 msgstr "وصف الصفحة (Meta description)"
 
-#: includes/Admin/FormPage.php:598
+#: includes/Admin/FormPage.php:617
 msgid ""
 "A short summary shown under the title in Google. Leave empty to let Google "
 "choose."
 msgstr "ملخص قصير يظهر تحت العنوان في جوجل. اتركه فارغاً ليختار جوجل."
 
-#: includes/Admin/FormPage.php:602
+#: includes/Admin/FormPage.php:621
 msgid "Page address (URL slug)"
 msgstr "عنوان الصفحة (URL slug)"
 
-#: includes/Admin/FormPage.php:609
+#: includes/Admin/FormPage.php:628
 msgid ""
 "This page is live. If you change its address, visitors who use the old "
 "address are sent to the new one automatically."
@@ -1005,16 +1024,16 @@ msgstr ""
 "هذه الصفحة منشورة. إذا غيّرت عنوانها، سيتم تحويل الزوار الذين يستخدمون "
 "العنوان القديم إلى الجديد تلقائياً."
 
-#: includes/Admin/FormPage.php:610
+#: includes/Admin/FormPage.php:629
 msgid ""
 "The last part of the page web address. Leave empty to let WordPress choose."
 msgstr "الجزء الأخير من رابط الصفحة. اتركه فارغاً ليختار ووردبريس."
 
-#: includes/Admin/FormPage.php:614
+#: includes/Admin/FormPage.php:633
 msgid "Canonical address"
 msgstr "الرابط الأساسي (Canonical)"
 
-#: includes/Admin/FormPage.php:620
+#: includes/Admin/FormPage.php:639
 msgid ""
 "The main web address for this page, starting with https://. Leave empty to "
 "use the page's own address."
@@ -1022,23 +1041,69 @@ msgstr ""
 "الرابط الرئيسي لهذه الصفحة، ويبدأ بـ https://. اتركه فارغاً لاستخدام رابط "
 "الصفحة نفسها."
 
-#: includes/Admin/FormPage.php:627 includes/Admin/SettingsPage.php:123
+#: includes/Admin/FormPage.php:647
+msgid "Saves the values for this page only."
+msgstr "يحفظ القيم لهذه الصفحة فقط."
+
+#: includes/Admin/FormPage.php:648 includes/Admin/SettingsPage.php:123
 msgid "Save changes"
 msgstr "حفظ التغييرات"
 
-#: includes/Admin/FormPage.php:654
+#: includes/Admin/FormPage.php:649 includes/Admin/FormPage.php:833
+msgid "Reset to default"
+msgstr "إعادة للافتراضي"
+
+#: includes/Admin/FormPage.php:650 includes/Admin/FormPage.php:831
+msgid "Restore previous value"
+msgstr "استرجاع القيمة السابقة"
+
+#: includes/Admin/FormPage.php:652
+msgid "Fields cleared. Your site will use its default values after you save."
+msgstr "أُفرغت الحقول. سيستخدم موقعك القيم الافتراضية بعد الحفظ."
+
+#: includes/Admin/FormPage.php:653
+msgid "Previous values restored. Save to keep them."
+msgstr "استُعيدت القيم السابقة. احفظ للإبقاء عليها."
+
+#: includes/Admin/FormPage.php:657
+msgid "Check before saving"
+msgstr "تحقّق قبل الحفظ"
+
+#: includes/Admin/FormPage.php:658
+msgid ""
+"You are changing the address of a live page. People who saved the old link "
+"may see an error page."
+msgstr "أنت تغيّر عنوان صفحة منشورة. من حفظ الرابط القديم قد يرى صفحة خطأ."
+
+#: includes/Admin/FormPage.php:659
+msgid "Old:"
+msgstr "القديم:"
+
+#: includes/Admin/FormPage.php:659
+msgid "New:"
+msgstr "الجديد:"
+
+#: includes/Admin/FormPage.php:661
+msgid "Yes, save these changes"
+msgstr "نعم، احفظ التغييرات"
+
+#: includes/Admin/FormPage.php:662
+msgid "Go back and edit"
+msgstr "ارجع للتعديل"
+
+#: includes/Admin/FormPage.php:696
 msgid "The images on this page have not been checked yet."
 msgstr "لم يتم فحص صور هذه الصفحة بعد."
 
-#: includes/Admin/FormPage.php:655
+#: includes/Admin/FormPage.php:697
 msgid "Check the images of this page"
 msgstr "افحص صور هذه الصفحة"
 
-#: includes/Admin/FormPage.php:661
+#: includes/Admin/FormPage.php:703
 msgid "Every image in the main content of this page has a description."
 msgstr "كل صورة في المحتوى الرئيسي لهذه الصفحة لها وصف."
 
-#: includes/Admin/FormPage.php:684
+#: includes/Admin/FormPage.php:726
 msgid ""
 "Describe what each image shows in a short sentence. If an image is only "
 "decoration, you can leave it empty."
@@ -1046,7 +1111,7 @@ msgstr ""
 "صف ما تُظهره كل صورة بجملة قصيرة. إذا كانت الصورة للزينة فقط يمكنك تركها "
 "فارغة."
 
-#: includes/Admin/FormPage.php:692
+#: includes/Admin/FormPage.php:734
 #, php-format
 msgid ""
 "These images are not in this page's content or in your media library, so "
@@ -1055,45 +1120,61 @@ msgstr ""
 "هذه الصور ليست في محتوى هذه الصفحة ولا في مكتبة الوسائط، لذلك لا يمكن وصفها "
 "هنا. وهي قادمة من القالب (الثيم): %s"
 
-#: includes/Admin/FormPage.php:712
+#: includes/Admin/FormPage.php:755
 msgid "No description yet. Google will choose the text itself."
 msgstr "لا يوجد وصف بعد. سيختار جوجل النص بنفسه."
 
-#: includes/Admin/FormPage.php:718
+#: includes/Admin/FormPage.php:761
 #, php-format
 msgid "%s characters"
 msgstr "%s حرفاً"
 
-#: includes/Admin/FormPage.php:719
+#: includes/Admin/FormPage.php:762
 msgid "a little short"
 msgstr "قصير قليلاً"
 
-#: includes/Admin/FormPage.php:720
+#: includes/Admin/FormPage.php:763
 msgid "good length"
 msgstr "طول مناسب"
 
-#: includes/Admin/FormPage.php:721
+#: includes/Admin/FormPage.php:764
 msgid "may be cut off in Google"
 msgstr "قد يُقطع في جوجل"
 
-#: includes/Admin/FormPage.php:731
-msgid "How this page may look in Google"
-msgstr "كيف قد تظهر هذه الصفحة في جوجل"
+#: includes/Admin/FormPage.php:774
+msgid "Search result preview"
+msgstr "معاينة نتيجة البحث"
 
-#: includes/Admin/FormPage.php:737
+#: includes/Admin/FormPage.php:780
 msgid ""
 "This is a guide that updates as you type. Google decides what it really "
 "shows."
 msgstr ""
 "هذه معاينة تقريبية تتحدث أثناء الكتابة. جوجل هو من يقرر ما يعرضه فعلاً."
 
-#: includes/Admin/FormPage.php:778
-msgid "Restore previous value"
-msgstr "استرجاع القيمة السابقة"
+#: includes/Admin/FormPage.php:818
+#, php-format
+msgid ""
+"This title is %s characters. Google usually shows about 60, so the end will "
+"be cut off."
+msgstr ""
+"طول هذا العنوان %s حرفاً. يعرض Google عادةً نحو 60 حرفاً، فستُقصّ نهايته."
 
-#: includes/Admin/FormPage.php:780
-msgid "Reset to default"
-msgstr "إعادة للافتراضي"
+#: includes/Admin/FormPage.php:821
+msgid "Empty, so your site uses the grey text shown in the box."
+msgstr "الحقل فارغ، لذا يستخدم موقعك النص الرمادي الظاهر في المربع."
+
+#: includes/Admin/FormPage.php:824
+msgid "Full address:"
+msgstr "العنوان الكامل:"
+
+#: includes/Admin/FormPage.php:825
+msgid ""
+"This page is already live. Changing its address can break links people have "
+"saved. You will be asked to confirm when you save."
+msgstr ""
+"هذه الصفحة منشورة. تغيير عنوانها قد يعطّل الروابط التي حفظها الناس. سيُطلب "
+"منك التأكيد عند الحفظ."
 
 #: includes/Admin/Menu.php:77
 msgid "Dashboard"

@@ -789,9 +789,21 @@ final class DashboardPage {
 			array(
 				'page'    => Menu::FORM_SLUG,
 				'post_id' => $post_id,
+				'sos_fix' => $key,
 			),
 			admin_url( 'admin.php' )
 		);
+	}
+
+	/**
+	 * One-line wording of a problem, for the "Fixing" banner on the form.
+	 *
+	 * @param string $key Issue key.
+	 * @return string Empty when the key is unknown.
+	 */
+	public static function issue_line( string $key ): string {
+		$texts = self::issue_texts();
+		return isset( $texts[ $key ]['one'] ) ? $texts[ $key ]['one'] : '';
 	}
 
 	/**
