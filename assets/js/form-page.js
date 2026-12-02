@@ -1,0 +1,108 @@
+/*
+ * Site Owner SEO: SEO Management page helpers.
+ * - filters the list of pages while typing
+ * - "Reset to default" empties a field, "Restore previous value" brings back what was saved
+ * - warns before leaving the page with unsaved changes
+ * Text is only ever read or written as text, never as HTML.
+ */
+( function () {
+	'use strict';
+
+	// 1. Find a page.
+	var box = document.querySelector( '.sos-find' );
+	if ( box ) {
+		var input = document.getElementById( 'sos-find-q' );
+		var items = Array.prototype.slice.call( box.querySelectorAll( '.sos-find-list > li' ) );
+		var note = document.getElementById( 'sos-find-count' );
+		var filter = function () {
+			var q = input.value.trim().toLowerCase();
+			var shown = 0;
+			items.forEach( function ( li ) {
+				var match = '' === q || ( li.getAttribute( 'data-find' ) || '' ).indexOf( q ) !== -1;
+				li.hidden = ! match;
+				if ( match ) {
+					shown++;
+				}
+			} );
+			if ( 0 === shown ) {
+				note.textContent = box.dataset.none;
+			} else if ( 1 === shown ) {
+				note.textContent = box.dataset.one;
+			} else {
+				note.textContent = box.dataset.many.replace( '%s', String( shown ) );
+			}
+		};
+		input.addEventListener( 'input', filter );
+		filter();
+		var current = box.querySelector( '.is-current' );
+		if ( current && current.scrollIntoView ) {
+			current.scrollIntoView( { block: 'nearest' } );
+		}
+	}
+
+	// 2. Reset and restore.
+	var form = document.querySelector( '.sos-form' );
+	if ( ! form ) {
+		return;
+	}
+	var dirty = false;
+	var saving = false;
+
+	function field( id ) {
+		return document.getElementById( id );
+	}
+
+	function refresh( el ) {
+		var wrap = el.closest( '.sos-field' );
+		var restore = wrap ? wrap.querySelector( '.sos-reset' ) : null;
+		if ( restore ) {
+			restore.hidden = el.value === ( el.getAttribute( 'data-initial' ) || '' );
+		}
+	}
+
+	Array.prototype.forEach.call( form.querySelectorAll( '.sos-input[data-initial]' ), function ( el ) {
+		el.addEventListener( 'input', function () {
+			dirty = true;
+			refresh( el );
+		} );
+	} );
+
+	function setValue( el, value ) {
+		el.value = value;
+		el.dispatchEvent( new Event( 'input', { bubbles: true } ) ); // Keeps the preview and counters in step.
+		el.focus();
+	}
+
+	Array.prototype.forEach.call( form.querySelectorAll( '.sos-clear' ), function ( btn ) {
+		btn.addEventListener( 'click', function () {
+			var el = field( btn.getAttribute( 'data-target' ) );
+			if ( el ) {
+				setValue( el, '' );
+			}
+		} );
+	} );
+	Array.prototype.forEach.call( form.querySelectorAll( '.sos-reset' ), function ( btn ) {
+		btn.addEventListener( 'click', function () {
+			var el = field( btn.getAttribute( 'data-target' ) );
+			if ( el ) {
+				setValue( el, el.getAttribute( 'data-initial' ) || '' );
+			}
+		} );
+	} );
+
+	// 3. Unsaved changes.
+	Array.prototype.forEach.call( form.querySelectorAll( 'input[name^="sos_alt"]' ), function ( el ) {
+		el.addEventListener( 'input', function () {
+			dirty = true;
+		} );
+	} );
+	form.addEventListener( 'submit', function () {
+		saving = true;
+	} );
+	window.addEventListener( 'beforeunload', function ( event ) {
+		if ( dirty && ! saving ) {
+			event.preventDefault();
+			event.returnValue = form.getAttribute( 'data-unsaved' ) || '';
+		}
+	} );
+}() );

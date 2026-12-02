@@ -180,6 +180,7 @@ final class FormPage {
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing
 		$post_id = isset( $_POST['post_id'] ) ? absint( wp_unslash( (string) $_POST['post_id'] ) ) : 0;
 		$post    = $post_id ? get_post( $post_id ) : null;
+		wp_enqueue_script( 'sos-form-page', SOS_URL . 'assets/js/form-page.js', array(), SOS_VERSION, true );
 
 		// Per-page check: the person must be allowed to edit this very page (MF-08).
 		if ( ! $post || ! in_array( $post->post_type, self::post_types(), true ) || ! current_user_can( 'edit_post', $post_id ) ) {
@@ -430,19 +431,26 @@ final class FormPage {
 		}
 
 		?>
-		<div class="wrap sos-wrap">
-			<h1><?php esc_html_e( 'SEO Management', 'site-owner-seo' ); ?></h1>
+		<div class="wrap sos-wrap sos-app">
+			<header class="sos-head">
+				<div>
+					<h1><?php esc_html_e( 'SEO Management', 'site-owner-seo' ); ?></h1>
+					<p class="sos-muted"><?php esc_html_e( 'Choose a page, then write the title and description people see in Google.', 'site-owner-seo' ); ?></p>
+				</div>
+			</header>
 			<?php Compatibility::render_notice(); ?>
 			<?php $this->render_notice( $message ); ?>
 
-			<div class="sos-card">
-				<h2><?php esc_html_e( 'Choose a page', 'site-owner-seo' ); ?></h2>
-				<?php $this->render_picker( $post ? $post->ID : 0 ); ?>
+			<div class="sos-cols">
+				<?php $this->render_finder( $post ? $post->ID : 0 ); ?>
+				<div class="sos-main">
+					<?php if ( $post ) : ?>
+						<?php $this->render_form( $post, $values, $errors ); ?>
+					<?php else : ?>
+						<div class="sos-panel"><p><?php esc_html_e( 'Select a page on the left to start.', 'site-owner-seo' ); ?></p></div>
+					<?php endif; ?>
+				</div>
 			</div>
-
-			<?php if ( $post ) : ?>
-				<?php $this->render_form( $post, $values, $errors ); ?>
-			<?php endif; ?>
 		</div>
 		<?php
 	}
@@ -474,36 +482,63 @@ final class FormPage {
 	}
 
 	/**
-	 * Prints the page chooser (MF-02).
+	 * Prints the list of pages with a search box (MF-02). Each page shows its state with an icon and a hidden word.
 	 *
 	 * @param int $selected Selected page ID, or 0.
 	 * @return void
 	 */
-	private function render_picker( int $selected ): void {
+	private function render_finder( int $selected ): void {
 		$choices = self::choices();
+		$status  = DashboardPage::page_status();
+		$words   = array(
+			'critical' => __( 'Critical problem', 'site-owner-seo' ),
+			'warning'  => __( 'Needs work', 'site-owner-seo' ),
+			'good'     => __( 'Good', 'site-owner-seo' ),
+		);
 		?>
-		<form method="get" action="<?php echo esc_url( admin_url( 'admin.php' ) ); ?>">
-			<input type="hidden" name="page" value="<?php echo esc_attr( Menu::FORM_SLUG ); ?>" />
-			<p>
-				<label for="sos-post-id" class="screen-reader-text"><?php esc_html_e( 'Page', 'site-owner-seo' ); ?></label>
-				<select id="sos-post-id" name="post_id">
-					<option value="0"><?php esc_html_e( 'Select a page…', 'site-owner-seo' ); ?></option>
-					<?php foreach ( $choices as $choice ) : ?>
-						<?php
-						$label = '' !== trim( $choice->post_title ) ? $choice->post_title : __( '(no title)', 'site-owner-seo' );
-						$type  = get_post_type_object( $choice->post_type );
-						if ( $type && ! in_array( $choice->post_type, array( 'page', 'post' ), true ) ) {
-							$label .= ' (' . $type->labels->singular_name . ')';
-						}
-						?>
-						<option value="<?php echo esc_attr( (string) $choice->ID ); ?>" <?php selected( $selected, $choice->ID ); ?>>
-							<?php echo esc_html( $label ); ?>
-						</option>
-					<?php endforeach; ?>
-				</select>
-				<button type="submit" class="button"><?php esc_html_e( 'Open', 'site-owner-seo' ); ?></button>
-			</p>
-		</form>
+		<section class="sos-panel sos-find" aria-labelledby="sos-find-h"
+			data-one="<?php echo esc_attr__( 'Showing 1 page', 'site-owner-seo' ); ?>"
+			data-many="<?php /* translators: %s: number of pages */ echo esc_attr__( 'Showing %s pages', 'site-owner-seo' ); ?>"
+			data-none="<?php echo esc_attr__( 'No page matches your search.', 'site-owner-seo' ); ?>">
+			<h2 id="sos-find-h"><?php esc_html_e( 'Find a page', 'site-owner-seo' ); ?></h2>
+			<label for="sos-find-q" class="screen-reader-text"><?php esc_html_e( 'Find a page', 'site-owner-seo' ); ?></label>
+			<input type="search" id="sos-find-q" class="sos-input" placeholder="<?php esc_attr_e( 'Search by title or address', 'site-owner-seo' ); ?>" aria-describedby="sos-find-count" />
+			<p class="sos-muted" id="sos-find-count" aria-live="polite"></p>
+			<ul class="sos-find-list" aria-label="<?php esc_attr_e( 'Pages', 'site-owner-seo' ); ?>">
+				<?php
+				foreach ( $choices as $choice ) :
+					$label = '' !== trim( $choice->post_title ) ? $choice->post_title : __( '(no title)', 'site-owner-seo' );
+					$path  = (string) wp_parse_url( (string) get_permalink( $choice ), PHP_URL_PATH );
+					$level = $status[ $choice->ID ] ?? '';
+					$url   = add_query_arg(
+						array(
+							'page'    => Menu::FORM_SLUG,
+							'post_id' => $choice->ID,
+						),
+						admin_url( 'admin.php' )
+					);
+					?>
+					<li data-find="<?php echo esc_attr( function_exists( 'mb_strtolower' ) ? mb_strtolower( $label . ' ' . $path ) : strtolower( $label . ' ' . $path ) ); ?>">
+						<a href="<?php echo esc_url( $url ); ?>" class="sos-find-item<?php echo $selected === $choice->ID ? ' is-current' : ''; ?>"<?php echo $selected === $choice->ID ? ' aria-current="page"' : ''; ?>>
+						<?php if ( '' !== $level ) : ?>
+							<span class="sos-find-state sos-find-state--<?php echo esc_attr( $level ); ?>"><?php echo DashboardPage::icon( $level ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed markup. ?></span>
+						<?php else : ?>
+							<span class="sos-find-state"></span>
+						<?php endif; ?>
+							<span class="sos-find-text">
+								<strong dir="auto"><?php echo esc_html( $label ); ?></strong>
+								<span class="sos-find-path" dir="ltr"><?php echo esc_html( '' !== $path ? $path : '/' ); ?></span>
+								<?php if ( '' !== $level ) : ?>
+									<span class="screen-reader-text"><?php echo esc_html( $words[ $level ] ); ?></span>
+								<?php elseif ( 'publish' !== $choice->post_status ) : ?>
+									<span class="sos-muted"><?php esc_html_e( 'Not published', 'site-owner-seo' ); ?></span>
+								<?php endif; ?>
+							</span>
+						</a>
+					</li>
+				<?php endforeach; ?>
+			</ul>
+		</section>
 		<?php
 	}
 
@@ -528,22 +563,19 @@ final class FormPage {
 		$is_live  = in_array( $post->post_status, array( 'publish', 'private' ), true );
 		wp_enqueue_script( 'sos-form-preview', SOS_URL . 'assets/js/form-preview.js', array(), SOS_VERSION, true );
 		?>
-		<div class="sos-card">
-			<h2><?php echo esc_html( '' !== trim( $post->post_title ) ? $post->post_title : __( '(no title)', 'site-owner-seo' ) ); ?></h2>
-			<p>
-				<a href="<?php echo esc_url( (string) get_permalink( $post ) ); ?>" target="_blank" rel="noopener">
-					<?php esc_html_e( 'View this page', 'site-owner-seo' ); ?>
-				</a>
-			</p>
+		<h2 class="sos-form-title"><?php esc_html_e( 'SEO settings for', 'site-owner-seo' ); ?> <bdi dir="auto"><?php echo esc_html( '' !== trim( $post->post_title ) ? $post->post_title : __( '(no title)', 'site-owner-seo' ) ); ?></bdi></h2>
+		<p class="sos-muted"><a href="<?php echo esc_url( (string) get_permalink( $post ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'View this page', 'site-owner-seo' ); ?></a></p>
+		<div class="sos-panel">
 
-			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<form method="post" class="sos-form" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>"
+				data-unsaved="<?php echo esc_attr__( 'You have changes that are not saved yet.', 'site-owner-seo' ); ?>">
 				<?php wp_nonce_field( self::ACTION ); ?>
 				<input type="hidden" name="action" value="<?php echo esc_attr( self::ACTION ); ?>" />
 				<input type="hidden" name="post_id" value="<?php echo esc_attr( (string) $post->ID ); ?>" />
 
 				<?php $this->render_preview( $post ); ?>
 
-				<table class="form-table" role="presentation">
+				<div class="sos-fields">
 					<?php
 					$this->render_row(
 						'sos_title',
@@ -588,11 +620,11 @@ final class FormPage {
 						__( 'The main web address for this page, starting with https://. Leave empty to use the page\'s own address.', 'site-owner-seo' )
 					);
 					?>
-				</table>
+				</div>
 
 				<?php $this->render_images( $post ); ?>
 
-				<?php submit_button( __( 'Save changes', 'site-owner-seo' ) ); ?>
+				<p class="sos-actions"><button type="submit" class="button button-primary sos-btn-primary"><?php esc_html_e( 'Save changes', 'site-owner-seo' ); ?></button></p>
 			</form>
 		</div>
 		<?php
@@ -726,23 +758,29 @@ final class FormPage {
 		// Text follows its own direction (Arabic reads right to left); web addresses always read left to right.
 		$dir = 'url' === $type ? 'ltr' : 'auto';
 		?>
-		<tr>
-			<th scope="row"><label for="<?php echo esc_attr( $name ); ?>"><?php echo esc_html( $label ); ?></label></th>
-			<td>
-				<?php if ( 'textarea' === $type ) : ?>
-					<textarea id="<?php echo esc_attr( $name ); ?>" name="<?php echo esc_attr( $name ); ?>" rows="3" class="large-text" dir="<?php echo esc_attr( $dir ); ?>" aria-describedby="<?php echo esc_attr( $name ); ?>-help"><?php echo esc_textarea( $value ); ?></textarea>
-				<?php else : ?>
-					<input type="text" id="<?php echo esc_attr( $name ); ?>" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $value ); ?>" class="large-text" dir="<?php echo esc_attr( $dir ); ?>" aria-describedby="<?php echo esc_attr( $name ); ?>-help" />
-				<?php endif; ?>
+		<div class="sos-field">
+			<div class="sos-field-head">
+				<label for="<?php echo esc_attr( $name ); ?>"><?php echo esc_html( $label ); ?></label>
 				<?php if ( 'title' === $key || 'description' === $key ) : ?>
-					<p class="sos-counter" id="<?php echo esc_attr( $name ); ?>-counter" aria-live="polite"></p>
+					<span class="sos-counter" id="<?php echo esc_attr( $name ); ?>-counter" aria-live="polite"></span>
 				<?php endif; ?>
-				<?php if ( '' !== $problem ) : ?>
-					<p class="sos-error" role="alert"><?php echo esc_html( $problem ); ?></p>
+			</div>
+			<?php if ( 'textarea' === $type ) : ?>
+				<textarea id="<?php echo esc_attr( $name ); ?>" name="<?php echo esc_attr( $name ); ?>" rows="3" class="large-text sos-input" dir="<?php echo esc_attr( $dir ); ?>" data-initial="<?php echo esc_attr( $value ); ?>" aria-describedby="<?php echo esc_attr( $name ); ?>-help"><?php echo esc_textarea( $value ); ?></textarea>
+			<?php else : ?>
+				<input type="text" id="<?php echo esc_attr( $name ); ?>" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $value ); ?>" class="large-text sos-input" dir="<?php echo esc_attr( $dir ); ?>" data-initial="<?php echo esc_attr( $value ); ?>" aria-describedby="<?php echo esc_attr( $name ); ?>-help" />
+			<?php endif; ?>
+			<p class="description sos-help" id="<?php echo esc_attr( $name ); ?>-help"><?php echo esc_html( $help ); ?></p>
+			<?php if ( '' !== $problem ) : ?>
+				<p class="sos-error" role="alert"><?php echo DashboardPage::icon( 'critical', 14 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed markup. ?> <?php echo esc_html( $problem ); ?></p>
+			<?php endif; ?>
+			<p class="sos-field-tools">
+				<button type="button" class="button-link sos-reset" data-target="<?php echo esc_attr( $name ); ?>" hidden><?php esc_html_e( 'Restore previous value', 'site-owner-seo' ); ?></button>
+				<?php if ( 'sos_slug' !== $name ) : ?>
+					<button type="button" class="button-link sos-clear" data-target="<?php echo esc_attr( $name ); ?>"><?php esc_html_e( 'Reset to default', 'site-owner-seo' ); ?></button>
 				<?php endif; ?>
-				<p class="description" id="<?php echo esc_attr( $name ); ?>-help"><?php echo esc_html( $help ); ?></p>
-			</td>
-		</tr>
+			</p>
+		</div>
 		<?php
 	}
 }

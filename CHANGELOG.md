@@ -19,6 +19,7 @@
 - Fixed: the theme could print a second meta description next to the saved one.
 - Changed: results are always fresh. Nothing old is kept or shown as current: a page's result is reused for only five minutes, and a page you edit is read again at once. A page that cannot be read says so instead of showing an earlier answer.
 - New design: the dashboard now has a score ring (Good, Needs work, Poor), a summary of problems by severity (always an icon plus a word), the issues to fix first with a "Fix this" button, "last checked" time, and card styling that matches the plugin design.
+- New design: SEO Management has a searchable list of pages (with a state icon and word for each), fields stacked with their counters beside the label, "Reset to default" and "Restore previous value" for each field, and a warning before leaving with unsaved changes.
 - Improved: temporary results are cleared when the plugin is deleted.
 
 ## 0.2.0

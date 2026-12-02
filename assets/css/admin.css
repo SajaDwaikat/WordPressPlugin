@@ -498,3 +498,228 @@ html[dir="rtl"] .sos-ring svg {
 	inline-size: 100%;
 	max-inline-size: 420px;
 }
+
+/* SEO Management: page list on one side, fields on the other. */
+.sos-cols {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 24px;
+	align-items: flex-start;
+}
+
+.sos-find {
+	flex: 1 1 260px;
+	max-inline-size: 360px;
+	margin: 0;
+}
+
+.sos-main {
+	flex: 3 1 440px;
+	min-inline-size: 0;
+}
+
+.sos-input,
+.sos-app input[type="search"].sos-input {
+	inline-size: 100%;
+	box-sizing: border-box;
+	min-block-size: 40px;
+	padding: 8px 12px;
+	border: 1px solid #8a8577;
+	border-radius: 4px;
+	background: #fff;
+	color: var(--sos-text);
+}
+
+.sos-input:focus {
+	border-color: var(--sos-brand);
+	box-shadow: 0 0 0 1px var(--sos-brand);
+}
+
+.sos-find-list {
+	list-style: none;
+	margin: 8px 0 0;
+	padding: 0;
+	max-block-size: 520px;
+	overflow-y: auto;
+}
+
+.sos-find-list li[hidden] {
+	display: none;
+}
+
+.sos-find-item {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	padding: 8px 10px;
+	border-radius: 4px;
+	text-decoration: none;
+	color: var(--sos-text) !important;
+}
+
+.sos-find-item:hover {
+	background: var(--sos-info);
+}
+
+.sos-find-item.is-current {
+	background: var(--sos-info);
+	box-shadow: inset 3px 0 0 var(--sos-brand);
+}
+
+html[dir="rtl"] .sos-find-item.is-current {
+	box-shadow: inset -3px 0 0 var(--sos-brand);
+}
+
+.sos-find-state {
+	flex: none;
+	inline-size: 16px;
+	padding-block-start: 2px;
+}
+
+.sos-find-state--critical {
+	color: var(--sos-crit);
+}
+
+.sos-find-state--warning {
+	color: var(--sos-warn);
+}
+
+.sos-find-state--good {
+	color: var(--sos-good);
+}
+
+.sos-find-text {
+	display: flex;
+	flex-direction: column;
+	min-inline-size: 0;
+}
+
+.sos-find-path {
+	color: var(--sos-muted);
+	font: 12px/16px Consolas, Monaco, "Courier New", monospace;
+	overflow-wrap: anywhere;
+	text-align: start;
+}
+
+.sos-form-title {
+	margin: 0;
+	font-size: 18px;
+	line-height: 24px;
+	font-weight: 600;
+}
+
+.sos-fields {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+	margin-block: 24px;
+}
+
+.sos-field-head {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 4px 12px;
+	margin-block-end: 6px;
+}
+
+.sos-field-head label {
+	font-size: 15px;
+	line-height: 20px;
+	font-weight: 600;
+}
+
+.sos-field .sos-help {
+	margin-block: 6px 0;
+	color: var(--sos-muted);
+	font-size: 13px;
+	line-height: 18px;
+}
+
+.sos-field-tools {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 16px;
+	margin: 4px 0 0;
+}
+
+.sos-field-tools .button-link {
+	min-block-size: 32px;
+	color: var(--sos-brand);
+	text-decoration: underline;
+}
+
+.sos-field .sos-error {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 10px 12px;
+	border-radius: 4px;
+	background: var(--sos-crit-bg);
+	font-weight: 600;
+}
+
+/* Character counters: colour and words together. */
+.sos-counter {
+	margin: 0;
+	font-size: 12px;
+	line-height: 16px;
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: var(--sos-chip);
+	color: var(--sos-text);
+}
+
+.sos-counter:empty {
+	display: none;
+}
+
+.sos-counter-good {
+	background: var(--sos-good-bg);
+	color: var(--sos-good);
+}
+
+.sos-counter-short {
+	background: var(--sos-warn-bg);
+	color: var(--sos-warn);
+}
+
+.sos-counter-long {
+	background: var(--sos-crit-bg);
+	color: var(--sos-crit);
+}
+
+.sos-btn-primary.button.button-primary {
+	min-block-size: 44px;
+	padding-inline: 20px;
+	border-radius: 4px;
+	background: var(--sos-brand);
+	border-color: var(--sos-brand);
+	font-weight: 600;
+}
+
+.sos-btn-primary.button.button-primary:hover,
+.sos-btn-primary.button.button-primary:focus {
+	background: var(--sos-brand-dark);
+	border-color: var(--sos-brand-dark);
+}
+
+.sos-actions {
+	margin: 24px 0 0;
+}
+
+.sos-preview {
+	margin-block: 0;
+	padding: 16px;
+	border-radius: 8px;
+	background: var(--sos-paper);
+	border: 1px solid var(--sos-line);
+}
+
+.sos-images h3,
+.sos-form h3 {
+	font-size: 16px;
+	line-height: 22px;
+	font-weight: 600;
+}

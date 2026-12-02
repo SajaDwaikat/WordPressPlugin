@@ -13,6 +13,7 @@ use SiteOwnerSEO\Checks\CanonicalCheck;
 use SiteOwnerSEO\Checks\H1Check;
 use SiteOwnerSEO\Checks\ImageAltCheck;
 use SiteOwnerSEO\Checks\NoindexCheck;
+use SiteOwnerSEO\Checks\PageIndex;
 use SiteOwnerSEO\Checks\PageScan;
 use SiteOwnerSEO\Compatibility;
 use SiteOwnerSEO\Checks\MetaDescriptionCheck;
@@ -518,9 +519,39 @@ final class DashboardPage {
 	 * @param string $key Issue key from Score::compute().
 	 * @return string 'critical' or 'warning'
 	 */
-	private static function severity( string $key ): string {
+	public static function severity( string $key ): string {
 		$critical = array( 'meta_missing', 'title_missing', 'title_duplicate', 'h1_missing', 'noindex_page', 'canonical_invalid', 'canonical_other_domain' );
 		return in_array( $key, $critical, true ) ? 'critical' : 'warning';
+	}
+
+	/**
+	 * How each published page does on the checks that need no page reading: critical, warning or good.
+	 * Pages that are not published are not in the result.
+	 *
+	 * @return array<int,string>
+	 */
+	public static function page_status(): array {
+		$status = array();
+		$groups = array(
+			'meta_'      => MetaDescriptionCheck::run(),
+			'title_'     => TitleCheck::run(),
+			'canonical_' => CanonicalCheck::run(),
+		);
+		foreach ( $groups as $prefix => $result ) {
+			foreach ( $result['problems'] as $kind => $ids ) {
+				$level = self::severity( $prefix . $kind );
+				foreach ( $ids as $id ) {
+					$id = (int) $id;
+					if ( 'critical' === $level || ! isset( $status[ $id ] ) || 'good' === $status[ $id ] ) {
+						$status[ $id ] = 'critical' === ( $status[ $id ] ?? '' ) ? 'critical' : $level;
+					}
+				}
+			}
+		}
+		foreach ( PageIndex::ids() as $id ) {
+			$status[ $id ] = $status[ $id ] ?? 'good';
+		}
+		return $status;
 	}
 
 	/**
@@ -530,7 +561,7 @@ final class DashboardPage {
 	 * @param int    $size Width and height in pixels.
 	 * @return string SVG markup (fixed, contains no user data).
 	 */
-	private static function icon( string $kind, int $size = 16 ): string {
+	public static function icon( string $kind, int $size = 16 ): string {
 		$open = '<svg class="sos-icon" width="' . $size . '" height="' . $size . '" viewBox="0 0 16 16" aria-hidden="true" focusable="false">';
 		if ( 'critical' === $kind ) {
 			return $open . '<path d="M5 .8h6L15.2 5v6L11 15.2H5L.8 11V5z" fill="currentColor"/><path d="M5.6 5.6l4.8 4.8M10.4 5.6l-4.8 4.8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>';
@@ -547,7 +578,7 @@ final class DashboardPage {
 	 * @param string $kind critical, warning or good.
 	 * @return string HTML.
 	 */
-	private static function pill( string $kind ): string {
+	public static function pill( string $kind ): string {
 		$labels = array(
 			'critical' => __( 'Critical', 'site-owner-seo' ),
 			'warning'  => __( 'Warning', 'site-owner-seo' ),
