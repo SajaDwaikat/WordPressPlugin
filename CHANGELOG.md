@@ -14,7 +14,8 @@
 - New: "Visible to search engines" check: finds pages that carry noindex (robots meta tag or X-Robots-Tag header) and warns when WordPress discourages search engines for the whole site. It is the sixth test in the score and reads no extra pages.
 - New: live Google-style preview and character counters (title and description) in the SEO Management form.
 - Improved: the alt text card shows the file names of images without a description and explains that images from the theme or template are not in the page editor.
-- Improved: slow pages get 20 seconds, read one at a time so a small local server is not overloaded, to answer and show a clear message instead of a technical error.
+- Fixed: image descriptions typed in the SEO Management form are saved even when the title or description has a problem, and the form says when they were saved.
+- Improved: slow pages get 20 seconds to answer, are read one at a time so a small server is not overloaded, and show a clear message instead of a technical error.
 - Fixed: the theme could print a second meta description next to the saved one.
 - Improved: temporary results are cleared when the plugin is deleted.
 

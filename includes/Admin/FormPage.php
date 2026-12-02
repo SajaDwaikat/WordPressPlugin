@@ -197,6 +197,9 @@ final class FormPage {
 			'canonical'   => self::posted( 'sos_canonical' ),
 		);
 
+		// Image descriptions are saved on their own, so a problem in the title or description never loses them.
+		$alt_saved = self::save_alt_texts( $post );
+
 		$is_live = in_array( $post->post_status, array( 'publish', 'private' ), true );
 		$errors  = SeoFields::validate( $values, $is_live );
 		$back    = array(
@@ -241,7 +244,9 @@ final class FormPage {
 			}
 		}
 
-		self::save_alt_texts( $post );
+		if ( $alt_saved && 'saved' === $message ) {
+			$message = 'alt_saved';
+		}
 
 		$back['sos_msg'] = $message;
 		wp_safe_redirect( add_query_arg( $back, admin_url( 'admin.php' ) ) );
@@ -255,13 +260,13 @@ final class FormPage {
 	 * handle_save() before this runs.
 	 *
 	 * @param \WP_Post $post The page being saved.
-	 * @return void
+	 * @return bool True when at least one description was saved.
 	 */
-	private static function save_alt_texts( \WP_Post $post ): void {
+	private static function save_alt_texts( \WP_Post $post ): bool {
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 		$posted = isset( $_POST['sos_alt'] ) && is_array( $_POST['sos_alt'] ) ? wp_unslash( $_POST['sos_alt'] ) : array();
 		if ( ! $posted ) {
-			return;
+			return false;
 		}
 
 		$rules = array();
@@ -299,6 +304,7 @@ final class FormPage {
 		if ( $saved ) {
 			PageScan::forget_all(); // Other pages may show the same image; read them again on the next dashboard visit.
 		}
+		return $saved;
 	}
 
 	/**
@@ -450,6 +456,7 @@ final class FormPage {
 	private function render_notice( string $message ): void {
 		$notices = array(
 			'saved'         => array( 'success', __( 'Saved. Your changes are stored for this page.', 'site-owner-seo' ) ),
+			'alt_saved'     => array( 'success', __( 'Saved, including the image descriptions. Check the page again to see the new score.', 'site-owner-seo' ) ),
 			'slug_adjusted' => array( 'warning', __( 'Saved, but another page already uses that address, so a different one was chosen. Check the page address below.', 'site-owner-seo' ) ),
 			'slug_failed'   => array( 'error', __( 'The title, description and canonical address were saved, but the page address could not be changed.', 'site-owner-seo' ) ),
 			'scanned'       => array( 'success', __( 'Checked. The images of this page are listed below.', 'site-owner-seo' ) ),
