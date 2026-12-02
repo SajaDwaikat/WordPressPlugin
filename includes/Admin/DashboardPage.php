@@ -72,6 +72,13 @@ final class DashboardPage {
 			</header>
 			<?php Compatibility::render_notice(); ?>
 			<?php
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only picks which message to show.
+			$checked = isset( $_GET['sos_checked'] ) ? sanitize_key( wp_unslash( (string) $_GET['sos_checked'] ) ) : '';
+			if ( 'ok' === $checked ) {
+				echo '<div class="notice notice-success is-dismissible" role="status"><p>' . esc_html__( 'The page was checked again.', 'site-owner-seo' ) . '</p></div>';
+			} elseif ( 'fail' === $checked ) {
+				echo '<div class="notice notice-warning is-dismissible" role="status"><p>' . esc_html__( 'This page still could not be read in time. Please try again in a few minutes.', 'site-owner-seo' ) . '</p></div>';
+			}
 			if ( ! $started ) {
 				$this->render_welcome();
 				echo '</div>';
@@ -1009,7 +1016,7 @@ final class DashboardPage {
 						<div class="sos-page-main">
 							<strong dir="auto"><?php echo esc_html( '' !== $title ? $title : __( '(no title)', 'site-owner-seo' ) ); ?></strong>
 							<ul class="sos-page-issues">
-								<li><span class="sos-pill sos-pill--warning"><?php echo self::icon( 'warning' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed markup. ?><?php esc_html_e( 'Not checked', 'site-owner-seo' ); ?></span> <span><?php echo esc_html( $reasons[ $reason ] ?? sprintf( /* translators: %s: technical reason, for example HTTP 404 */ __( 'The page could not be read (%s)', 'site-owner-seo' ), $reason ) ); ?></span></li>
+								<li><span class="sos-pill sos-pill--warning"><?php echo self::icon( 'warning' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed markup. ?><?php esc_html_e( 'Not checked', 'site-owner-seo' ); ?></span> <span><?php echo esc_html( $reasons[ $reason ] ?? sprintf( /* translators: %s: technical reason, for example HTTP 404 */ __( 'The page could not be read (%s)', 'site-owner-seo' ), $reason ) ); ?></span> <a href="<?php echo esc_url( FormPage::recheck_url( (int) $id ) ); ?>"><?php esc_html_e( 'Check this page again', 'site-owner-seo' ); ?><span class="screen-reader-text">: <?php echo esc_html( '' !== $title ? $title : __( '(no title)', 'site-owner-seo' ) ); ?></span></a></li>
 							</ul>
 						</div>
 					</li>

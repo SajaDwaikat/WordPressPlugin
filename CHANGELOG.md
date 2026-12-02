@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.3.0 (2026-11-30)
+- New: a "Check this page again" link next to a page that could not be read, which reads only that page and returns to the dashboard.
 - Changed: suggested values now read the paragraphs of the page (and, for page-builder pages, the page as a visitor sees it) and skip menus, footers and scripts.
 - Fixed: the SEO Management page script was not loading, so "Reset to default", "Restore previous value", the page search and the unsaved-changes warning did nothing. Scripts now also change their version when the file changes, so a browser never keeps an old copy.
 - Changed: "Reset to default" now fills in suggested values built from the page itself (title with the site name, a description taken from the page text, and the page address as the canonical address) instead of emptying the field.

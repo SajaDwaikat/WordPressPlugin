@@ -142,6 +142,26 @@ final class FormPage {
 	}
 
 	/**
+	 * Address that reads one page again and comes back to the dashboard.
+	 *
+	 * @param int $post_id Page ID.
+	 * @return string
+	 */
+	public static function recheck_url( int $post_id ): string {
+		return wp_nonce_url(
+			add_query_arg(
+				array(
+					'action'  => self::SCAN_ACTION,
+					'post_id' => $post_id,
+					'return'  => 'dashboard',
+				),
+				admin_url( 'admin-post.php' )
+			),
+			self::SCAN_ACTION . '_' . $post_id
+		);
+	}
+
+	/**
 	 * Reads this one page on the website, so its images can be listed without going to the dashboard.
 	 *
 	 * @return void
@@ -163,6 +183,19 @@ final class FormPage {
 		}
 
 		$read = PageScan::read_one( $post_id );
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- The nonce was checked above.
+		if ( isset( $_GET['return'] ) && 'dashboard' === $_GET['return'] ) {
+			wp_safe_redirect(
+				add_query_arg(
+					array(
+						'page'        => Menu::DASHBOARD_SLUG,
+						'sos_checked' => null === $read['answer'] ? 'fail' : 'ok',
+					),
+					admin_url( 'admin.php' )
+				)
+			);
+			exit;
+		}
 		wp_safe_redirect(
 			add_query_arg(
 				array(
