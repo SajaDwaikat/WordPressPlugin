@@ -81,6 +81,38 @@ final class Defaults {
 	}
 
 	/**
+	 * The readable text of a page: its paragraphs, without menus, headers, footers, scripts and forms.
+	 * Works on the page's content or on the full page as a visitor receives it.
+	 *
+	 * @param string $html Page HTML.
+	 * @return string Empty when no real sentences were found.
+	 */
+	public static function body_text( string $html ): string {
+		$html = preg_replace( '#<(script|style|nav|header|footer|aside|form|noscript|svg|template)\b.*?</\1>#is', ' ', $html ) ?? $html;
+		if ( preg_match( '#<main\b.*?</main>#is', $html, $m ) || preg_match( '#<article\b.*?</article>#is', $html, $m ) ) {
+			$html = $m[0];
+		}
+		$out = array();
+		if ( preg_match_all( '#<p\b[^>]*>(.*?)</p>#is', $html, $paragraphs ) ) {
+			foreach ( $paragraphs[1] as $paragraph ) {
+				$text = self::clean( $paragraph );
+				if ( mb_strlen( $text ) >= 40 ) {
+					$out[] = $text;
+				}
+				if ( mb_strlen( implode( ' ', $out ) ) >= self::DESC_MAX * 2 ) {
+					break;
+				}
+			}
+		}
+		if ( $out ) {
+			return implode( ' ', $out );
+		}
+		// Builders often use plain blocks instead of paragraphs: take the page text when it is clearly sentences.
+		$text = self::clean( $html );
+		return mb_strlen( $text ) >= self::DESC_MIN ? mb_substr( $text, 0, self::DESC_MAX * 2 ) : '';
+	}
+
+	/**
 	 * Removes tags, shortcodes-like brackets and extra spaces.
 	 *
 	 * @param string $text Raw text.

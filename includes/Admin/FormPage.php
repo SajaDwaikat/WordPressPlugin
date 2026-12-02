@@ -693,6 +693,34 @@ final class FormPage {
 	}
 
 	/**
+	 * Text of the page as a visitor receives it. Kept for ten minutes per version of the page.
+	 *
+	 * @param \WP_Post $post The page.
+	 * @return string
+	 */
+	private static function rendered_text( \WP_Post $post ): string {
+		$key  = 'sos_sugg_' . $post->ID . '_' . md5( $post->post_modified_gmt );
+		$kept = get_transient( $key );
+		if ( is_string( $kept ) ) {
+			return $kept;
+		}
+		$response = wp_remote_get(
+			(string) get_permalink( $post ),
+			array(
+				'timeout'    => 8,
+				'sslverify'  => apply_filters( 'https_local_ssl_verify', false ), // Same rule WordPress uses for requests to itself.
+				'user-agent' => 'SiteOwnerSEO/' . SOS_VERSION,
+			)
+		);
+		$text = '';
+		if ( ! is_wp_error( $response ) && 200 === (int) wp_remote_retrieve_response_code( $response ) ) {
+			$text = Defaults::body_text( (string) wp_remote_retrieve_body( $response ) );
+		}
+		set_transient( $key, $text, 10 * MINUTE_IN_SECONDS );
+		return $text;
+	}
+
+	/**
 	 * Builds the suggested values for a page from its own words.
 	 *
 	 * @param \WP_Post $post The page.
@@ -700,7 +728,11 @@ final class FormPage {
 	 */
 	private static function suggest( \WP_Post $post ): array {
 		$site = (string) get_bloginfo( 'name' );
-		$text = '' !== trim( $post->post_excerpt ) ? $post->post_excerpt : strip_shortcodes( $post->post_content );
+		$text = '' !== trim( $post->post_excerpt ) ? Defaults::clean( $post->post_excerpt ) : Defaults::body_text( (string) strip_shortcodes( $post->post_content ) );
+		if ( mb_strlen( $text ) < Defaults::DESC_MIN && 'publish' === $post->post_status ) {
+			// Page builders keep their text outside the normal content, so read the page the way a visitor sees it.
+			$text = self::rendered_text( $post );
+		}
 		return array(
 			'title'       => Defaults::title( (string) $post->post_title, $site ),
 			'description' => Defaults::description( (string) $text, (string) $post->post_title, $site, (string) get_bloginfo( 'description' ) ),
