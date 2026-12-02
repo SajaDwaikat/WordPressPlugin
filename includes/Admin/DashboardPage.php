@@ -12,6 +12,7 @@ namespace SiteOwnerSEO\Admin;
 use SiteOwnerSEO\Checks\CanonicalCheck;
 use SiteOwnerSEO\Checks\H1Check;
 use SiteOwnerSEO\Checks\ImageAltCheck;
+use SiteOwnerSEO\Checks\NoindexCheck;
 use SiteOwnerSEO\Checks\PageScan;
 use SiteOwnerSEO\Compatibility;
 use SiteOwnerSEO\Checks\MetaDescriptionCheck;
@@ -47,7 +48,8 @@ final class DashboardPage {
 		$scan      = PageScan::run();
 		$h1        = H1Check::from_scan( $scan );
 		$alt       = ImageAltCheck::from_scan( $scan );
-		$summary   = Score::compute( $meta, $titles, $canonical, $h1, $alt );
+		$noindex   = NoindexCheck::from_scan( $scan );
+		$summary   = Score::compute( $meta, $titles, $canonical, $h1, $alt, $noindex );
 		?>
 		<div class="wrap sos-wrap">
 			<h1><?php esc_html_e( 'SEO Insights', 'site-owner-seo' ); ?></h1>
@@ -80,6 +82,11 @@ final class DashboardPage {
 			<div class="sos-card">
 				<h2><?php esc_html_e( 'Image descriptions (alt text)', 'site-owner-seo' ); ?></h2>
 				<?php $this->render_alt( $alt ); ?>
+			</div>
+
+			<div class="sos-card">
+				<h2><?php esc_html_e( 'Visible to search engines', 'site-owner-seo' ); ?></h2>
+				<?php $this->render_noindex( $noindex ); ?>
 			</div>
 		</div>
 		<?php
@@ -282,6 +289,49 @@ final class DashboardPage {
 	}
 
 	/**
+	 * Prints the result of the search visibility (noindex) check.
+	 *
+	 * @param array{total:int,checked:int,problems:array<string,int[]>} $result Result of NoindexCheck::from_scan().
+	 * @return void
+	 */
+	private function render_noindex( array $result ): void {
+		if ( 0 === $result['total'] ) {
+			echo '<p>' . esc_html__( 'No published pages or posts were found.', 'site-owner-seo' ) . '</p>';
+			return;
+		}
+
+		if ( '0' === (string) get_option( 'blog_public' ) ) {
+			printf(
+				'<div class="notice notice-warning inline"><p>%1$s <a href="%2$s">%3$s</a></p></div>',
+				esc_html__( 'WordPress is set to discourage search engines from indexing this whole website.', 'site-owner-seo' ),
+				esc_url( admin_url( 'options-reading.php' ) ),
+				esc_html__( 'Open the Reading settings', 'site-owner-seo' )
+			);
+		}
+
+		$by_page = array();
+		foreach ( $result['problems']['page'] as $post_id ) {
+			$by_page[ $post_id ][] = __( 'Asks search engines not to show this page', 'site-owner-seo' );
+		}
+
+		if ( ! $by_page ) {
+			echo '<p class="sos-ok">' . esc_html__( 'Every page we could read is open to search engines.', 'site-owner-seo' ) . '</p>';
+		} else {
+			printf(
+				'<p class="sos-number"><strong>%1$s</strong> %2$s</p>',
+				esc_html( number_format_i18n( count( $by_page ) ) ),
+				esc_html__( 'pages tell search engines not to show them in results. If you did this on purpose, for example for a thank-you page, you can leave it.', 'site-owner-seo' )
+			);
+			echo '<p class="description">' . esc_html__( 'The setting can come from WordPress, your theme, or another plugin. Check the page settings and the Reading settings first.', 'site-owner-seo' ) . '</p>';
+			$this->render_problem_list( $by_page, __( 'Open page', 'site-owner-seo' ), true );
+		}
+
+		if ( $result['checked'] < $result['total'] ) {
+			echo '<p class="description">' . esc_html__( 'Some pages could not be read yet. They are listed in the Main heading card above.', 'site-owner-seo' ) . '</p>';
+		}
+	}
+
+	/**
 	 * Prints the result of the image alt text check.
 	 *
 	 * @param array{total:int,checked:int,images:int,problems:array<string,int[]>,counts:array<int,int>} $result Result of ImageAltCheck::from_scan().
@@ -404,6 +454,7 @@ final class DashboardPage {
 			'h1_missing'             => __( 'Pages with no H1 heading', 'site-owner-seo' ),
 			'h1_multiple'            => __( 'Pages with more than one H1 heading', 'site-owner-seo' ),
 			'alt_missing'            => __( 'Pages with images that have no description (alt text)', 'site-owner-seo' ),
+			'noindex_page'           => __( 'Pages that ask search engines not to show them (noindex)', 'site-owner-seo' ),
 		);
 	}
 
@@ -435,7 +486,7 @@ final class DashboardPage {
 			echo '<ol class="sos-top-issues">';
 			$labels = self::issue_labels();
 			foreach ( $summary['issues'] as $issue ) {
-				$url = 1 === preg_match( '/^(h1|alt)_/', $issue['key'] )
+				$url = 1 === preg_match( '/^(h1|alt|noindex)_/', $issue['key'] )
 					? (string) get_edit_post_link( $issue['post_ids'][0], 'raw' )
 					: add_query_arg(
 						array(
@@ -455,6 +506,6 @@ final class DashboardPage {
 			echo '</ol>';
 		}
 
-		echo '<p class="description">' . esc_html__( 'The score is the share of checks your pages pass: a good description, a good title, a sound canonical address, a single H1 heading, and a description for every image on every published page. Page speed will be added later.', 'site-owner-seo' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'The score is the share of checks your pages pass: a good description, a good title, a sound canonical address, a single H1 heading, a description for every image, and being open to search engines, on every published page. Page speed will be added later.', 'site-owner-seo' ) . '</p>';
 	}
 }

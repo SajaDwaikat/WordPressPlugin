@@ -12,130 +12,134 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
 "X-Domain: site-owner-seo\n"
 
-#: includes/Admin/DashboardPage.php:36 includes/Admin/FormPage.php:54
+#: includes/Admin/DashboardPage.php:37 includes/Admin/FormPage.php:54
 #: includes/Admin/SettingsPage.php:57
 msgid "You do not have permission to open this page."
 msgstr "ليس لديك صلاحية لفتح هذه الصفحة."
 
-#: includes/Admin/DashboardPage.php:53 includes/Admin/Menu.php:64
+#: includes/Admin/DashboardPage.php:55 includes/Admin/Menu.php:64
 #: includes/Admin/Menu.php:65 includes/Admin/Menu.php:76
 msgid "SEO Insights"
 msgstr "تحليلات SEO"
 
-#: includes/Admin/DashboardPage.php:56
+#: includes/Admin/DashboardPage.php:58
 msgid "Your SEO score"
 msgstr "نتيجة SEO لموقعك"
 
-#: includes/Admin/DashboardPage.php:61
+#: includes/Admin/DashboardPage.php:63
 msgid "Meta descriptions"
 msgstr "وصف الصفحات (Meta description)"
 
-#: includes/Admin/DashboardPage.php:66
+#: includes/Admin/DashboardPage.php:68
 msgid "Page titles"
 msgstr "عناوين الصفحات"
 
-#: includes/Admin/DashboardPage.php:71
+#: includes/Admin/DashboardPage.php:73
 msgid "Canonical addresses"
 msgstr "الروابط الأساسية (Canonical)"
 
-#: includes/Admin/DashboardPage.php:76
+#: includes/Admin/DashboardPage.php:78
 msgid "Main heading (H1)"
 msgstr "العنوان الرئيسي (H1)"
 
-#: includes/Admin/DashboardPage.php:81
+#: includes/Admin/DashboardPage.php:83
 msgid "Image descriptions (alt text)"
 msgstr "وصف الصور (Alt text)"
 
-#: includes/Admin/DashboardPage.php:111 includes/Admin/DashboardPage.php:156
-#: includes/Admin/DashboardPage.php:232 includes/Admin/DashboardPage.php:292
-#: includes/Admin/DashboardPage.php:333
+#: includes/Admin/DashboardPage.php:88
+msgid "Visible to search engines"
+msgstr "ظاهرة لمحركات البحث"
+
+#: includes/Admin/DashboardPage.php:118 includes/Admin/DashboardPage.php:163
+#: includes/Admin/DashboardPage.php:239 includes/Admin/DashboardPage.php:299
+#: includes/Admin/DashboardPage.php:342 includes/Admin/DashboardPage.php:383
 msgid "No published pages or posts were found."
 msgstr "لم يتم العثور على صفحات أو مقالات منشورة."
 
-#: includes/Admin/DashboardPage.php:116
+#: includes/Admin/DashboardPage.php:123
 msgid "No description"
 msgstr "لا يوجد وصف"
 
-#: includes/Admin/DashboardPage.php:117 includes/Admin/DashboardPage.php:162
+#: includes/Admin/DashboardPage.php:124 includes/Admin/DashboardPage.php:169
 msgid "Too short"
 msgstr "قصير جداً"
 
-#: includes/Admin/DashboardPage.php:118 includes/Admin/DashboardPage.php:163
+#: includes/Admin/DashboardPage.php:125 includes/Admin/DashboardPage.php:170
 msgid "Too long"
 msgstr "طويل جداً"
 
-#: includes/Admin/DashboardPage.php:129
+#: includes/Admin/DashboardPage.php:136
 msgid "All your published pages have a good meta description."
 msgstr "جميع صفحاتك المنشورة لديها وصف جيد."
 
-#: includes/Admin/DashboardPage.php:139
+#: includes/Admin/DashboardPage.php:146
 #, php-format
 msgid "of %s published pages need a better meta description."
 msgstr "من أصل %s صفحة منشورة تحتاج إلى وصف أفضل."
 
-#: includes/Admin/DashboardPage.php:145
+#: includes/Admin/DashboardPage.php:152
 msgid "Edit description"
 msgstr "تعديل الوصف"
 
-#: includes/Admin/DashboardPage.php:161
+#: includes/Admin/DashboardPage.php:168
 msgid "No title"
 msgstr "لا يوجد عنوان"
 
-#: includes/Admin/DashboardPage.php:164
+#: includes/Admin/DashboardPage.php:171
 msgid "Same title as another page"
 msgstr "نفس عنوان صفحة أخرى"
 
-#: includes/Admin/DashboardPage.php:176
+#: includes/Admin/DashboardPage.php:183
 msgid "All your published pages have a good title."
 msgstr "جميع صفحاتك المنشورة لديها عنوان جيد."
 
-#: includes/Admin/DashboardPage.php:186
+#: includes/Admin/DashboardPage.php:193
 #, php-format
 msgid "of %s published pages need a better title."
 msgstr "من أصل %s صفحة منشورة تحتاج إلى عنوان أفضل."
 
-#: includes/Admin/DashboardPage.php:192
+#: includes/Admin/DashboardPage.php:199
 msgid "Edit title"
 msgstr "تعديل العنوان"
 
-#: includes/Admin/DashboardPage.php:215 includes/Admin/DashboardPage.php:378
+#: includes/Admin/DashboardPage.php:222 includes/Admin/DashboardPage.php:428
 #: includes/Admin/FormPage.php:316 includes/Admin/FormPage.php:355
 #: includes/Admin/FormPage.php:429
 msgid "(no title)"
 msgstr "(بدون عنوان)"
 
-#: includes/Admin/DashboardPage.php:237
+#: includes/Admin/DashboardPage.php:244
 msgid "Not a full web address"
 msgstr "ليس رابط ويب كاملاً"
 
-#: includes/Admin/DashboardPage.php:238
+#: includes/Admin/DashboardPage.php:245
 msgid "Points to another website"
 msgstr "يشير إلى موقع آخر"
 
-#: includes/Admin/DashboardPage.php:239
+#: includes/Admin/DashboardPage.php:246
 msgid "Uses http instead of https"
 msgstr "يستخدم http بدل https"
 
-#: includes/Admin/DashboardPage.php:240
+#: includes/Admin/DashboardPage.php:247
 msgid "Points to a different page"
 msgstr "يشير إلى صفحة مختلفة"
 
-#: includes/Admin/DashboardPage.php:251
+#: includes/Admin/DashboardPage.php:258
 msgid "No canonical problems found."
 msgstr "لم يتم العثور على مشاكل في الروابط الأساسية."
 
-#: includes/Admin/DashboardPage.php:256
+#: includes/Admin/DashboardPage.php:263
 msgid ""
 "pages have a canonical address worth a look. If it is on purpose, you can "
 "leave it."
 msgstr ""
 "صفحات لديها رابط أساسي يستحق المراجعة. إذا كان مقصوداً يمكنك تركه كما هو."
 
-#: includes/Admin/DashboardPage.php:258
+#: includes/Admin/DashboardPage.php:265
 msgid "Edit canonical"
 msgstr "تعديل الرابط الأساسي"
 
-#: includes/Admin/DashboardPage.php:264
+#: includes/Admin/DashboardPage.php:271
 #, php-format
 msgid ""
 "%1$s of %2$s pages have their own canonical address. The others use the "
@@ -144,31 +148,78 @@ msgstr ""
 "%1$s من أصل %2$s صفحة لديها رابط أساسي خاص بها. أما الباقي فيستخدم الرابط "
 "الافتراضي من ووردبريس."
 
-#: includes/Admin/DashboardPage.php:280
+#: includes/Admin/DashboardPage.php:287
 msgid "Check again now"
 msgstr "افحص مرة أخرى الآن"
 
-#: includes/Admin/DashboardPage.php:301
+#: includes/Admin/DashboardPage.php:306
+msgid ""
+"WordPress is set to discourage search engines from indexing this whole "
+"website."
+msgstr "إعدادات ووردبريس تمنع محركات البحث من فهرسة الموقع كله."
+
+#: includes/Admin/DashboardPage.php:308
+msgid "Open the Reading settings"
+msgstr "افتح إعدادات القراءة"
+
+#: includes/Admin/DashboardPage.php:314
+msgid "Asks search engines not to show this page"
+msgstr "تطلب من محركات البحث عدم عرض هذه الصفحة"
+
+#: includes/Admin/DashboardPage.php:318
+msgid "Every page we could read is open to search engines."
+msgstr "كل صفحة استطعنا قراءتها مفتوحة لمحركات البحث."
+
+#: includes/Admin/DashboardPage.php:323
+msgid ""
+"pages tell search engines not to show them in results. If you did this on "
+"purpose, for example for a thank-you page, you can leave it."
+msgstr ""
+"صفحات تطلب من محركات البحث عدم عرضها في النتائج. إذا فعلت ذلك عمداً، مثل "
+"صفحة الشكر، يمكنك تركها."
+
+#: includes/Admin/DashboardPage.php:325
+msgid ""
+"The setting can come from WordPress, your theme, or another plugin. Check "
+"the page settings and the Reading settings first."
+msgstr ""
+"قد يأتي هذا الإعداد من ووردبريس أو القالب أو بلجن آخر. تحقق أولاً من إعدادات"
+" الصفحة وإعدادات القراءة."
+
+#: includes/Admin/DashboardPage.php:326 includes/Admin/DashboardPage.php:367
+#: includes/Admin/DashboardPage.php:410
+msgid "Open page"
+msgstr "فتح الصفحة"
+
+#: includes/Admin/DashboardPage.php:330 includes/Admin/DashboardPage.php:371
+msgid ""
+"Some pages could not be read yet. They are listed in the Main heading card "
+"above."
+msgstr ""
+"تعذّرت قراءة بعض الصفحات حتى الآن. وهي مذكورة في بطاقة العنوان الرئيسي "
+"أعلاه."
+
+#: includes/Admin/DashboardPage.php:351
 #, php-format
 msgid "Images without a description: %s"
 msgstr "صور بلا وصف: %s"
 
-#: includes/Admin/DashboardPage.php:304
+#: includes/Admin/DashboardPage.php:354
 #, php-format
 msgid "Files: %s"
 msgstr "الملفات: %s"
 
-#: includes/Admin/DashboardPage.php:309
+#: includes/Admin/DashboardPage.php:359
 msgid "Every image we could read has a description."
 msgstr "كل صورة تمكنّا من قراءتها لها وصف."
 
-#: includes/Admin/DashboardPage.php:314
+#: includes/Admin/DashboardPage.php:364
 msgid ""
 "pages have images without a description. If an image is only decoration, you"
 " can leave it."
 msgstr "صفحات فيها صور بلا وصف. إذا كانت الصورة للزينة فقط يمكنك تركها."
 
-#: includes/Admin/DashboardPage.php:316
+#: includes/Admin/DashboardPage.php:366
 msgid ""
 "Open the page in the editor, select the image and fill in \"Alternative "
 "text\". If you cannot find the image in the editor, it comes from your theme"
@@ -179,31 +230,19 @@ msgstr ""
 "الصورة في المحرر فهي قادمة من القالب (الثيم) كما في الصفحة الرئيسية غالباً. "
 "عدّلها من محرر الموقع أو من ملفات القالب مستعيناً باسم الملف الظاهر."
 
-#: includes/Admin/DashboardPage.php:317 includes/Admin/DashboardPage.php:360
-msgid "Open page"
-msgstr "فتح الصفحة"
-
-#: includes/Admin/DashboardPage.php:321
-msgid ""
-"Some pages could not be read yet. They are listed in the Main heading card "
-"above."
-msgstr ""
-"تعذّرت قراءة بعض الصفحات حتى الآن. وهي مذكورة في بطاقة العنوان الرئيسي "
-"أعلاه."
-
-#: includes/Admin/DashboardPage.php:340
+#: includes/Admin/DashboardPage.php:390
 msgid "No H1 heading"
 msgstr "لا يوجد عنوان H1"
 
-#: includes/Admin/DashboardPage.php:341
+#: includes/Admin/DashboardPage.php:391
 msgid "More than one H1 heading"
 msgstr "أكثر من عنوان H1 واحد"
 
-#: includes/Admin/DashboardPage.php:352
+#: includes/Admin/DashboardPage.php:402
 msgid "Every page we could read has exactly one H1 heading."
 msgstr "كل صفحة تمكنّا من قراءتها فيها عنوان H1 واحد فقط."
 
-#: includes/Admin/DashboardPage.php:357
+#: includes/Admin/DashboardPage.php:407
 msgid ""
 "pages need a fix to their main heading. The heading comes from your theme or"
 " page content, not from this plugin."
@@ -211,12 +250,12 @@ msgstr ""
 "صفحات تحتاج إلى تصحيح عنوانها الرئيسي. العنوان يأتي من القالب أو من محتوى "
 "الصفحة، وليس من هذه الإضافة."
 
-#: includes/Admin/DashboardPage.php:359
+#: includes/Admin/DashboardPage.php:409
 msgid ""
 "Open the page in the editor and make sure the page title is the only H1."
 msgstr "افتح الصفحة في المحرر وتأكد أن عنوان الصفحة هو عنوان H1 الوحيد."
 
-#: includes/Admin/DashboardPage.php:367
+#: includes/Admin/DashboardPage.php:417
 #, php-format
 msgid ""
 "Read %1$s of %2$s pages. The others could not be read, or will be read on "
@@ -225,97 +264,102 @@ msgstr ""
 "تمت قراءة %1$s من أصل %2$s صفحة. الباقي تعذّرت قراءته أو ستتم قراءته في "
 "زيارتك القادمة."
 
-#: includes/Admin/DashboardPage.php:379
+#: includes/Admin/DashboardPage.php:429
 msgid "Will be read on your next visit"
 msgstr "ستتم قراءتها في زيارتك القادمة"
 
-#: includes/Admin/DashboardPage.php:379
+#: includes/Admin/DashboardPage.php:429
 msgid ""
 "The page took too long to answer. It will be tried again on your next visit."
 msgstr "تأخرت الصفحة في الرد. ستتم المحاولة مرة أخرى في زيارتك القادمة."
 
-#: includes/Admin/DashboardPage.php:393
+#: includes/Admin/DashboardPage.php:443
 msgid "Pages with no meta description"
 msgstr "صفحات بدون وصف (Meta description)"
 
-#: includes/Admin/DashboardPage.php:394
+#: includes/Admin/DashboardPage.php:444
 msgid "Pages with a meta description that is too short"
 msgstr "صفحات وصفها قصير جداً"
 
-#: includes/Admin/DashboardPage.php:395
+#: includes/Admin/DashboardPage.php:445
 msgid "Pages with a meta description that is too long"
 msgstr "صفحات وصفها طويل جداً"
 
-#: includes/Admin/DashboardPage.php:396
+#: includes/Admin/DashboardPage.php:446
 msgid "Pages with no title"
 msgstr "صفحات بدون عنوان"
 
-#: includes/Admin/DashboardPage.php:397
+#: includes/Admin/DashboardPage.php:447
 msgid "Pages with a title that is too short"
 msgstr "صفحات عنوانها قصير جداً"
 
-#: includes/Admin/DashboardPage.php:398
+#: includes/Admin/DashboardPage.php:448
 msgid "Pages with a title that is too long"
 msgstr "صفحات عنوانها طويل جداً"
 
-#: includes/Admin/DashboardPage.php:399
+#: includes/Admin/DashboardPage.php:449
 msgid "Pages that share a title with another page"
 msgstr "صفحات تشترك في العنوان مع صفحة أخرى"
 
-#: includes/Admin/DashboardPage.php:400
+#: includes/Admin/DashboardPage.php:450
 msgid "Pages whose canonical is not a full web address"
 msgstr "صفحات رابطها الأساسي ليس رابط ويب كاملاً"
 
-#: includes/Admin/DashboardPage.php:401
+#: includes/Admin/DashboardPage.php:451
 msgid "Pages whose canonical points to another website"
 msgstr "صفحات رابطها الأساسي يشير إلى موقع آخر"
 
-#: includes/Admin/DashboardPage.php:402
+#: includes/Admin/DashboardPage.php:452
 msgid "Pages whose canonical uses http instead of https"
 msgstr "صفحات رابطها الأساسي يستخدم http بدل https"
 
-#: includes/Admin/DashboardPage.php:403
+#: includes/Admin/DashboardPage.php:453
 msgid "Pages whose canonical points to a different page"
 msgstr "صفحات رابطها الأساسي يشير إلى صفحة مختلفة"
 
-#: includes/Admin/DashboardPage.php:404
+#: includes/Admin/DashboardPage.php:454
 msgid "Pages with no H1 heading"
 msgstr "صفحات بدون عنوان H1"
 
-#: includes/Admin/DashboardPage.php:405
+#: includes/Admin/DashboardPage.php:455
 msgid "Pages with more than one H1 heading"
 msgstr "صفحات فيها أكثر من عنوان H1"
 
-#: includes/Admin/DashboardPage.php:406
+#: includes/Admin/DashboardPage.php:456
 msgid "Pages with images that have no description (alt text)"
 msgstr "صفحات فيها صور بلا وصف (Alt text)"
 
-#: includes/Admin/DashboardPage.php:418
+#: includes/Admin/DashboardPage.php:457
+msgid "Pages that ask search engines not to show them (noindex)"
+msgstr "صفحات تطلب من محركات البحث عدم عرضها (noindex)"
+
+#: includes/Admin/DashboardPage.php:469
 msgid ""
 "No published pages or posts were found, so there is nothing to score yet."
 msgstr "لم يتم العثور على صفحات أو مقالات منشورة، لذلك لا توجد نتيجة بعد."
 
-#: includes/Admin/DashboardPage.php:432
+#: includes/Admin/DashboardPage.php:483
 msgid "No problems found. Your pages pass every check."
 msgstr "لا توجد مشاكل. صفحاتك تجتاز كل الفحوصات."
 
-#: includes/Admin/DashboardPage.php:434
+#: includes/Admin/DashboardPage.php:485
 msgid "Fix these first"
 msgstr "أصلح هذه أولاً"
 
-#: includes/Admin/DashboardPage.php:452
+#: includes/Admin/DashboardPage.php:503
 msgid "Fix the first one"
 msgstr "أصلح الأولى"
 
-#: includes/Admin/DashboardPage.php:458
+#: includes/Admin/DashboardPage.php:509
 msgid ""
 "The score is the share of checks your pages pass: a good description, a good"
-" title, a sound canonical address, a single H1 heading, and a description "
-"for every image on every published page. Page speed will be added later."
+" title, a sound canonical address, a single H1 heading, a description for "
+"every image, and being open to search engines, on every published page. Page"
+" speed will be added later."
 msgstr ""
-"النتيجة هي نسبة الفحوصات التي تجتازها صفحاتك: وصف جيد، وعنوان جيد، ورابط "
-"أساسي سليم، وعنوان H1 واحد، ووصف لكل صورة في كل صفحة منشورة. سيتم إضافة سرعة"
-" الصفحة لاحقاً."
+"النتيجة هي نسبة الفحوص التي تنجح فيها صفحاتك: وصف جيد، وعنوان جيد، وعنوان "
+"canonical سليم، وعنوان H1 واحد، ووصف لكل صورة، وأن تكون الصفحة مفتوحة "
+"لمحركات البحث، في كل صفحة منشورة. سيُضاف فحص سرعة الصفحة لاحقاً."
 
 #: includes/Admin/FormPage.php:97
 #, php-format

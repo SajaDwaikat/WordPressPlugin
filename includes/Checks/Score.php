@@ -14,9 +14,9 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Combines the results of the three page checks. Pure PHP, so it can be unit tested without WordPress.
  *
- * Every published page is tested up to five times: has a good description, has a good title, has a sound canonical,
- * has exactly one H1, and has alt text on its images. The score is the share of those tests that pass, from 0 to 100.
- * All tests count the same. A page that could not be read for the last two tests is not counted against the score.
+ * Every published page is tested up to six times: has a good description, has a good title, has a sound canonical,
+ * has exactly one H1, has alt text on its images, and is open to search engines (no noindex). The score is the share of those tests that pass, from 0 to 100.
+ * All tests count the same. A page that could not be read for the last three tests is not counted against the score.
  */
 final class Score {
 
@@ -26,6 +26,7 @@ final class Score {
 	 * Issue keys, most serious first. Used to order issues that affect the same number of pages.
 	 */
 	public const SEVERITY = array(
+		'noindex_page',
 		'title_missing',
 		'meta_missing',
 		'canonical_invalid',
@@ -50,9 +51,10 @@ final class Score {
 	 * @param array $canonical Result of CanonicalCheck::run().
 	 * @param array|null $h1   Result of H1Check::from_scan(), or null to leave the H1 test out.
 	 * @param array|null $alt  Result of ImageAltCheck::from_scan(), or null to leave the alt text test out.
+	 * @param array|null $noindex Result of NoindexCheck::from_scan(), or null to leave the search visibility test out.
 	 * @return array{score:?int,issues:array<int,array{key:string,count:int,post_ids:int[]}>} Score is null when there are no pages.
 	 */
-	public static function compute( array $meta, array $titles, array $canonical, ?array $h1 = null, ?array $alt = null ): array {
+	public static function compute( array $meta, array $titles, array $canonical, ?array $h1 = null, ?array $alt = null, ?array $noindex = null ): array {
 		$total = (int) $titles['total'];
 
 		$issues = array();
@@ -78,6 +80,12 @@ final class Score {
 			}
 		}
 
+		if ( null !== $noindex ) {
+			foreach ( $noindex['problems'] as $kind => $ids ) {
+				$issues[ 'noindex_' . $kind ] = array_map( 'intval', $ids );
+			}
+		}
+
 		// A page that has two problems in one check still fails that check only once.
 		$failed = count( self::union( $meta['problems'] ) )
 			+ count( self::union( $titles['problems'] ) )
@@ -91,6 +99,11 @@ final class Score {
 		if ( null !== $alt ) {
 			$failed += count( self::union( $alt['problems'] ) );
 			$tests  += min( $total, (int) $alt['checked'] );
+		}
+
+		if ( null !== $noindex ) {
+			$failed += count( self::union( $noindex['problems'] ) );
+			$tests  += min( $total, (int) $noindex['checked'] );
 		}
 
 		$score = $total > 0 ? (int) round( 100 * ( $tests - $failed ) / $tests ) : null;

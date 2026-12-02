@@ -8,160 +8,205 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: site-owner-seo\n"
 
-#: includes/Admin/DashboardPage.php:36 includes/Admin/FormPage.php:54
+#: includes/Admin/DashboardPage.php:37 includes/Admin/FormPage.php:54
 #: includes/Admin/SettingsPage.php:57
 msgid "You do not have permission to open this page."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:53 includes/Admin/Menu.php:64
+#: includes/Admin/DashboardPage.php:55 includes/Admin/Menu.php:64
 #: includes/Admin/Menu.php:65 includes/Admin/Menu.php:76
 msgid "SEO Insights"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:56
+#: includes/Admin/DashboardPage.php:58
 msgid "Your SEO score"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:61
+#: includes/Admin/DashboardPage.php:63
 msgid "Meta descriptions"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:66
+#: includes/Admin/DashboardPage.php:68
 msgid "Page titles"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:71
+#: includes/Admin/DashboardPage.php:73
 msgid "Canonical addresses"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:76
+#: includes/Admin/DashboardPage.php:78
 msgid "Main heading (H1)"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:81
+#: includes/Admin/DashboardPage.php:83
 msgid "Image descriptions (alt text)"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:111 includes/Admin/DashboardPage.php:156
-#: includes/Admin/DashboardPage.php:232 includes/Admin/DashboardPage.php:292
-#: includes/Admin/DashboardPage.php:333
-msgid "No published pages or posts were found."
-msgstr ""
-
-#: includes/Admin/DashboardPage.php:116
-msgid "No description"
-msgstr ""
-
-#: includes/Admin/DashboardPage.php:117 includes/Admin/DashboardPage.php:162
-msgid "Too short"
+#: includes/Admin/DashboardPage.php:88
+msgid "Visible to search engines"
 msgstr ""
 
 #: includes/Admin/DashboardPage.php:118 includes/Admin/DashboardPage.php:163
+#: includes/Admin/DashboardPage.php:239 includes/Admin/DashboardPage.php:299
+#: includes/Admin/DashboardPage.php:342 includes/Admin/DashboardPage.php:383
+msgid "No published pages or posts were found."
+msgstr ""
+
+#: includes/Admin/DashboardPage.php:123
+msgid "No description"
+msgstr ""
+
+#: includes/Admin/DashboardPage.php:124 includes/Admin/DashboardPage.php:169
+msgid "Too short"
+msgstr ""
+
+#: includes/Admin/DashboardPage.php:125 includes/Admin/DashboardPage.php:170
 msgid "Too long"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:129
+#: includes/Admin/DashboardPage.php:136
 msgid "All your published pages have a good meta description."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:139
+#: includes/Admin/DashboardPage.php:146
 #, php-format
 msgid "of %s published pages need a better meta description."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:145
+#: includes/Admin/DashboardPage.php:152
 msgid "Edit description"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:161
+#: includes/Admin/DashboardPage.php:168
 msgid "No title"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:164
+#: includes/Admin/DashboardPage.php:171
 msgid "Same title as another page"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:176
+#: includes/Admin/DashboardPage.php:183
 msgid "All your published pages have a good title."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:186
+#: includes/Admin/DashboardPage.php:193
 #, php-format
 msgid "of %s published pages need a better title."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:192
+#: includes/Admin/DashboardPage.php:199
 msgid "Edit title"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:215 includes/Admin/DashboardPage.php:378
+#: includes/Admin/DashboardPage.php:222 includes/Admin/DashboardPage.php:428
 #: includes/Admin/FormPage.php:316 includes/Admin/FormPage.php:355
 #: includes/Admin/FormPage.php:429
 msgid "(no title)"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:237
+#: includes/Admin/DashboardPage.php:244
 msgid "Not a full web address"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:238
+#: includes/Admin/DashboardPage.php:245
 msgid "Points to another website"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:239
+#: includes/Admin/DashboardPage.php:246
 msgid "Uses http instead of https"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:240
+#: includes/Admin/DashboardPage.php:247
 msgid "Points to a different page"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:251
+#: includes/Admin/DashboardPage.php:258
 msgid "No canonical problems found."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:256
+#: includes/Admin/DashboardPage.php:263
 msgid ""
 "pages have a canonical address worth a look. If it is on purpose, you can "
 "leave it."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:258
+#: includes/Admin/DashboardPage.php:265
 msgid "Edit canonical"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:264
+#: includes/Admin/DashboardPage.php:271
 #, php-format
 msgid ""
 "%1$s of %2$s pages have their own canonical address. The others use the "
 "default one from WordPress."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:280
+#: includes/Admin/DashboardPage.php:287
 msgid "Check again now"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:301
+#: includes/Admin/DashboardPage.php:306
+msgid ""
+"WordPress is set to discourage search engines from indexing this whole "
+"website."
+msgstr ""
+
+#: includes/Admin/DashboardPage.php:308
+msgid "Open the Reading settings"
+msgstr ""
+
+#: includes/Admin/DashboardPage.php:314
+msgid "Asks search engines not to show this page"
+msgstr ""
+
+#: includes/Admin/DashboardPage.php:318
+msgid "Every page we could read is open to search engines."
+msgstr ""
+
+#: includes/Admin/DashboardPage.php:323
+msgid ""
+"pages tell search engines not to show them in results. If you did this on "
+"purpose, for example for a thank-you page, you can leave it."
+msgstr ""
+
+#: includes/Admin/DashboardPage.php:325
+msgid ""
+"The setting can come from WordPress, your theme, or another plugin. Check "
+"the page settings and the Reading settings first."
+msgstr ""
+
+#: includes/Admin/DashboardPage.php:326 includes/Admin/DashboardPage.php:367
+#: includes/Admin/DashboardPage.php:410
+msgid "Open page"
+msgstr ""
+
+#: includes/Admin/DashboardPage.php:330 includes/Admin/DashboardPage.php:371
+msgid ""
+"Some pages could not be read yet. They are listed in the Main heading card "
+"above."
+msgstr ""
+
+#: includes/Admin/DashboardPage.php:351
 #, php-format
 msgid "Images without a description: %s"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:304
+#: includes/Admin/DashboardPage.php:354
 #, php-format
 msgid "Files: %s"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:309
+#: includes/Admin/DashboardPage.php:359
 msgid "Every image we could read has a description."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:314
+#: includes/Admin/DashboardPage.php:364
 msgid ""
 "pages have images without a description. If an image is only decoration, you"
 " can leave it."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:316
+#: includes/Admin/DashboardPage.php:366
 msgid ""
 "Open the page in the editor, select the image and fill in \"Alternative "
 "text\". If you cannot find the image in the editor, it comes from your theme"
@@ -169,133 +214,128 @@ msgid ""
 "the theme files, using the file name shown."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:317 includes/Admin/DashboardPage.php:360
-msgid "Open page"
-msgstr ""
-
-#: includes/Admin/DashboardPage.php:321
-msgid ""
-"Some pages could not be read yet. They are listed in the Main heading card "
-"above."
-msgstr ""
-
-#: includes/Admin/DashboardPage.php:340
+#: includes/Admin/DashboardPage.php:390
 msgid "No H1 heading"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:341
+#: includes/Admin/DashboardPage.php:391
 msgid "More than one H1 heading"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:352
+#: includes/Admin/DashboardPage.php:402
 msgid "Every page we could read has exactly one H1 heading."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:357
+#: includes/Admin/DashboardPage.php:407
 msgid ""
 "pages need a fix to their main heading. The heading comes from your theme or"
 " page content, not from this plugin."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:359
+#: includes/Admin/DashboardPage.php:409
 msgid ""
 "Open the page in the editor and make sure the page title is the only H1."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:367
+#: includes/Admin/DashboardPage.php:417
 #, php-format
 msgid ""
 "Read %1$s of %2$s pages. The others could not be read, or will be read on "
 "your next visit."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:379
+#: includes/Admin/DashboardPage.php:429
 msgid "Will be read on your next visit"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:379
+#: includes/Admin/DashboardPage.php:429
 msgid ""
 "The page took too long to answer. It will be tried again on your next visit."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:393
+#: includes/Admin/DashboardPage.php:443
 msgid "Pages with no meta description"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:394
+#: includes/Admin/DashboardPage.php:444
 msgid "Pages with a meta description that is too short"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:395
+#: includes/Admin/DashboardPage.php:445
 msgid "Pages with a meta description that is too long"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:396
+#: includes/Admin/DashboardPage.php:446
 msgid "Pages with no title"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:397
+#: includes/Admin/DashboardPage.php:447
 msgid "Pages with a title that is too short"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:398
+#: includes/Admin/DashboardPage.php:448
 msgid "Pages with a title that is too long"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:399
+#: includes/Admin/DashboardPage.php:449
 msgid "Pages that share a title with another page"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:400
+#: includes/Admin/DashboardPage.php:450
 msgid "Pages whose canonical is not a full web address"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:401
+#: includes/Admin/DashboardPage.php:451
 msgid "Pages whose canonical points to another website"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:402
+#: includes/Admin/DashboardPage.php:452
 msgid "Pages whose canonical uses http instead of https"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:403
+#: includes/Admin/DashboardPage.php:453
 msgid "Pages whose canonical points to a different page"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:404
+#: includes/Admin/DashboardPage.php:454
 msgid "Pages with no H1 heading"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:405
+#: includes/Admin/DashboardPage.php:455
 msgid "Pages with more than one H1 heading"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:406
+#: includes/Admin/DashboardPage.php:456
 msgid "Pages with images that have no description (alt text)"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:418
+#: includes/Admin/DashboardPage.php:457
+msgid "Pages that ask search engines not to show them (noindex)"
+msgstr ""
+
+#: includes/Admin/DashboardPage.php:469
 msgid ""
 "No published pages or posts were found, so there is nothing to score yet."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:432
+#: includes/Admin/DashboardPage.php:483
 msgid "No problems found. Your pages pass every check."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:434
+#: includes/Admin/DashboardPage.php:485
 msgid "Fix these first"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:452
+#: includes/Admin/DashboardPage.php:503
 msgid "Fix the first one"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:458
+#: includes/Admin/DashboardPage.php:509
 msgid ""
 "The score is the share of checks your pages pass: a good description, a good"
-" title, a sound canonical address, a single H1 heading, and a description "
-"for every image on every published page. Page speed will be added later."
+" title, a sound canonical address, a single H1 heading, a description for "
+"every image, and being open to search engines, on every published page. Page"
+" speed will be added later."
 msgstr ""
 
 #: includes/Admin/FormPage.php:97

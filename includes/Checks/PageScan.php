@@ -35,12 +35,12 @@ final class PageScan {
 	/**
 	 * Version of the saved result format. Raise it when the answers kept per page change.
 	 */
-	private const FORMAT = 3;
+	private const FORMAT = 4;
 
 	/**
 	 * Opens every published page and collects what the page checks need.
 	 *
-	 * @return array{total:int,checked:int,pages:array<int,array{h1:int,images:int,alt_missing:int}>,unread:array<int,string>}
+	 * @return array{total:int,checked:int,pages:array<int,array{h1:int,images:int,alt_missing:int,noindex:bool}>,unread:array<int,string>}
 	 *         Total pages, pages that could be read, the answers per readable page, and the reason for every page
 	 *         that could not be read.
 	 */
@@ -68,11 +68,12 @@ final class PageScan {
 			$key  = 'sos_scan_' . $id . '_' . md5( self::FORMAT . $epoch . get_post_field( 'post_modified_gmt', $id ) . get_permalink( $id ) );
 			$kept = get_transient( $key );
 
-			if ( is_array( $kept ) && isset( $kept['h1'], $kept['images'], $kept['alt_missing'] ) ) {
+			if ( is_array( $kept ) && isset( $kept['h1'], $kept['images'], $kept['alt_missing'], $kept['noindex'] ) ) {
 				$pages[ $id ] = array(
 					'h1'          => (int) $kept['h1'],
 					'images'      => (int) $kept['images'],
 					'alt_missing' => (int) $kept['alt_missing'],
+					'noindex'     => ! empty( $kept['noindex'] ),
 					'alt_files'   => isset( $kept['alt_files'] ) && is_array( $kept['alt_files'] ) ? array_map( 'strval', $kept['alt_files'] ) : array(),
 				);
 				continue;
@@ -109,6 +110,7 @@ final class PageScan {
 				'h1'          => H1Check::count_h1( $html ),
 				'images'      => $images['images'],
 				'alt_missing' => $images['missing'],
+				'noindex'     => NoindexCheck::html_blocks( $html ) || NoindexCheck::header_blocks( wp_remote_retrieve_header( $response, 'x-robots-tag' ) ),
 				'alt_files'   => $images['missing'] > 0 ? ImageAltCheck::missing_files( $html ) : array(),
 			);
 			set_transient( $key, $answer, self::CACHE_SECONDS );

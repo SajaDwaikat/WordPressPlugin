@@ -6,6 +6,7 @@
 - New: detects other SEO plugins (Yoast, Rank Math, All in One SEO, SEOPress, The SEO Framework, SmartCrawl); while one is active, nothing is printed on live pages and a notice explains why. Filter: `sos_output_enabled`.
 - New: image alt text check (main content only; decorative images, tracking pixels, header and footer are skipped).
 - New: the score includes the H1 and alt text checks. Both read each page once and share the saved result.
+- New: "Visible to search engines" check: finds pages that carry noindex (robots meta tag or X-Robots-Tag header) and warns when WordPress discourages search engines for the whole site. It is the sixth test in the score and reads no extra pages.
 - New: live Google-style preview and character counters (title and description) in the SEO Management form.
 - Improved: the alt text card shows the file names of images without a description and explains that images from the theme or template are not in the page editor.
 - Improved: slow pages get 10 seconds to answer and show a clear message instead of a technical error.

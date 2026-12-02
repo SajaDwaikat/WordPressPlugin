@@ -86,4 +86,20 @@ check( 'pages whose images could not be read do not hurt the score', 100 === $r[
 $r = Score::compute( t_meta( array() ), t_titles( 5 ), t_canon(), null, t_alt( 5, array( 1 ) ) );
 check( 'alt works without the H1 test: 1 of 20 fails = 95', 95 === $r['score'] );
 
+function t_noindex( int $checked, array $pages = array() ): array {
+	return array( 'total' => $checked, 'checked' => $checked, 'problems' => array( 'page' => $pages ) );
+}
+
+$r = Score::compute( t_meta( array() ), t_titles( 5 ), t_canon(), t_h1( 5 ), t_alt( 5 ), t_noindex( 5 ) );
+check( 'noindex all fine is still 100', 100 === $r['score'] );
+
+$r = Score::compute( t_meta( array() ), t_titles( 5 ), t_canon(), t_h1( 5 ), t_alt( 5 ), t_noindex( 5, array( 1, 2, 3, 4, 5 ) ) );
+check( 'every page noindex: 5 of 30 fail = 83', 83 === $r['score'] && 'noindex_page' === $r['issues'][0]['key'] && 5 === $r['issues'][0]['count'] );
+
+$r = Score::compute( t_meta( array( 1 ) ), t_titles( 5 ), t_canon(), t_h1( 5 ), t_alt( 5 ), t_noindex( 5, array( 1 ) ) );
+check( 'tie: noindex ranks before a missing description', 'noindex_page' === $r['issues'][0]['key'] && 'meta_missing' === $r['issues'][1]['key'] );
+
+$r = Score::compute( t_meta( array() ), t_titles( 5 ), t_canon(), t_h1( 5 ), t_alt( 5 ), t_noindex( 0 ) );
+check( 'pages that could not be read do not hurt the noindex test', 100 === $r['score'] );
+
 exit( $failed ? 1 : 0 );
