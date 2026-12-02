@@ -25,7 +25,7 @@ final class PageScan {
 	/**
 	 * Pages read in one background step. Small, so one slow website cannot hold a step for long.
 	 */
-	public const BATCH_SIZE = 2;
+	public const BATCH_SIZE = 1;
 
 	/**
 	 * How long a page that failed is left alone before it is tried again.
@@ -124,7 +124,7 @@ final class PageScan {
 		$response = wp_remote_get(
 			(string) get_permalink( $id ),
 			array(
-				'timeout'     => 10,
+				'timeout'     => 20,
 				'redirection' => 3,
 				'sslverify'   => apply_filters( 'https_local_ssl_verify', false ), // Same rule WordPress uses for requests to itself.
 				'user-agent'  => 'SiteOwnerSEO/' . SOS_VERSION,
