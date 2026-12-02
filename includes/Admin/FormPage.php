@@ -188,7 +188,6 @@ final class FormPage {
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing
 		$post_id = isset( $_POST['post_id'] ) ? absint( wp_unslash( (string) $_POST['post_id'] ) ) : 0;
 		$post    = $post_id ? get_post( $post_id ) : null;
-		wp_enqueue_script( 'sos-form-page', SOS_URL . 'assets/js/form-page.js', array(), SOS_VERSION, true );
 
 		// Per-page check: the person must be allowed to edit this very page (MF-08).
 		if ( ! $post || ! in_array( $post->post_type, self::post_types(), true ) || ! current_user_can( 'edit_post', $post_id ) ) {
@@ -588,7 +587,8 @@ final class FormPage {
 		$messages = self::error_messages();
 		$this->defaults = self::suggest( $post );
 		$is_live  = in_array( $post->post_status, array( 'publish', 'private' ), true );
-		wp_enqueue_script( 'sos-form-preview', SOS_URL . 'assets/js/form-preview.js', array(), SOS_VERSION, true );
+		wp_enqueue_script( 'sos-form-preview', SOS_URL . 'assets/js/form-preview.js', array(), self::asset_version( 'assets/js/form-preview.js' ), true );
+		wp_enqueue_script( 'sos-form-page', SOS_URL . 'assets/js/form-page.js', array(), self::asset_version( 'assets/js/form-page.js' ), true );
 		?>
 		<div class="sos-edit">
 		<div class="sos-edit-main">
@@ -679,6 +679,17 @@ final class FormPage {
 		</aside>
 		</div>
 		<?php
+	}
+
+	/**
+	 * Version for a script file: it changes when the file changes, so a browser never keeps an old copy.
+	 *
+	 * @param string $path Path inside the plugin.
+	 * @return string
+	 */
+	private static function asset_version( string $path ): string {
+		$time = @filemtime( SOS_PATH . $path ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+		return SOS_VERSION . ( $time ? '.' . $time : '' );
 	}
 
 	/**
