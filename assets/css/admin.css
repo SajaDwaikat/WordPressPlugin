@@ -160,3 +160,33 @@
 .sos-counter-empty {
 	color: #50575e;
 }
+
+/* Image descriptions in the SEO Management form. */
+.sos-images {
+	margin-block: 8px;
+}
+
+.sos-images li {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	margin-block-end: 10px;
+}
+
+.sos-images img {
+	inline-size: 64px;
+	block-size: 64px;
+	object-fit: cover;
+	border-radius: 4px;
+	border: 1px solid #dcdcde;
+	flex: none;
+}
+
+.sos-image-body {
+	flex: 1;
+}
+
+.sos-image-body label {
+	display: block;
+	margin-block-end: 4px;
+}

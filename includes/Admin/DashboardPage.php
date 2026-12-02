@@ -363,8 +363,8 @@ final class DashboardPage {
 				esc_html( number_format_i18n( count( $by_page ) ) ),
 				esc_html__( 'pages have images without a description. If an image is only decoration, you can leave it.', 'site-owner-seo' )
 			);
-			echo '<p class="description">' . esc_html__( 'Open the page in the editor, select the image and fill in "Alternative text". If you cannot find the image in the editor, it comes from your theme or template (for example on a home page). Fix it in the Site Editor, or in the theme files, using the file name shown.', 'site-owner-seo' ) . '</p>';
-			$this->render_problem_list( $by_page, __( 'Open page', 'site-owner-seo' ), true );
+			echo '<p class="description">' . esc_html__( 'Open the page in SEO Management and write a short description for each image. Images that are written into your theme or page code cannot be described there, so the file name is shown to help you find them.', 'site-owner-seo' ) . '</p>';
+			$this->render_problem_list( $by_page, __( 'Describe the images', 'site-owner-seo' ) );
 		}
 
 		if ( $result['checked'] < $result['total'] ) {
@@ -486,7 +486,7 @@ final class DashboardPage {
 			echo '<ol class="sos-top-issues">';
 			$labels = self::issue_labels();
 			foreach ( $summary['issues'] as $issue ) {
-				$url = 1 === preg_match( '/^(h1|alt|noindex)_/', $issue['key'] )
+				$url = 1 === preg_match( '/^(h1|noindex)_/', $issue['key'] )
 					? (string) get_edit_post_link( $issue['post_ids'][0], 'raw' )
 					: add_query_arg(
 						array(

@@ -35,12 +35,46 @@ final class PageScan {
 	/**
 	 * Version of the saved result format. Raise it when the answers kept per page change.
 	 */
-	private const FORMAT = 4;
+	private const FORMAT = 5;
+
+	/**
+	 * Name of the saved result for one page. It changes when the page is edited or a fresh check is asked for.
+	 *
+	 * @param int    $id    Page ID.
+	 * @param string $epoch Value of the fresh check option.
+	 * @return string
+	 */
+	private static function cache_key( int $id, string $epoch ): string {
+		return 'sos_scan_' . $id . '_' . md5( self::FORMAT . $epoch . get_post_field( 'post_modified_gmt', $id ) . get_permalink( $id ) );
+	}
+
+	/**
+	 * The saved result for one page, or null when it has not been read yet or is out of date.
+	 *
+	 * @param int $id Page ID.
+	 * @return array{h1:int,images:int,alt_missing:int,noindex:bool,alt_srcs:string[]}|null
+	 */
+	public static function cached( int $id ): ?array {
+		$kept = get_transient( self::cache_key( $id, (string) get_option( self::EPOCH_OPTION, '0' ) ) );
+		if ( ! is_array( $kept ) || ! isset( $kept['alt_missing'], $kept['alt_srcs'] ) ) {
+			return null;
+		}
+		return $kept;
+	}
+
+	/**
+	 * Makes every saved result out of date, so the next dashboard visit reads the pages again.
+	 *
+	 * @return void
+	 */
+	public static function forget_all(): void {
+		update_option( self::EPOCH_OPTION, (string) microtime( true ), false );
+	}
 
 	/**
 	 * Opens every published page and collects what the page checks need.
 	 *
-	 * @return array{total:int,checked:int,pages:array<int,array{h1:int,images:int,alt_missing:int,noindex:bool}>,unread:array<int,string>}
+	 * @return array{total:int,checked:int,pages:array<int,array{h1:int,images:int,alt_missing:int,noindex:bool,alt_srcs:string[]}>,unread:array<int,string>}
 	 *         Total pages, pages that could be read, the answers per readable page, and the reason for every page
 	 *         that could not be read.
 	 */
@@ -65,7 +99,7 @@ final class PageScan {
 
 		foreach ( $ids as $id ) {
 			$id   = (int) $id;
-			$key  = 'sos_scan_' . $id . '_' . md5( self::FORMAT . $epoch . get_post_field( 'post_modified_gmt', $id ) . get_permalink( $id ) );
+			$key  = self::cache_key( $id, $epoch );
 			$kept = get_transient( $key );
 
 			if ( is_array( $kept ) && isset( $kept['h1'], $kept['images'], $kept['alt_missing'], $kept['noindex'] ) ) {
@@ -74,7 +108,7 @@ final class PageScan {
 					'images'      => (int) $kept['images'],
 					'alt_missing' => (int) $kept['alt_missing'],
 					'noindex'     => ! empty( $kept['noindex'] ),
-					'alt_files'   => isset( $kept['alt_files'] ) && is_array( $kept['alt_files'] ) ? array_map( 'strval', $kept['alt_files'] ) : array(),
+					'alt_srcs'    => isset( $kept['alt_srcs'] ) && is_array( $kept['alt_srcs'] ) ? array_map( 'strval', $kept['alt_srcs'] ) : array(),
 				);
 				continue;
 			}
@@ -111,7 +145,7 @@ final class PageScan {
 				'images'      => $images['images'],
 				'alt_missing' => $images['missing'],
 				'noindex'     => NoindexCheck::html_blocks( $html ) || NoindexCheck::header_blocks( wp_remote_retrieve_header( $response, 'x-robots-tag' ) ),
-				'alt_files'   => $images['missing'] > 0 ? ImageAltCheck::missing_files( $html ) : array(),
+				'alt_srcs'    => $images['missing'] > 0 ? ImageAltCheck::missing_sources( $html ) : array(),
 			);
 			set_transient( $key, $answer, self::CACHE_SECONDS );
 			$pages[ $id ] = $answer;

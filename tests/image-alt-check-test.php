@@ -49,6 +49,14 @@ $cases['from_scan lists pages']  = array( $r['problems']['missing'], array( 1 ) 
 $cases['from_scan counts']       = array( $r['counts'], array( 1 => 2 ) );
 $cases['from_scan totals']       = array( array( $r['total'], $r['checked'], $r['images'] ), array( 3, 2, 4 ) );
 
+$cases['missing_sources lists only missing'] = array( Check::missing_sources( $main( '<img src="/a.jpg" alt="ok"><img src="/b.jpg" alt=""><img src="/c.jpg">' ) ), array( '/b.jpg', '/c.jpg' ) );
+$cases['missing_sources honours the limit']  = array( Check::missing_sources( $main( '<img src="/a.jpg"><img src="/b.jpg"><img src="/c.jpg">' ), 2 ), array( '/a.jpg', '/b.jpg' ) );
+$cases['missing_sources ignores header']     = array( Check::missing_sources( $main( '<img src="/a.jpg" alt="x">' ) ), array() );
+$cases['file name from a full address']      = array( Check::file_name( 'http://x.local/wp-content/uploads/2026/11/hero-300x200.jpg?v=2' ), 'hero-300x200.jpg' );
+$cases['file name of an inline image']       = array( Check::file_name( '' ), '(inline image)' );
+$r2 = Check::from_scan( array( 'total' => 1, 'checked' => 1, 'unread' => array(), 'pages' => array( 1 => array( 'h1' => 1, 'images' => 2, 'alt_missing' => 1, 'alt_srcs' => array( 'http://x.local/u/a.jpg' ) ) ) ) );
+$cases['from_scan gives file names']         = array( $r2['files'], array( 1 => array( 'a.jpg' ) ) );
+
 $failed = 0;
 foreach ( $cases as $name => $case ) {
 	$ok = $case[0] === $case[1];

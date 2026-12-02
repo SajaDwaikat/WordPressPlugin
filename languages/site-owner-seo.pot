@@ -8,7 +8,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: site-owner-seo\n"
 
-#: includes/Admin/DashboardPage.php:37 includes/Admin/FormPage.php:54
+#: includes/Admin/DashboardPage.php:37 includes/Admin/FormPage.php:61
 #: includes/Admin/SettingsPage.php:57
 msgid "You do not have permission to open this page."
 msgstr ""
@@ -38,7 +38,7 @@ msgstr ""
 msgid "Main heading (H1)"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:83
+#: includes/Admin/DashboardPage.php:83 includes/Admin/FormPage.php:469
 msgid "Image descriptions (alt text)"
 msgstr ""
 
@@ -99,8 +99,8 @@ msgid "Edit title"
 msgstr ""
 
 #: includes/Admin/DashboardPage.php:222 includes/Admin/DashboardPage.php:428
-#: includes/Admin/FormPage.php:316 includes/Admin/FormPage.php:355
-#: includes/Admin/FormPage.php:429
+#: includes/Admin/FormPage.php:351 includes/Admin/FormPage.php:390
+#: includes/Admin/FormPage.php:519
 msgid "(no title)"
 msgstr ""
 
@@ -175,8 +175,7 @@ msgid ""
 "the page settings and the Reading settings first."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:326 includes/Admin/DashboardPage.php:367
-#: includes/Admin/DashboardPage.php:410
+#: includes/Admin/DashboardPage.php:326 includes/Admin/DashboardPage.php:410
 msgid "Open page"
 msgstr ""
 
@@ -208,10 +207,13 @@ msgstr ""
 
 #: includes/Admin/DashboardPage.php:366
 msgid ""
-"Open the page in the editor, select the image and fill in \"Alternative "
-"text\". If you cannot find the image in the editor, it comes from your theme"
-" or template (for example on a home page). Fix it in the Site Editor, or in "
-"the theme files, using the file name shown."
+"Open the page in SEO Management and write a short description for each "
+"image. Images that are written into your theme or page code cannot be "
+"described there, so the file name is shown to help you find them."
+msgstr ""
+
+#: includes/Admin/DashboardPage.php:367
+msgid "Describe the images"
 msgstr ""
 
 #: includes/Admin/DashboardPage.php:390
@@ -338,158 +340,181 @@ msgid ""
 " speed will be added later."
 msgstr ""
 
-#: includes/Admin/FormPage.php:97
+#: includes/Admin/FormPage.php:104
 #, php-format
 msgid "The page title is too long. Please keep it under %d characters."
 msgstr ""
 
-#: includes/Admin/FormPage.php:101
+#: includes/Admin/FormPage.php:108
 #, php-format
 msgid "The description is too long. Please keep it under %d characters."
 msgstr ""
 
-#: includes/Admin/FormPage.php:104
+#: includes/Admin/FormPage.php:111
 msgid "The page address cannot be empty for a page that is live."
 msgstr ""
 
-#: includes/Admin/FormPage.php:105
+#: includes/Admin/FormPage.php:112
 msgid "The page address is too long."
 msgstr ""
 
-#: includes/Admin/FormPage.php:108
+#: includes/Admin/FormPage.php:115
 msgid ""
 "The canonical address must be a full web address that starts with http:// or"
 " https://."
 msgstr ""
 
-#: includes/Admin/FormPage.php:109
+#: includes/Admin/FormPage.php:116
 msgid "The canonical address is too long."
 msgstr ""
 
-#: includes/Admin/FormPage.php:141
+#: includes/Admin/FormPage.php:148
 msgid "You are not allowed to edit this page."
 msgstr ""
 
-#: includes/Admin/FormPage.php:260 includes/Admin/Menu.php:85
+#: includes/Admin/FormPage.php:295 includes/Admin/Menu.php:85
 #: includes/Admin/Menu.php:86
 msgid "SEO Management"
 msgstr ""
 
-#: includes/Admin/FormPage.php:265
+#: includes/Admin/FormPage.php:300
 msgid "Choose a page"
 msgstr ""
 
-#: includes/Admin/FormPage.php:284
+#: includes/Admin/FormPage.php:319
 msgid "Saved. Your changes are stored for this page."
 msgstr ""
 
-#: includes/Admin/FormPage.php:285
+#: includes/Admin/FormPage.php:320
 msgid ""
 "Saved, but another page already uses that address, so a different one was "
 "chosen. Check the page address below."
 msgstr ""
 
-#: includes/Admin/FormPage.php:286
+#: includes/Admin/FormPage.php:321
 msgid ""
 "The title, description and canonical address were saved, but the page "
 "address could not be changed."
 msgstr ""
 
-#: includes/Admin/FormPage.php:287
+#: includes/Admin/FormPage.php:322
 msgid "Nothing was saved. Please fix the problems marked below."
 msgstr ""
 
-#: includes/Admin/FormPage.php:311
+#: includes/Admin/FormPage.php:346
 msgid "Page"
 msgstr ""
 
-#: includes/Admin/FormPage.php:313
+#: includes/Admin/FormPage.php:348
 msgid "Select a page…"
 msgstr ""
 
-#: includes/Admin/FormPage.php:327
+#: includes/Admin/FormPage.php:362
 msgid "Open"
 msgstr ""
 
-#: includes/Admin/FormPage.php:358
+#: includes/Admin/FormPage.php:393
 msgid "View this page"
 msgstr ""
 
-#: includes/Admin/FormPage.php:373
+#: includes/Admin/FormPage.php:408
 msgid "Page title"
 msgstr ""
 
-#: includes/Admin/FormPage.php:379
+#: includes/Admin/FormPage.php:414
 msgid ""
 "This is the title people see in Google. Leave empty to use the page's normal"
 " title."
 msgstr ""
 
-#: includes/Admin/FormPage.php:383
+#: includes/Admin/FormPage.php:418
 msgid "Meta description"
 msgstr ""
 
-#: includes/Admin/FormPage.php:389
+#: includes/Admin/FormPage.php:424
 msgid ""
 "A short summary shown under the title in Google. Leave empty to let Google "
 "choose."
 msgstr ""
 
-#: includes/Admin/FormPage.php:393
+#: includes/Admin/FormPage.php:428
 msgid "Page address (URL slug)"
 msgstr ""
 
-#: includes/Admin/FormPage.php:400
+#: includes/Admin/FormPage.php:435
 msgid ""
 "This page is live. If you change its address, visitors who use the old "
 "address are sent to the new one automatically."
 msgstr ""
 
-#: includes/Admin/FormPage.php:401
+#: includes/Admin/FormPage.php:436
 msgid ""
 "The last part of the page web address. Leave empty to let WordPress choose."
 msgstr ""
 
-#: includes/Admin/FormPage.php:405
+#: includes/Admin/FormPage.php:440
 msgid "Canonical address"
 msgstr ""
 
-#: includes/Admin/FormPage.php:411
+#: includes/Admin/FormPage.php:446
 msgid ""
 "The main web address for this page, starting with https://. Leave empty to "
 "use the page's own address."
 msgstr ""
 
-#: includes/Admin/FormPage.php:416
+#: includes/Admin/FormPage.php:453
 msgid "Save changes"
 msgstr ""
 
-#: includes/Admin/FormPage.php:435
+#: includes/Admin/FormPage.php:472
+msgid ""
+"The images on this page have not been checked yet. Open SEO Insights and "
+"press \"Check again now\", then come back here."
+msgstr ""
+
+#: includes/Admin/FormPage.php:476
+msgid "Every image in the main content of this page has a description."
+msgstr ""
+
+#: includes/Admin/FormPage.php:480
+msgid ""
+"Describe what each image shows in a short sentence. If an image is only "
+"decoration, you can leave it empty."
+msgstr ""
+
+#: includes/Admin/FormPage.php:505
+#, php-format
+msgid ""
+"These images are not in your media library, so they cannot be described "
+"here. They are written into your theme or page code: %s"
+msgstr ""
+
+#: includes/Admin/FormPage.php:525
 msgid "No description yet. Google will choose the text itself."
 msgstr ""
 
-#: includes/Admin/FormPage.php:441
+#: includes/Admin/FormPage.php:531
 #, php-format
 msgid "%s characters"
 msgstr ""
 
-#: includes/Admin/FormPage.php:442
+#: includes/Admin/FormPage.php:532
 msgid "a little short"
 msgstr ""
 
-#: includes/Admin/FormPage.php:443
+#: includes/Admin/FormPage.php:533
 msgid "good length"
 msgstr ""
 
-#: includes/Admin/FormPage.php:444
+#: includes/Admin/FormPage.php:534
 msgid "may be cut off in Google"
 msgstr ""
 
-#: includes/Admin/FormPage.php:454
+#: includes/Admin/FormPage.php:544
 msgid "How this page may look in Google"
 msgstr ""
 
-#: includes/Admin/FormPage.php:460
+#: includes/Admin/FormPage.php:550
 msgid ""
 "This is a guide that updates as you type. Google decides what it really "
 "shows."

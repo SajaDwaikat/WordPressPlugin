@@ -88,26 +88,36 @@ final class ImageAltCheck {
 	}
 
 	/**
-	 * File names of the first images in the main content that have no alt text, so the owner can find them. Pure PHP.
+	 * Web addresses of the first images in the main content that have no alt text, so the owner can find them. Pure PHP.
 	 *
 	 * @param string $html  Page HTML.
-	 * @param int    $limit Most names to return.
+	 * @param int    $limit Most addresses to return.
 	 * @return string[]
 	 */
-	public static function missing_files( string $html, int $limit = 3 ): array {
-		$files = array();
+	public static function missing_sources( string $html, int $limit = 10 ): array {
+		$sources = array();
 		foreach ( self::main_images( $html ) as $attributes ) {
 			if ( ! self::lacks_alt( $attributes ) ) {
 				continue;
 			}
-			$path    = (string) wp_parse_url( $attributes['src'] ?? '', PHP_URL_PATH );
-			$name    = '' !== $path ? basename( $path ) : '';
-			$files[] = '' !== $name ? $name : '(inline image)';
-			if ( count( $files ) >= $limit ) {
+			$sources[] = html_entity_decode( $attributes['src'] ?? '' );
+			if ( count( $sources ) >= $limit ) {
 				break;
 			}
 		}
-		return $files;
+		return $sources;
+	}
+
+	/**
+	 * File name at the end of an image address. Pure PHP.
+	 *
+	 * @param string $src Image address.
+	 * @return string
+	 */
+	public static function file_name( string $src ): string {
+		$path = (string) parse_url( $src, PHP_URL_PATH );
+		$name = '' !== $path ? basename( $path ) : '';
+		return '' !== $name ? rawurldecode( $name ) : '(inline image)';
 	}
 
 	/**
@@ -159,7 +169,7 @@ final class ImageAltCheck {
 			if ( (int) $page['alt_missing'] > 0 ) {
 				$missing[]        = (int) $id;
 				$counts[ (int) $id ] = (int) $page['alt_missing'];
-				$files[ (int) $id ]  = (array) ( $page['alt_files'] ?? array() );
+				$files[ (int) $id ]  = array_slice( array_map( array( self::class, 'file_name' ), (array) ( $page['alt_srcs'] ?? array() ) ), 0, 3 );
 			}
 		}
 
