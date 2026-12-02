@@ -18,6 +18,7 @@
 - Improved: slow pages get 20 seconds to answer, are read one at a time so a small server is not overloaded, and show a clear message instead of a technical error.
 - Fixed: the theme could print a second meta description next to the saved one.
 - Changed: results are always fresh. Nothing old is kept or shown as current: a page's result is reused for only five minutes, and a page you edit is read again at once. A page that cannot be read says so instead of showing an earlier answer.
+- New design: the dashboard now has a score ring (Good, Needs work, Poor), a summary of problems by severity (always an icon plus a word), the issues to fix first with a "Fix this" button, "last checked" time, and card styling that matches the plugin design.
 - Improved: temporary results are cleared when the plugin is deleted.
 
 ## 0.2.0

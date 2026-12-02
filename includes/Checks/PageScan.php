@@ -38,6 +38,11 @@ final class PageScan {
 	public const EPOCH_OPTION = 'sos_scan_epoch';
 
 	/**
+	 * Option holding the time (Unix) a page was last read successfully, shown as "last checked" on the dashboard.
+	 */
+	public const LAST_READ_OPTION = 'sos_last_read';
+
+	/**
 	 * Version of the saved result format. Raise it when the answers kept per page change.
 	 */
 	private const FORMAT = 5;
@@ -156,6 +161,7 @@ final class PageScan {
 		);
 		set_transient( self::cache_key( $id ), $answer, self::CACHE_SECONDS );
 		delete_transient( self::fail_key( $id ) );
+		update_option( self::LAST_READ_OPTION, time(), false );
 
 		return array(
 			'answer' => $answer,

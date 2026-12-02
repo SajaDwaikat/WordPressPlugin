@@ -1,27 +1,348 @@
 /*
  * Site Owner SEO admin styles.
- * Written with logical properties (inline-start / inline-end) so the layout
- * mirrors correctly for right-to-left languages such as Arabic.
+ * Colours and sizes follow the design tokens (brand petrol, paper background, 8px cards).
+ * Logical properties (inline-start / inline-end) make the layout mirror correctly for right-to-left languages.
+ * Severity is always shown with an icon AND a word, never by colour alone.
  */
-.sos-wrap {
-	max-inline-size: 960px;
+.sos-app {
+	--sos-brand: #1b4b5a;
+	--sos-brand-dark: #143a46;
+	--sos-info: #dcebee;
+	--sos-paper: #f7f5f0;
+	--sos-line: #d9d4c7;
+	--sos-chip: #efece4;
+	--sos-text: #1e2326;
+	--sos-muted: #5a6066;
+	--sos-crit: #b42318;
+	--sos-crit-bg: #fbe4e1;
+	--sos-warn: #8a5a00;
+	--sos-warn-bg: #fdf1d8;
+	--sos-good: #1e7a45;
+	--sos-good-bg: #e2f2e7;
+	color: var(--sos-text);
+	font-size: 14px;
+	line-height: 20px;
 }
 
+.sos-wrap {
+	max-inline-size: 1180px;
+}
+
+html[lang|="ar"] .sos-app,
+.rtl .sos-app {
+	font-size: 15px;
+	line-height: 26px;
+}
+
+.sos-app :focus-visible {
+	outline: 2px solid var(--sos-brand);
+	outline-offset: 2px;
+}
+
+.sos-app a {
+	color: var(--sos-brand);
+}
+
+.sos-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px 24px;
+	margin-block: 16px 20px;
+}
+
+.sos-head h1 {
+	margin: 0;
+	padding: 0;
+	font-size: 23px;
+	line-height: 30px;
+	font-weight: 600;
+}
+
+.sos-head .button {
+	margin-inline-start: auto;
+}
+
+.sos-muted {
+	color: var(--sos-muted);
+	font-size: 13px;
+	line-height: 18px;
+	margin-block: 2px 0;
+}
+
+.sos-btn-secondary.button {
+	min-block-size: 40px;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding-inline: 16px;
+	border-color: var(--sos-brand);
+	border-radius: 4px;
+	background: #fff;
+	color: var(--sos-brand);
+	font-weight: 600;
+}
+
+.sos-btn-secondary.button:hover,
+.sos-btn-secondary.button:focus {
+	background: var(--sos-info);
+	border-color: var(--sos-brand);
+	color: var(--sos-brand-dark);
+}
+
+.sos-section-title {
+	margin-block: 32px 12px;
+	font-size: 18px;
+	line-height: 24px;
+	font-weight: 600;
+}
+
+/* Cards */
+.sos-panel,
 .sos-card {
 	background: #fff;
-	border: 1px solid #c3c4c7;
-	border-radius: 4px;
-	padding-block: 8px;
-	padding-inline: 20px;
-	margin-block-start: 16px;
+	border: 1px solid var(--sos-line);
+	border-radius: 8px;
+	box-shadow: 0 1px 2px rgba(30, 35, 38, 0.08);
+	padding: 24px;
+	margin-block-end: 24px;
+	box-sizing: border-box;
 }
 
+.sos-panel h2,
 .sos-card h2 {
-	margin-block-start: 12px;
+	margin: 0 0 12px;
+	padding: 0;
+	font-size: 18px;
+	line-height: 24px;
+	font-weight: 600;
+}
+
+.sos-grid {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 24px;
+	align-items: stretch;
+	margin-block-end: 24px;
+}
+
+.sos-grid > .sos-panel {
+	margin: 0;
+}
+
+.sos-score-panel {
+	flex: 2 1 420px;
+}
+
+.sos-summary-panel {
+	flex: 1 1 280px;
+}
+
+/* Score ring */
+.sos-score-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 24px;
+	margin-block-end: 16px;
+}
+
+.sos-ring {
+	position: relative;
+	inline-size: 132px;
+	block-size: 132px;
+	flex: none;
+}
+
+.sos-ring svg {
+	display: block;
+}
+
+html[dir="rtl"] .sos-ring svg {
+	transform: scaleX(-1);
+}
+
+.sos-ring circle {
+	fill: none;
+	stroke-width: 12;
+}
+
+.sos-ring-track {
+	stroke: var(--sos-chip);
+}
+
+.sos-ring-bar {
+	stroke-linecap: round;
+}
+
+.sos-ring--good .sos-ring-bar {
+	stroke: var(--sos-good);
+}
+
+.sos-ring--warning .sos-ring-bar {
+	stroke: #c98a00;
+}
+
+.sos-ring--critical .sos-ring-bar {
+	stroke: var(--sos-crit);
+}
+
+.sos-ring-text {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+}
+
+.sos-ring-text strong {
+	font-size: 44px;
+	line-height: 48px;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+
+.sos-ring-text span {
+	font-size: 13px;
+	color: var(--sos-muted);
+}
+
+.sos-score-side {
+	flex: 1 1 200px;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	align-items: flex-start;
+}
+
+.sos-score-side p {
+	margin: 0;
+}
+
+/* Severity labels: icon plus word */
+.sos-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 2px 10px;
+	border-radius: 999px;
+	font-size: 12px;
+	line-height: 16px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.sos-pill .sos-icon {
+	flex: none;
+}
+
+.sos-pill--critical {
+	background: var(--sos-crit-bg);
+	color: var(--sos-crit);
+}
+
+.sos-pill--warning {
+	background: var(--sos-warn-bg);
+	color: var(--sos-warn);
+}
+
+.sos-pill--good {
+	background: var(--sos-good-bg);
+	color: var(--sos-good);
+}
+
+/* Summary by severity */
+.sos-sev-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.sos-sev {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 12px;
+	margin: 0;
+}
+
+.sos-sev strong {
+	font-size: 28px;
+	line-height: 32px;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+
+.sos-sev .sos-pill {
+	min-inline-size: 104px;
+}
+
+/* Issues to fix first */
+.sos-issues {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.sos-issues li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px 16px;
+	padding-block: 16px;
+	border-block-start: 1px solid var(--sos-line);
+}
+
+.sos-issue-sev {
+	flex: 0 0 112px;
+}
+
+.sos-issue-body {
+	flex: 1 1 320px;
+	min-inline-size: 0;
+}
+
+.sos-issue-text {
+	margin: 0;
+	font-size: 15px;
+	line-height: 20px;
+	font-weight: 600;
+}
+
+.sos-issue-text .sos-muted {
+	font-weight: 400;
+}
+
+.sos-allclear {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 20px;
+	padding: 24px;
+	border-radius: 8px;
+	background: var(--sos-good-bg);
+}
+
+.sos-allclear p {
+	margin: 0;
+}
+
+.sos-allclear-icon {
+	color: var(--sos-good);
+	display: inline-flex;
+}
+
+/* Check cards (details) */
+.sos-card h2 {
+	margin-block-start: 0;
 }
 
 .sos-error {
-	color: #b32d2e;
+	color: var(--sos-crit);
 	font-weight: 600;
 	margin-block: 4px;
 }
@@ -29,56 +350,37 @@
 .sos-number strong {
 	font-size: 28px;
 	margin-inline-end: 4px;
+	font-variant-numeric: tabular-nums;
 }
 
 .sos-ok {
-	color: #1a7f37;
+	color: var(--sos-good);
 	font-weight: 600;
+}
+
+.sos-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
 }
 
 .sos-list li {
 	display: flex;
 	gap: 12px;
 	justify-content: space-between;
-	padding-block: 6px;
-	border-block-end: 1px solid #f0f0f1;
+	align-items: center;
+	padding-block: 8px;
+	border-block-start: 1px solid var(--sos-line);
 }
 
-.sos-score {
-	margin-block: 8px;
+.sos-app .notice {
+	border-radius: 4px;
 }
 
-.sos-score strong {
-	font-size: 56px;
-	line-height: 1;
-}
-
-.sos-score span {
-	font-size: 18px;
-	color: #50575e;
-}
-
-.sos-score--good strong {
-	color: #1a7f37;
-}
-
-.sos-score--fair strong {
-	color: #b45f06;
-}
-
-.sos-score--poor strong {
-	color: #b32d2e;
-}
-
-.sos-top-issues {
-	margin-inline-start: 20px;
-}
-
-.sos-top-issues li {
-	display: flex;
-	gap: 12px;
-	justify-content: space-between;
-	padding-block: 6px;
+/* Progress while the pages are read in the background. */
+.sos-scan progress {
+	inline-size: 100%;
+	max-inline-size: 420px;
 }
 
 /* Google-style preview and character counters in the SEO Management form. */

@@ -43,6 +43,7 @@ function sos_uninstall_current_site() {
 	delete_option( 'sos_scan_state' );
 	delete_option( 'sos_h1_epoch' );
 	delete_option( 'sos_scan_epoch' );
+	delete_option( 'sos_last_read' );
 	delete_transient( 'sos_psi_mobile' );
 	delete_transient( 'sos_psi_desktop' );
 	wp_clear_scheduled_hook( 'sos_daily_scan' );
