@@ -21,6 +21,8 @@
 - New design: the dashboard now has a score ring (Good, Needs work, Poor), a summary of problems by severity (always an icon plus a word), the issues to fix first with a "Fix this" button, "last checked" time, and card styling that matches the plugin design.
 - New design: SEO Management has a searchable list of pages (with a state icon and word for each), fields stacked with their counters beside the label, "Reset to default" and "Restore previous value" for each field, and a warning before leaving with unsaved changes.
 - New design: first-run welcome card, "Top 5 issues to fix first" ranked by severity, page importance (home page, menu pages) and check weight, at most 2 issues per page and one grouped line when more than 5 pages share a problem; each issue says why it matters. "Results by severity" cards that filter the list, and collapsible recommendations. The button is now called "Scan now".
+- New: page speed card (Google PageSpeed, phones and computers, kept for 24 hours, loaded in the background). An optional free Google key can be added in Settings; it is stored on your website, never shown again and sent only to Google. Any failure shows a plain message with a Retry button.
+- New design: Settings page grouped into Access, Page speed and Your data.
 - Improved: temporary results are cleared when the plugin is deleted.
 
 ## 0.2.0

@@ -15,6 +15,7 @@ use SiteOwnerSEO\Checks\ImageAltCheck;
 use SiteOwnerSEO\Checks\NoindexCheck;
 use SiteOwnerSEO\Checks\PageIndex;
 use SiteOwnerSEO\Checks\PageScan;
+use SiteOwnerSEO\Checks\PageSpeed;
 use SiteOwnerSEO\Checks\Priority;
 use SiteOwnerSEO\Compatibility;
 use SiteOwnerSEO\Checks\MetaDescriptionCheck;
@@ -948,12 +949,69 @@ final class DashboardPage {
 	}
 
 	/**
-	 * Placeholder for the page speed card; the real card arrives in the next step.
+	 * The page speed card: shows the saved scores, or asks Google in the background and fills them in.
+	 * The score for phones and for computers each get a band with an icon and a word.
 	 *
 	 * @return void
 	 */
 	private function render_speed_card(): void {
-		do_action( 'sos_dashboard_speed_card' );
+		$tiles   = array(
+			'mobile'  => array( __( 'On phones', 'site-owner-seo' ), PageSpeed::cached( 'mobile' ) ),
+			'desktop' => array( __( 'On computers', 'site-owner-seo' ), PageSpeed::cached( 'desktop' ) ),
+		);
+		$pending = array();
+		foreach ( $tiles as $strategy => $tile ) {
+			if ( null === $tile[1] ) {
+				$pending[] = $strategy;
+			}
+		}
+		$names = array(
+			'good'     => __( 'Good', 'site-owner-seo' ),
+			'warning'  => __( 'Needs work', 'site-owner-seo' ),
+			'critical' => __( 'Poor', 'site-owner-seo' ),
+		);
+		if ( $pending ) {
+			wp_enqueue_script( 'sos-speed-card', SOS_URL . 'assets/js/speed-card.js', array(), SOS_VERSION, true );
+		}
+		?>
+		<section class="sos-panel sos-speed-panel" id="sos-speed" aria-labelledby="sos-speed-h" aria-busy="<?php echo $pending ? 'true' : 'false'; ?>"
+			<?php if ( $pending ) : ?>
+				data-pending="<?php echo esc_attr( implode( ',', $pending ) ); ?>"
+				data-url="<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>"
+				data-action="<?php echo esc_attr( SpeedAjax::ACTION ); ?>"
+				data-nonce="<?php echo esc_attr( wp_create_nonce( SpeedAjax::ACTION ) ); ?>"
+			<?php endif; ?>
+		>
+			<h2 id="sos-speed-h"><?php esc_html_e( 'Page speed', 'site-owner-seo' ); ?></h2>
+			<p class="sos-muted sos-tight"><?php esc_html_e( 'How fast your home page opens, from Google PageSpeed:', 'site-owner-seo' ); ?> <bdi dir="ltr" class="sos-mono"><?php echo esc_html( PageSpeed::url() ); ?></bdi></p>
+			<div class="sos-tiles">
+				<?php foreach ( $tiles as $strategy => $tile ) : ?>
+					<div class="sos-tile">
+						<div class="sos-tile-label"><?php echo esc_html( $tile[0] ); ?></div>
+						<?php if ( null === $tile[1] ) : ?>
+							<div class="sos-skeleton" aria-hidden="true"></div>
+						<?php else : ?>
+							<?php $band = PageSpeed::band( $tile[1] ); ?>
+							<div class="sos-tile-score"><strong><?php echo esc_html( number_format_i18n( $tile[1] ) ); ?></strong><span class="sos-muted"><?php esc_html_e( 'out of 100', 'site-owner-seo' ); ?></span></div>
+							<?php echo self::band_pill( $band, $names[ $band ] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped inside. ?>
+						<?php endif; ?>
+					</div>
+				<?php endforeach; ?>
+			</div>
+			<?php if ( $pending ) : ?>
+				<p class="sos-muted sos-speed-loading" role="status"><?php esc_html_e( 'Checking page speed…', 'site-owner-seo' ); ?></p>
+				<div class="sos-speed-error sos-alert" role="alert" hidden>
+					<span class="sos-alert-icon"><?php echo self::icon( 'critical' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed markup. ?></span>
+					<div class="sos-alert-body">
+						<p data-reason="network"><?php esc_html_e( 'We couldn’t reach Google PageSpeed. Your other results are still up to date.', 'site-owner-seo' ); ?></p>
+						<p data-reason="quota" hidden><?php esc_html_e( 'Google PageSpeed is busy or has reached its free limit. Add your own free key in Settings to avoid this. Your other results are still up to date.', 'site-owner-seo' ); ?></p>
+						<p data-reason="key" hidden><?php esc_html_e( 'Google did not accept your PageSpeed key. Check it in Settings. Your other results are still up to date.', 'site-owner-seo' ); ?></p>
+					</div>
+					<button type="button" class="button sos-btn-secondary sos-speed-retry"><?php esc_html_e( 'Retry', 'site-owner-seo' ); ?></button>
+				</div>
+			<?php endif; ?>
+		</section>
+		<?php
 	}
 
 	/**

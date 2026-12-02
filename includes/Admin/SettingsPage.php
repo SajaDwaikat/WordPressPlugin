@@ -62,30 +62,65 @@ final class SettingsPage {
 
 		$settings = Settings::all();
 		$name     = Settings::OPTION;
+		$key      = trim( (string) ( $settings['psi_key'] ?? '' ) );
+		// Only the last four characters are ever shown, so the key itself never reaches the page.
+		$masked   = '' !== $key ? '••••••••' . substr( $key, -4 ) : '';
 		?>
-		<div class="wrap sos-wrap">
-			<h1><?php esc_html_e( 'Settings', 'site-owner-seo' ); ?></h1>
+		<div class="wrap sos-wrap sos-app">
+			<header class="sos-head">
+				<div>
+					<h1><?php esc_html_e( 'Settings', 'site-owner-seo' ); ?></h1>
+					<p class="sos-muted"><?php esc_html_e( 'Who can use the plugin, how page speed is measured, and what happens to your data.', 'site-owner-seo' ); ?></p>
+				</div>
+			</header>
 			<?php settings_errors(); ?>
-			<form method="post" action="options.php" class="sos-card">
+			<form method="post" action="options.php" class="sos-settings">
 				<?php settings_fields( self::GROUP ); ?>
 
-				<p>
-					<label>
-						<input type="checkbox" name="<?php echo esc_attr( $name ); ?>[editors_can_use_form]" value="1" <?php checked( ! empty( $settings['editors_can_use_form'] ) ); ?> />
-						<?php esc_html_e( 'Let editors use the SEO Management form', 'site-owner-seo' ); ?>
-					</label><br />
-					<span class="description"><?php esc_html_e( 'Editors can only change the pages they are already allowed to edit.', 'site-owner-seo' ); ?></span>
-				</p>
+				<section class="sos-panel" aria-labelledby="sos-set-access">
+					<h2 id="sos-set-access"><?php esc_html_e( 'Access', 'site-owner-seo' ); ?></h2>
+					<p class="sos-check">
+						<label>
+							<input type="checkbox" name="<?php echo esc_attr( $name ); ?>[editors_can_use_form]" value="1" <?php checked( ! empty( $settings['editors_can_use_form'] ) ); ?> aria-describedby="sos-set-editors-help" />
+							<?php esc_html_e( 'Let editors use the SEO Management form', 'site-owner-seo' ); ?>
+						</label>
+					</p>
+					<p class="sos-muted" id="sos-set-editors-help"><?php esc_html_e( 'Editors can only change the pages they are already allowed to edit.', 'site-owner-seo' ); ?></p>
+				</section>
 
-				<p>
-					<label>
-						<input type="checkbox" name="<?php echo esc_attr( $name ); ?>[delete_on_uninstall]" value="1" <?php checked( ! empty( $settings['delete_on_uninstall'] ) ); ?> />
-						<?php esc_html_e( 'Delete all SEO data saved by this plugin if it is uninstalled', 'site-owner-seo' ); ?>
-					</label><br />
-					<span class="description"><?php esc_html_e( 'Leave this unticked to keep your page titles, descriptions and canonical addresses if you remove the plugin.', 'site-owner-seo' ); ?></span>
-				</p>
+				<section class="sos-panel" aria-labelledby="sos-set-speed">
+					<h2 id="sos-set-speed"><?php esc_html_e( 'Page speed', 'site-owner-seo' ); ?></h2>
+					<p><?php esc_html_e( 'Page speed comes from Google PageSpeed. It works without a key, but Google limits how often a website may ask. A free key from Google avoids that limit.', 'site-owner-seo' ); ?></p>
+					<div class="sos-field">
+						<div class="sos-field-head"><label for="sos-psi-key"><?php esc_html_e( 'Google PageSpeed key (optional)', 'site-owner-seo' ); ?></label></div>
+						<input type="password" id="sos-psi-key" class="sos-input sos-mono" name="<?php echo esc_attr( $name ); ?>[psi_key]" value="" autocomplete="off" dir="ltr" placeholder="<?php echo esc_attr( '' !== $key ? $masked : '' ); ?>" aria-describedby="sos-psi-help" />
+						<p class="sos-muted" id="sos-psi-help">
+							<?php
+							echo esc_html(
+								'' !== $key
+									? __( 'A key is saved. It is never shown again. Type a new one to replace it, or leave this empty to keep it.', 'site-owner-seo' )
+									: __( 'Paste the key here. It is stored on your website and sent only to Google.', 'site-owner-seo' )
+							);
+							?>
+						</p>
+						<?php if ( '' !== $key ) : ?>
+							<p class="sos-check"><label><input type="checkbox" name="<?php echo esc_attr( $name ); ?>[psi_key_remove]" value="1" /> <?php esc_html_e( 'Remove the saved key', 'site-owner-seo' ); ?></label></p>
+						<?php endif; ?>
+					</div>
+				</section>
 
-				<?php submit_button(); ?>
+				<section class="sos-panel" aria-labelledby="sos-set-data">
+					<h2 id="sos-set-data"><?php esc_html_e( 'Your data', 'site-owner-seo' ); ?></h2>
+					<p class="sos-check">
+						<label>
+							<input type="checkbox" name="<?php echo esc_attr( $name ); ?>[delete_on_uninstall]" value="1" <?php checked( ! empty( $settings['delete_on_uninstall'] ) ); ?> aria-describedby="sos-set-del-help" />
+							<?php esc_html_e( 'Delete all SEO data saved by this plugin if it is uninstalled', 'site-owner-seo' ); ?>
+						</label>
+					</p>
+					<p class="sos-muted" id="sos-set-del-help"><?php esc_html_e( 'Leave this unticked to keep your page titles, descriptions and canonical addresses if you remove the plugin.', 'site-owner-seo' ); ?></p>
+				</section>
+
+				<p class="sos-actions"><button type="submit" class="button button-primary sos-btn-primary"><?php esc_html_e( 'Save changes', 'site-owner-seo' ); ?></button></p>
 			</form>
 		</div>
 		<?php

@@ -85,6 +85,16 @@ final class Settings {
 			// An unticked checkbox is simply missing from the submission.
 			$settings[ $key ] = ! empty( $input[ $key ] );
 		}
+
+		// The PageSpeed key is never shown again after saving. A blank box keeps the saved key.
+		if ( ! empty( $input['psi_key_remove'] ) ) {
+			$settings['psi_key'] = '';
+		} elseif ( isset( $input['psi_key'] ) && is_string( $input['psi_key'] ) ) {
+			$key = (string) preg_replace( '/[^A-Za-z0-9_\-]/', '', $input['psi_key'] );
+			if ( '' !== $key ) {
+				$settings['psi_key'] = substr( $key, 0, 100 );
+			}
+		}
 		return $settings;
 	}
 }

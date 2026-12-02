@@ -893,3 +893,100 @@ html[dir="rtl"] .sos-chev {
 	margin: 0;
 	max-inline-size: 56ch;
 }
+
+/* Page speed card */
+.sos-speed-panel {
+	flex: 1 1 320px;
+}
+
+.sos-grid > .sos-score-panel {
+	flex: 1 1 320px;
+}
+
+.sos-mono {
+	font-family: Consolas, Monaco, "Courier New", monospace;
+}
+
+.sos-tiles {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+}
+
+.sos-tile {
+	flex: 1 1 150px;
+	border: 1px solid var(--sos-line);
+	border-radius: 8px;
+	padding: 16px;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	align-items: flex-start;
+	box-sizing: border-box;
+}
+
+.sos-tile-label {
+	color: var(--sos-muted);
+}
+
+.sos-tile-score {
+	display: flex;
+	align-items: baseline;
+	gap: 6px;
+}
+
+.sos-tile-score strong {
+	font-size: 32px;
+	line-height: 36px;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+
+.sos-skeleton {
+	inline-size: 100%;
+	block-size: 64px;
+	border-radius: 8px;
+	background: var(--sos-chip);
+}
+
+.sos-alert {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 16px;
+	border-radius: 4px;
+	background: var(--sos-crit-bg);
+	margin-block-start: 12px;
+}
+
+.sos-alert[hidden] {
+	display: none;
+}
+
+.sos-alert-icon {
+	color: var(--sos-crit);
+	display: inline-flex;
+	padding-block-start: 2px;
+}
+
+.sos-alert-body {
+	flex: 1 1 200px;
+}
+
+.sos-alert-body p {
+	margin: 0;
+}
+
+.sos-alert-body p[hidden] {
+	display: none;
+}
+
+/* Settings */
+.sos-settings .sos-check {
+	margin-block: 0 4px;
+}
+
+.sos-settings .sos-input {
+	max-inline-size: 420px;
+}
