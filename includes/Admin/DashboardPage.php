@@ -55,7 +55,6 @@ final class DashboardPage {
 			<h1><?php esc_html_e( 'SEO Insights', 'site-owner-seo' ); ?></h1>
 			<?php Compatibility::render_notice(); ?>
 			<?php $this->render_scan_progress( $scan ); ?>
-			<?php $this->render_stale_note( $scan ); ?>
 			<div class="sos-card">
 				<h2><?php esc_html_e( 'Your SEO score', 'site-owner-seo' ); ?></h2>
 				<?php $this->render_score( $summary ); ?>
@@ -92,27 +91,6 @@ final class DashboardPage {
 			</div>
 		</div>
 		<?php
-	}
-
-	/**
-	 * Says so when some results come from an earlier check because the website was too busy to answer just now.
-	 * The pages have not changed since, so those results are still true.
-	 *
-	 * @param array $scan Result of PageScan::run().
-	 * @return void
-	 */
-	private function render_stale_note( array $scan ): void {
-		$count = count( (array) ( $scan['stale'] ?? array() ) );
-		if ( $count < 1 ) {
-			return;
-		}
-		echo '<div class="notice notice-warning inline"><p>' . esc_html(
-			sprintf(
-				/* translators: %s: number of pages */
-				__( 'Some pages (%s) could not be read just now because your website was busy. Their results are from the last successful check, and those pages have not changed since.', 'site-owner-seo' ),
-				number_format_i18n( $count )
-			)
-		) . '</p></div>';
 	}
 
 	/**

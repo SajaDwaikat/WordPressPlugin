@@ -15,12 +15,12 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * The H1 heading and the images come from the theme and the page content, not from the plugin's saved values,
- * so they can only be judged on the finished page. Each page is opened once and both answers are kept for a while,
- * which keeps the dashboard fast.
+ * so they can only be judged on the finished page. Each page is opened once and the answers are kept for only a
+ * few minutes, so a change shows up quickly and nothing old is ever shown as current.
  */
 final class PageScan {
 
-	public const CACHE_SECONDS = 6 * HOUR_IN_SECONDS;
+	public const CACHE_SECONDS = 5 * MINUTE_IN_SECONDS;
 
 	/**
 	 * Pages read in one background step. Small, so one slow website cannot hold a step for long.
@@ -30,7 +30,7 @@ final class PageScan {
 	/**
 	 * How long a page that failed is left alone before it is tried again.
 	 */
-	private const FAILURE_SECONDS = 5 * MINUTE_IN_SECONDS;
+	private const FAILURE_SECONDS = MINUTE_IN_SECONDS;
 
 	/**
 	 * Option that changes when the owner asks for a fresh check, which makes every saved result out of date.
@@ -73,42 +73,6 @@ final class PageScan {
 	 */
 	private static function fail_key( int $id ): string {
 		return 'sos_scanfail_' . $id . '_' . md5( (string) get_option( self::EPOCH_OPTION, '0' ) . self::stamp( $id ) );
-	}
-
-	/**
-	 * Name of the last good result kept for a page, used when a fresh read fails.
-	 *
-	 * @param int $id Page ID.
-	 * @return string
-	 */
-	private static function last_key( int $id ): string {
-		return 'sos_scanlast_' . $id;
-	}
-
-	/**
-	 * What identifies the state of a page: it changes when the page is edited, the website address changes or the
-	 * permalink structure changes. A fresh check requested by the owner does not change it.
-	 *
-	 * @param int $id Page ID.
-	 * @return string
-	 */
-	private static function signature( int $id ): string {
-		return md5( self::FORMAT . self::stamp( $id ) . home_url() . (string) get_option( 'permalink_structure' ) );
-	}
-
-	/**
-	 * The last good result of a page that has not changed since it was read. A busy server may fail to answer, but the
-	 * page itself is the same, so its earlier answer is still true.
-	 *
-	 * @param int $id Page ID.
-	 * @return array{h1:int,images:int,alt_missing:int,noindex:bool,alt_srcs:string[]}|null
-	 */
-	private static function last_known( int $id ): ?array {
-		$kept = get_transient( self::last_key( $id ) );
-		if ( ! is_array( $kept ) || ( $kept['sig'] ?? '' ) !== self::signature( $id ) ) {
-			return null;
-		}
-		return self::shape( $kept['answer'] ?? null );
 	}
 
 	/**
@@ -191,14 +155,6 @@ final class PageScan {
 			'alt_srcs'    => $images['missing'] > 0 ? ImageAltCheck::missing_sources( $html ) : array(),
 		);
 		set_transient( self::cache_key( $id ), $answer, self::CACHE_SECONDS );
-		set_transient(
-			self::last_key( $id ),
-			array(
-				'sig'    => self::signature( $id ),
-				'answer' => $answer,
-			),
-			30 * DAY_IN_SECONDS
-		);
 		delete_transient( self::fail_key( $id ) );
 
 		return array(
@@ -212,7 +168,7 @@ final class PageScan {
 	 *
 	 * @param int $fetch_limit Most pages to open on the website in this call. 0 reads none, so the dashboard
 	 *                         can open at once and the pages are read in the background.
-	 * @return array{total:int,checked:int,pending:int,pages:array<int,array{h1:int,images:int,alt_missing:int,noindex:bool,alt_srcs:string[]}>,unread:array<int,string>,stale:int[]}
+	 * @return array{total:int,checked:int,pending:int,pages:array<int,array{h1:int,images:int,alt_missing:int,noindex:bool,alt_srcs:string[]}>,unread:array<int,string>}
 	 *         Total pages, pages that could be read, pages still waiting to be read, the answers per readable page,
 	 *         and the reason for every page that could not be read.
 	 */
@@ -235,8 +191,6 @@ final class PageScan {
 		$pending = 0;
 		$fetches = 0;
 
-		$stale = array();
-
 		foreach ( $ids as $id ) {
 			$id   = (int) $id;
 			$kept = self::cached( $id );
@@ -245,39 +199,22 @@ final class PageScan {
 				continue;
 			}
 
-			$earlier = self::last_known( $id ); // The page has not changed, so this is still true if a fresh read fails.
-			$failed  = get_transient( self::fail_key( $id ) );
-
+			$failed = get_transient( self::fail_key( $id ) );
 			if ( is_string( $failed ) ) {
-				if ( null !== $earlier ) {
-					$pages[ $id ] = $earlier;
-					$stale[]      = $id;
-				} else {
-					$unread[ $id ] = $failed; // Tried a moment ago; wait before trying again.
-				}
+				$unread[ $id ] = $failed; // Tried a moment ago; wait before trying again.
 				continue;
 			}
 
 			if ( $fetches >= $fetch_limit ) {
 				++$pending;
-				if ( null !== $earlier ) {
-					$pages[ $id ] = $earlier;
-					$stale[]      = $id;
-				} else {
-					$unread[ $id ] = 'later';
-				}
+				$unread[ $id ] = 'later';
 				continue;
 			}
 			++$fetches;
 
 			$read = self::read_one( $id );
 			if ( null === $read['answer'] ) {
-				if ( null !== $earlier ) {
-					$pages[ $id ] = $earlier;
-					$stale[]      = $id;
-				} else {
-					$unread[ $id ] = $read['reason'];
-				}
+				$unread[ $id ] = $read['reason'];
 				continue;
 			}
 			$pages[ $id ] = $read['answer'];
@@ -289,7 +226,6 @@ final class PageScan {
 			'pending' => $pending,
 			'pages'   => $pages,
 			'unread'  => $unread,
-			'stale'   => $stale,
 		);
 	}
 }
