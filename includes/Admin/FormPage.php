@@ -9,6 +9,7 @@ declare( strict_types=1 );
 
 namespace SiteOwnerSEO\Admin;
 
+use SiteOwnerSEO\Checks\H1Check;
 use SiteOwnerSEO\Checks\ImageAltCheck;
 use SiteOwnerSEO\Checks\MetaDescriptionCheck;
 use SiteOwnerSEO\Checks\PageScan;
@@ -202,7 +203,7 @@ final class FormPage {
 			}
 		}
 
-		self::save_alt_texts();
+		self::save_alt_texts( $post );
 
 		$back['sos_msg'] = $message;
 		wp_safe_redirect( add_query_arg( $back, admin_url( 'admin.php' ) ) );
@@ -210,29 +211,123 @@ final class FormPage {
 	}
 
 	/**
-	 * Saves the image descriptions typed in the form. The description belongs to the image in the media library,
-	 * so every page that uses that image gets it. The nonce is checked in handle_save() before this runs.
+	 * Saves the image descriptions typed in the form. An image from the media library gets its description there,
+	 * so other pages that use it get it too. Images written into this page's content get it in the content,
+	 * because the page editor keeps the description of an image inside the page. The nonce is checked in
+	 * handle_save() before this runs.
 	 *
+	 * @param \WP_Post $post The page being saved.
 	 * @return void
 	 */
-	private static function save_alt_texts(): void {
+	private static function save_alt_texts( \WP_Post $post ): void {
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 		$posted = isset( $_POST['sos_alt'] ) && is_array( $_POST['sos_alt'] ) ? wp_unslash( $_POST['sos_alt'] ) : array();
-		$saved  = false;
+		if ( ! $posted ) {
+			return;
+		}
 
-		foreach ( $posted as $attachment_id => $text ) {
-			$attachment_id = absint( $attachment_id );
-			$text          = is_string( $text ) ? trim( sanitize_text_field( $text ) ) : '';
-			if ( '' === $text || ! $attachment_id || 'attachment' !== get_post_type( $attachment_id ) || ! current_user_can( 'edit_post', $attachment_id ) ) {
+		$rules = array();
+		$saved = false;
+		foreach ( self::missing_images( $post ) as $image ) {
+			$text = $posted[ $image['key'] ] ?? '';
+			$text = is_string( $text ) ? trim( sanitize_text_field( $text ) ) : '';
+			if ( '' === $text ) {
 				continue;
 			}
-			update_post_meta( $attachment_id, '_wp_attachment_image_alt', wp_slash( mb_substr( $text, 0, self::ALT_MAX ) ) );
-			$saved = true;
+			$text = mb_substr( $text, 0, self::ALT_MAX );
+
+			if ( $image['attachment'] && current_user_can( 'edit_post', $image['attachment'] ) ) {
+				update_post_meta( $image['attachment'], '_wp_attachment_image_alt', wp_slash( $text ) );
+				$saved = true;
+			}
+			if ( $image['in_content'] ) {
+				$rules[ $image['base'] ] = $text;
+			}
+		}
+
+		if ( $rules ) {
+			$changed = ImageAltCheck::apply_alt( $post->post_content, $rules );
+			if ( $changed !== $post->post_content ) {
+				wp_update_post(
+					array(
+						'ID'           => $post->ID,
+						'post_content' => wp_slash( $changed ),
+					)
+				);
+				$saved = true;
+			}
 		}
 
 		if ( $saved ) {
 			PageScan::forget_all(); // Other pages may show the same image; read them again on the next dashboard visit.
 		}
+	}
+
+	/**
+	 * Finds the media library entry of an image, even when the address in the page is an old website address.
+	 *
+	 * @param string $src Image address as written in the page.
+	 * @return int Attachment ID, or 0.
+	 */
+	private static function find_attachment( string $src ): int {
+		global $wpdb;
+
+		$paths = ImageAltCheck::attachment_paths( $src );
+		if ( ! $paths ) {
+			return 0;
+		}
+		$placeholders = implode( ',', array_fill( 0, count( $paths ), '%s' ) );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$id = $wpdb->get_var( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_wp_attached_file' AND meta_value IN ($placeholders) LIMIT 1", $paths ) );
+		return $id ? (int) $id : 0;
+	}
+
+	/**
+	 * The images the last dashboard check found without a description on this page, and where each one can be fixed.
+	 *
+	 * @param \WP_Post $post The page.
+	 * @return array<int,array{key:string,src:string,file:string,base:string,attachment:int,in_content:bool}>
+	 *         Key is a short name for the image in the form; attachment is its media library ID (0 if none);
+	 *         in_content says the image is written in the page's own content.
+	 */
+	private static function missing_images( \WP_Post $post ): array {
+		$scan = PageScan::cached( $post->ID );
+		if ( null === $scan ) {
+			return array();
+		}
+
+		$content = H1Check::strip_noise( $post->post_content );
+		$images  = array();
+		foreach ( array_unique( $scan['alt_srcs'] ) as $src ) {
+			$base         = ImageAltCheck::base_name( $src );
+			$attachment   = self::find_attachment( $src );
+			$images[]     = array(
+				'key'        => md5( $src ),
+				'src'        => $src,
+				'file'       => ImageAltCheck::file_name( $src ),
+				'base'       => $base,
+				'attachment' => $attachment,
+				'in_content' => in_array( $base, self::content_image_names( $content ), true ),
+			);
+		}
+		return $images;
+	}
+
+	/**
+	 * Base names of the images written in some content.
+	 *
+	 * @param string $content Page content.
+	 * @return string[]
+	 */
+	private static function content_image_names( string $content ): array {
+		$names = array();
+		if ( preg_match_all( '#<img\b(?:[^>"\']|"[^"]*"|\'[^\']*\')*>#i', $content, $tags ) ) {
+			foreach ( $tags[0] as $tag ) {
+				$attributes = ImageAltCheck::attributes( $tag );
+				$names[]    = ImageAltCheck::base_name( html_entity_decode( $attributes['src'] ?? '' ) );
+			}
+		}
+		return $names;
 	}
 
 	/**
@@ -464,45 +559,47 @@ final class FormPage {
 	 * @return void
 	 */
 	private function render_images( \WP_Post $post ): void {
-		$scan = PageScan::cached( $post->ID );
-
 		echo '<h3>' . esc_html__( 'Image descriptions (alt text)', 'site-owner-seo' ) . '</h3>';
 
-		if ( null === $scan ) {
+		if ( null === PageScan::cached( $post->ID ) ) {
 			echo '<p class="description">' . esc_html__( 'The images on this page have not been checked yet. Open SEO Insights and press "Check again now", then come back here.', 'site-owner-seo' ) . '</p>';
 			return;
 		}
-		if ( ! $scan['alt_srcs'] ) {
+
+		$images = self::missing_images( $post );
+		if ( ! $images ) {
 			echo '<p class="sos-ok">' . esc_html__( 'Every image in the main content of this page has a description.', 'site-owner-seo' ) . '</p>';
 			return;
 		}
 
-		echo '<p class="description">' . esc_html__( 'Describe what each image shows in a short sentence. If an image is only decoration, you can leave it empty.', 'site-owner-seo' ) . '</p>';
-		echo '<ul class="sos-images">';
 		$other = array();
-		foreach ( array_unique( $scan['alt_srcs'] ) as $src ) {
-			$absolute      = 0 === strpos( $src, '//' ) ? set_url_scheme( $src ) : ( 0 === strpos( $src, '/' ) ? home_url( $src ) : $src );
-			$attachment_id = (int) attachment_url_to_postid( $absolute );
-			if ( ! $attachment_id || ! current_user_can( 'edit_post', $attachment_id ) ) {
-				$other[] = ImageAltCheck::file_name( $src );
+		$items = '';
+		foreach ( $images as $image ) {
+			$can_fix = $image['in_content'] || ( $image['attachment'] && current_user_can( 'edit_post', $image['attachment'] ) );
+			if ( ! $can_fix ) {
+				$other[] = $image['file'];
 				continue;
 			}
-			$name = ImageAltCheck::file_name( $src );
-			printf(
-				'<li><img src="%1$s" alt="" width="64" height="64" /><span class="sos-image-body"><label for="sos-alt-%2$d"><code dir="ltr">%3$s</code></label><input type="text" id="sos-alt-%2$d" name="sos_alt[%2$d]" value="" maxlength="%4$d" class="large-text" dir="auto" /></span></li>',
-				esc_url( $absolute ),
-				$attachment_id,
-				esc_html( $name ),
+			$thumb  = 0 === strpos( $image['src'], '//' ) ? set_url_scheme( $image['src'] ) : ( 0 === strpos( $image['src'], '/' ) ? home_url( $image['src'] ) : $image['src'] );
+			$items .= sprintf(
+				'<li><img src="%1$s" alt="" width="64" height="64" /><span class="sos-image-body"><label for="sos-alt-%2$s"><code dir="ltr">%3$s</code></label><input type="text" id="sos-alt-%2$s" name="sos_alt[%2$s]" value="" maxlength="%4$d" class="large-text" dir="auto" /></span></li>',
+				esc_url( $thumb ),
+				esc_attr( $image['key'] ),
+				esc_html( $image['file'] ),
 				self::ALT_MAX
 			);
 		}
-		echo '</ul>';
+
+		if ( '' !== $items ) {
+			echo '<p class="description">' . esc_html__( 'Describe what each image shows in a short sentence. If an image is only decoration, you can leave it empty.', 'site-owner-seo' ) . '</p>';
+			echo '<ul class="sos-images">' . $items . '</ul>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Every part is escaped above.
+		}
 
 		if ( $other ) {
 			echo '<p class="description">' . esc_html(
 				sprintf(
 					/* translators: %s: file names separated by commas */
-					__( 'These images are not in your media library, so they cannot be described here. They are written into your theme or page code: %s', 'site-owner-seo' ),
+					__( 'These images are not in this page\'s content or in your media library, so they cannot be described here. They come from your theme or template: %s', 'site-owner-seo' ),
 					implode( ', ', $other )
 				)
 			) . '</p>';

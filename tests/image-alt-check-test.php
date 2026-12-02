@@ -57,6 +57,21 @@ $cases['file name of an inline image']       = array( Check::file_name( '' ), '(
 $r2 = Check::from_scan( array( 'total' => 1, 'checked' => 1, 'unread' => array(), 'pages' => array( 1 => array( 'h1' => 1, 'images' => 2, 'alt_missing' => 1, 'alt_srcs' => array( 'http://x.local/u/a.jpg' ) ) ) ) );
 $cases['from_scan gives file names']         = array( $r2['files'], array( 1 => array( 'a.jpg' ) ) );
 
+$cases['strip size']                  = array( Check::strip_size( 'sajaaa-1-1024x966.jpeg' ), 'sajaaa-1.jpeg' );
+$cases['strip scaled']                = array( Check::strip_size( 'hero-scaled.jpg' ), 'hero.jpg' );
+$cases['strip leaves normal names']   = array( Check::strip_size( 'my-photo.png' ), 'my-photo.png' );
+$cases['base name from address']      = array( Check::base_name( 'https://old.com/wp-content/uploads/2026/10/Sajaaa-1-1024x966.JPEG' ), 'sajaaa-1.jpeg' );
+$cases['paths from an old domain']    = array( Check::attachment_paths( 'https://old.com/wp-content/uploads/2026/10/sajaaa-1-1024x966.jpeg' ), array( '2026/10/sajaaa-1-1024x966.jpeg', '2026/10/sajaaa-1.jpeg', '2026/10/sajaaa-1-scaled.jpeg' ) );
+$cases['paths: not an upload']        = array( Check::attachment_paths( 'https://x.com/theme/img/a.png' ), array() );
+$cases['apply: empty alt replaced']   = array( Check::apply_alt( '<img src="/u/2026/10/a-300x200.jpg" alt="" class="x">', array( 'a.jpg' => 'A cat' ) ), '<img src="/u/2026/10/a-300x200.jpg" alt="A cat" class="x">' );
+$cases['apply: missing alt added']    = array( Check::apply_alt( '<img src="/u/a.jpg">', array( 'a.jpg' => 'A cat' ) ), '<img alt="A cat" src="/u/a.jpg">' );
+$cases['apply: existing alt kept']    = array( Check::apply_alt( '<img src="/u/a.jpg" alt="Old">', array( 'a.jpg' => 'New' ) ), '<img src="/u/a.jpg" alt="Old">' );
+$cases['apply: other image kept']     = array( Check::apply_alt( '<img src="/u/b.jpg" alt="">', array( 'a.jpg' => 'A cat' ) ), '<img src="/u/b.jpg" alt="">' );
+$cases['apply: quotes are escaped']   = array( Check::apply_alt( '<img src="a.jpg" alt="">', array( 'a.jpg' => 'The "big" one' ) ), '<img src="a.jpg" alt="The &quot;big&quot; one">' );
+$cases['apply: dollar and backslash'] = array( Check::apply_alt( '<img src="a.jpg" alt="">', array( 'a.jpg' => 'Cost $1 \\ 2' ) ), '<img src="a.jpg" alt="Cost $1 \\ 2">' );
+$cases['apply: arabic']               = array( Check::apply_alt( '<img src="a.jpg" alt="">', array( 'a.jpg' => 'صورة سجى' ) ), '<img src="a.jpg" alt="صورة سجى">' );
+$cases['apply: no rules']             = array( Check::apply_alt( '<img src="a.jpg">', array() ), '<img src="a.jpg">' );
+
 $failed = 0;
 foreach ( $cases as $name => $case ) {
 	$ok = $case[0] === $case[1];

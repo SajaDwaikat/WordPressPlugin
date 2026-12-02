@@ -6,7 +6,7 @@
 - New: detects other SEO plugins (Yoast, Rank Math, All in One SEO, SEOPress, The SEO Framework, SmartCrawl); while one is active, nothing is printed on live pages and a notice explains why. Filter: `sos_output_enabled`.
 - New: image alt text check (main content only; decorative images, tracking pixels, header and footer are skipped).
 - New: the score includes the H1 and alt text checks. Both read each page once and share the saved result.
-- New: image descriptions can be written in the SEO Management form for images from the media library (saved on the image, so every page that uses it gets it).
+- New: image descriptions can be written in the SEO Management form. They are saved on the media library image and, where the image is written in the page content, in the content too (the page editor keeps the description there). Images are found by file name, so a website address from before a move is no problem.
 - Improved: the alt text card links to that form.
 - New: "Visible to search engines" check: finds pages that carry noindex (robots meta tag or X-Robots-Tag header) and warns when WordPress discourages search engines for the whole site. It is the sixth test in the score and reads no extra pages.
 - New: live Google-style preview and character counters (title and description) in the SEO Management form.

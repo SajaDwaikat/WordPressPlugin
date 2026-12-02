@@ -121,6 +121,80 @@ final class ImageAltCheck {
 	}
 
 	/**
+	 * Removes the size and "scaled" parts WordPress adds to resized copies of an image, so a copy and its original
+	 * share one name. Pure PHP.
+	 *
+	 * @param string $name File name such as "photo-1024x683.jpg".
+	 * @return string "photo.jpg".
+	 */
+	public static function strip_size( string $name ): string {
+		return (string) preg_replace( '/(?:-scaled)?(?:-\d+x\d+)?(\.[A-Za-z0-9]+)$/', '$1', $name );
+	}
+
+	/**
+	 * Name that identifies an image whatever its size, lower case. Pure PHP.
+	 *
+	 * @param string $src Image address.
+	 * @return string
+	 */
+	public static function base_name( string $src ): string {
+		return strtolower( self::strip_size( self::file_name( $src ) ) );
+	}
+
+	/**
+	 * Paths the original image may have inside the uploads folder, found from any address of it. The website
+	 * address in the page can be an old one (after a move), so only the part after /uploads/ is used. Pure PHP.
+	 *
+	 * @param string $src Image address.
+	 * @return string[] Possible values of the media library's file path, or none when it is not an upload.
+	 */
+	public static function attachment_paths( string $src ): array {
+		$path = rawurldecode( (string) parse_url( $src, PHP_URL_PATH ) );
+		$pos  = strpos( $path, '/uploads/' );
+		if ( false === $pos ) {
+			return array();
+		}
+		$relative = substr( $path, $pos + 9 );
+		$dir      = dirname( $relative );
+		$dir      = '.' === $dir ? '' : $dir . '/';
+		$original = self::strip_size( basename( $relative ) );
+		$scaled   = (string) preg_replace( '/(\.[^.]+)$/', '-scaled$1', $original );
+
+		return array_values( array_unique( array( $relative, $dir . $original, $dir . $scaled ) ) );
+	}
+
+	/**
+	 * Writes alt text into the images of some HTML that have none. Only images without alt text are touched,
+	 * and an image is found by its file name whatever its size. Pure PHP.
+	 *
+	 * @param string               $html  Content of a page.
+	 * @param array<string,string> $rules Image base name (see base_name) => alt text.
+	 * @return string The changed content.
+	 */
+	public static function apply_alt( string $html, array $rules ): string {
+		if ( ! $rules ) {
+			return $html;
+		}
+		return (string) preg_replace_callback(
+			'#<img\b(?:[^>"\']|"[^"]*"|\'[^\']*\')*>#i',
+			static function ( array $found ) use ( $rules ): string {
+				$tag        = $found[0];
+				$attributes = self::attributes( $tag );
+				$base       = self::base_name( html_entity_decode( $attributes['src'] ?? '' ) );
+				if ( ! self::lacks_alt( $attributes ) || ! isset( $rules[ $base ] ) ) {
+					return $tag;
+				}
+				$alt = htmlspecialchars( $rules[ $base ], ENT_QUOTES, 'UTF-8' );
+				if ( preg_match( '/\salt\s*=\s*("[^"]*"|\'[^\']*\')/i', $tag ) ) {
+					return (string) preg_replace( '/(\salt\s*=\s*)("[^"]*"|\'[^\']*\')/i', '$1"' . str_replace( array( '\\', '$' ), array( '\\\\', '\\$' ), $alt ) . '"', $tag, 1 );
+				}
+				return (string) preg_replace( '/^<img\b/i', '<img alt="' . str_replace( array( '\\', '$' ), array( '\\\\', '\\$' ), $alt ) . '"', $tag, 1 );
+			},
+			$html
+		);
+	}
+
+	/**
 	 * Attributes of every image in the main content that needs alt text.
 	 *
 	 * @param string $html Page HTML.

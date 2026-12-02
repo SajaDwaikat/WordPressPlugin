@@ -12,7 +12,7 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
 "X-Domain: site-owner-seo\n"
 
-#: includes/Admin/DashboardPage.php:37 includes/Admin/FormPage.php:61
+#: includes/Admin/DashboardPage.php:37 includes/Admin/FormPage.php:62
 #: includes/Admin/SettingsPage.php:57
 msgid "You do not have permission to open this page."
 msgstr "ليس لديك صلاحية لفتح هذه الصفحة."
@@ -42,7 +42,7 @@ msgstr "الروابط الأساسية (Canonical)"
 msgid "Main heading (H1)"
 msgstr "العنوان الرئيسي (H1)"
 
-#: includes/Admin/DashboardPage.php:83 includes/Admin/FormPage.php:469
+#: includes/Admin/DashboardPage.php:83 includes/Admin/FormPage.php:562
 msgid "Image descriptions (alt text)"
 msgstr "وصف الصور (Alt text)"
 
@@ -103,8 +103,8 @@ msgid "Edit title"
 msgstr "تعديل العنوان"
 
 #: includes/Admin/DashboardPage.php:222 includes/Admin/DashboardPage.php:428
-#: includes/Admin/FormPage.php:351 includes/Admin/FormPage.php:390
-#: includes/Admin/FormPage.php:519
+#: includes/Admin/FormPage.php:446 includes/Admin/FormPage.php:485
+#: includes/Admin/FormPage.php:616
 msgid "(no title)"
 msgstr "(بدون عنوان)"
 
@@ -363,53 +363,53 @@ msgstr ""
 "canonical سليم، وعنوان H1 واحد، ووصف لكل صورة، وأن تكون الصفحة مفتوحة "
 "لمحركات البحث، في كل صفحة منشورة. سيُضاف فحص سرعة الصفحة لاحقاً."
 
-#: includes/Admin/FormPage.php:104
+#: includes/Admin/FormPage.php:105
 #, php-format
 msgid "The page title is too long. Please keep it under %d characters."
 msgstr "عنوان الصفحة طويل جداً. الرجاء أن يكون أقل من %d حرفاً."
 
-#: includes/Admin/FormPage.php:108
+#: includes/Admin/FormPage.php:109
 #, php-format
 msgid "The description is too long. Please keep it under %d characters."
 msgstr "الوصف طويل جداً. الرجاء أن يكون أقل من %d حرفاً."
 
-#: includes/Admin/FormPage.php:111
+#: includes/Admin/FormPage.php:112
 msgid "The page address cannot be empty for a page that is live."
 msgstr "لا يمكن ترك عنوان الصفحة (الـ slug) فارغاً لصفحة منشورة."
 
-#: includes/Admin/FormPage.php:112
+#: includes/Admin/FormPage.php:113
 msgid "The page address is too long."
 msgstr "عنوان الصفحة (الـ slug) طويل جداً."
 
-#: includes/Admin/FormPage.php:115
+#: includes/Admin/FormPage.php:116
 msgid ""
 "The canonical address must be a full web address that starts with http:// or"
 " https://."
 msgstr ""
 "يجب أن يكون الرابط الأساسي رابط ويب كاملاً يبدأ بـ http:// أو https://."
 
-#: includes/Admin/FormPage.php:116
+#: includes/Admin/FormPage.php:117
 msgid "The canonical address is too long."
 msgstr "الرابط الأساسي طويل جداً."
 
-#: includes/Admin/FormPage.php:148
+#: includes/Admin/FormPage.php:149
 msgid "You are not allowed to edit this page."
 msgstr "غير مسموح لك بتعديل هذه الصفحة."
 
-#: includes/Admin/FormPage.php:295 includes/Admin/Menu.php:85
+#: includes/Admin/FormPage.php:390 includes/Admin/Menu.php:85
 #: includes/Admin/Menu.php:86
 msgid "SEO Management"
 msgstr "إدارة SEO"
 
-#: includes/Admin/FormPage.php:300
+#: includes/Admin/FormPage.php:395
 msgid "Choose a page"
 msgstr "اختر صفحة"
 
-#: includes/Admin/FormPage.php:319
+#: includes/Admin/FormPage.php:414
 msgid "Saved. Your changes are stored for this page."
 msgstr "تم الحفظ. تم تخزين تغييراتك لهذه الصفحة."
 
-#: includes/Admin/FormPage.php:320
+#: includes/Admin/FormPage.php:415
 msgid ""
 "Saved, but another page already uses that address, so a different one was "
 "chosen. Check the page address below."
@@ -417,37 +417,37 @@ msgstr ""
 "تم الحفظ، لكن صفحة أخرى تستخدم هذا العنوان فتم اختيار عنوان مختلف. تحقق من "
 "عنوان الصفحة أدناه."
 
-#: includes/Admin/FormPage.php:321
+#: includes/Admin/FormPage.php:416
 msgid ""
 "The title, description and canonical address were saved, but the page "
 "address could not be changed."
 msgstr "تم حفظ العنوان والوصف والرابط الأساسي، لكن تعذّر تغيير عنوان الصفحة."
 
-#: includes/Admin/FormPage.php:322
+#: includes/Admin/FormPage.php:417
 msgid "Nothing was saved. Please fix the problems marked below."
 msgstr "لم يتم حفظ أي شيء. الرجاء إصلاح المشاكل الموضحة أدناه."
 
-#: includes/Admin/FormPage.php:346
+#: includes/Admin/FormPage.php:441
 msgid "Page"
 msgstr "الصفحة"
 
-#: includes/Admin/FormPage.php:348
+#: includes/Admin/FormPage.php:443
 msgid "Select a page…"
 msgstr "اختر صفحة…"
 
-#: includes/Admin/FormPage.php:362
+#: includes/Admin/FormPage.php:457
 msgid "Open"
 msgstr "فتح"
 
-#: includes/Admin/FormPage.php:393
+#: includes/Admin/FormPage.php:488
 msgid "View this page"
 msgstr "عرض هذه الصفحة"
 
-#: includes/Admin/FormPage.php:408
+#: includes/Admin/FormPage.php:503
 msgid "Page title"
 msgstr "عنوان الصفحة"
 
-#: includes/Admin/FormPage.php:414
+#: includes/Admin/FormPage.php:509
 msgid ""
 "This is the title people see in Google. Leave empty to use the page's normal"
 " title."
@@ -455,21 +455,21 @@ msgstr ""
 "هذا هو العنوان الذي يراه الناس في جوجل. اتركه فارغاً لاستخدام عنوان الصفحة "
 "المعتاد."
 
-#: includes/Admin/FormPage.php:418
+#: includes/Admin/FormPage.php:513
 msgid "Meta description"
 msgstr "وصف الصفحة (Meta description)"
 
-#: includes/Admin/FormPage.php:424
+#: includes/Admin/FormPage.php:519
 msgid ""
 "A short summary shown under the title in Google. Leave empty to let Google "
 "choose."
 msgstr "ملخص قصير يظهر تحت العنوان في جوجل. اتركه فارغاً ليختار جوجل."
 
-#: includes/Admin/FormPage.php:428
+#: includes/Admin/FormPage.php:523
 msgid "Page address (URL slug)"
 msgstr "عنوان الصفحة (URL slug)"
 
-#: includes/Admin/FormPage.php:435
+#: includes/Admin/FormPage.php:530
 msgid ""
 "This page is live. If you change its address, visitors who use the old "
 "address are sent to the new one automatically."
@@ -477,16 +477,16 @@ msgstr ""
 "هذه الصفحة منشورة. إذا غيّرت عنوانها، سيتم تحويل الزوار الذين يستخدمون "
 "العنوان القديم إلى الجديد تلقائياً."
 
-#: includes/Admin/FormPage.php:436
+#: includes/Admin/FormPage.php:531
 msgid ""
 "The last part of the page web address. Leave empty to let WordPress choose."
 msgstr "الجزء الأخير من رابط الصفحة. اتركه فارغاً ليختار ووردبريس."
 
-#: includes/Admin/FormPage.php:440
+#: includes/Admin/FormPage.php:535
 msgid "Canonical address"
 msgstr "الرابط الأساسي (Canonical)"
 
-#: includes/Admin/FormPage.php:446
+#: includes/Admin/FormPage.php:541
 msgid ""
 "The main web address for this page, starting with https://. Leave empty to "
 "use the page's own address."
@@ -494,11 +494,11 @@ msgstr ""
 "الرابط الرئيسي لهذه الصفحة، ويبدأ بـ https://. اتركه فارغاً لاستخدام رابط "
 "الصفحة نفسها."
 
-#: includes/Admin/FormPage.php:453
+#: includes/Admin/FormPage.php:548
 msgid "Save changes"
 msgstr "حفظ التغييرات"
 
-#: includes/Admin/FormPage.php:472
+#: includes/Admin/FormPage.php:565
 msgid ""
 "The images on this page have not been checked yet. Open SEO Insights and "
 "press \"Check again now\", then come back here."
@@ -506,11 +506,11 @@ msgstr ""
 "لم يتم فحص صور هذه الصفحة بعد. افتح SEO Insights واضغط \"Check again now\" "
 "ثم عد إلى هنا."
 
-#: includes/Admin/FormPage.php:476
+#: includes/Admin/FormPage.php:571
 msgid "Every image in the main content of this page has a description."
 msgstr "كل صورة في المحتوى الرئيسي لهذه الصفحة لها وصف."
 
-#: includes/Admin/FormPage.php:480
+#: includes/Admin/FormPage.php:594
 msgid ""
 "Describe what each image shows in a short sentence. If an image is only "
 "decoration, you can leave it empty."
@@ -518,41 +518,41 @@ msgstr ""
 "صف ما تُظهره كل صورة بجملة قصيرة. إذا كانت الصورة للزينة فقط يمكنك تركها "
 "فارغة."
 
-#: includes/Admin/FormPage.php:505
+#: includes/Admin/FormPage.php:602
 #, php-format
 msgid ""
-"These images are not in your media library, so they cannot be described "
-"here. They are written into your theme or page code: %s"
+"These images are not in this page's content or in your media library, so "
+"they cannot be described here. They come from your theme or template: %s"
 msgstr ""
-"هذه الصور ليست في مكتبة الوسائط، لذلك لا يمكن وصفها هنا. وهي مكتوبة داخل "
-"القالب أو كود الصفحة: %s"
+"هذه الصور ليست في محتوى هذه الصفحة ولا في مكتبة الوسائط، لذلك لا يمكن وصفها "
+"هنا. وهي قادمة من القالب (الثيم): %s"
 
-#: includes/Admin/FormPage.php:525
+#: includes/Admin/FormPage.php:622
 msgid "No description yet. Google will choose the text itself."
 msgstr "لا يوجد وصف بعد. سيختار جوجل النص بنفسه."
 
-#: includes/Admin/FormPage.php:531
+#: includes/Admin/FormPage.php:628
 #, php-format
 msgid "%s characters"
 msgstr "%s حرفاً"
 
-#: includes/Admin/FormPage.php:532
+#: includes/Admin/FormPage.php:629
 msgid "a little short"
 msgstr "قصير قليلاً"
 
-#: includes/Admin/FormPage.php:533
+#: includes/Admin/FormPage.php:630
 msgid "good length"
 msgstr "طول مناسب"
 
-#: includes/Admin/FormPage.php:534
+#: includes/Admin/FormPage.php:631
 msgid "may be cut off in Google"
 msgstr "قد يُقطع في جوجل"
 
-#: includes/Admin/FormPage.php:544
+#: includes/Admin/FormPage.php:641
 msgid "How this page may look in Google"
 msgstr "كيف قد تظهر هذه الصفحة في جوجل"
 
-#: includes/Admin/FormPage.php:550
+#: includes/Admin/FormPage.php:647
 msgid ""
 "This is a guide that updates as you type. Google decides what it really "
 "shows."
