@@ -723,3 +723,173 @@ html[dir="rtl"] .sos-find-item.is-current {
 	line-height: 22px;
 	font-weight: 600;
 }
+
+/* Dashboard: panels, severity cards, recommendations, welcome. */
+.sos-tight {
+	margin-block: -8px 12px;
+}
+
+.sos-panel-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 16px;
+	margin-block-end: 8px;
+}
+
+.sos-panel-head h2 {
+	margin: 0;
+}
+
+.sos-summary .sos-section-title {
+	margin-block-start: 0;
+}
+
+.sos-sev-cards {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 24px;
+	margin-block-end: 24px;
+}
+
+.sos-sev-card {
+	flex: 1 1 220px;
+	background: #fff;
+	border: 1px solid var(--sos-line);
+	border-radius: 8px;
+	box-shadow: 0 1px 2px rgba(30, 35, 38, 0.08);
+	padding: 20px 24px;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 8px;
+	box-sizing: border-box;
+}
+
+.sos-sev-card.is-on {
+	border: 2px solid var(--sos-brand);
+}
+
+.sos-sev-label {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-weight: 600;
+}
+
+.sos-sev-label--critical {
+	color: var(--sos-crit);
+}
+
+.sos-sev-label--warning {
+	color: var(--sos-warn);
+}
+
+.sos-sev-label--good {
+	color: var(--sos-good);
+}
+
+.sos-sev-num {
+	font-size: 36px;
+	line-height: 40px;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+
+.sos-group {
+	border-block-start: 1px solid var(--sos-line);
+}
+
+.sos-group summary {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-block-size: 44px;
+	padding-block: 10px;
+	cursor: pointer;
+	list-style: none;
+}
+
+.sos-group summary::-webkit-details-marker {
+	display: none;
+}
+
+.sos-chev {
+	flex: none;
+	color: var(--sos-brand);
+	transition: transform 0.15s;
+}
+
+html[dir="rtl"] .sos-chev {
+	transform: scaleX(-1);
+}
+
+.sos-group[open] > summary .sos-chev {
+	transform: rotate(90deg);
+}
+
+.sos-group-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.sos-group-name {
+	font-size: 15px;
+	line-height: 20px;
+	font-weight: 600;
+}
+
+.sos-group-list {
+	list-style: none;
+	margin: 0 0 12px;
+	padding-block: 0;
+	padding-inline: 28px 0;
+}
+
+.sos-group-list li {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 8px 12px;
+	padding-block: 8px;
+}
+
+.sos-welcome {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 24px;
+	padding: 32px;
+}
+
+.sos-welcome-art {
+	flex: none;
+	inline-size: 120px;
+	block-size: 120px;
+	border-radius: 50%;
+	background: #9fd3c7;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.sos-welcome-art span {
+	inline-size: 56px;
+	block-size: 56px;
+	border-radius: 12px;
+	background: #f4b740;
+}
+
+.sos-welcome-body {
+	flex: 1 1 260px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	align-items: flex-start;
+}
+
+.sos-welcome-body h2,
+.sos-welcome-body p {
+	margin: 0;
+	max-inline-size: 56ch;
+}

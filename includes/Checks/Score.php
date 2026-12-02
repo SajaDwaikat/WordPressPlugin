@@ -132,6 +132,9 @@ final class Score {
 		return array(
 			'score'  => $score,
 			'issues' => array_slice( $list, 0, self::TOP_ISSUES ),
+			'all'    => $list,
+			'tests'  => $tests,
+			'failed' => $failed,
 		);
 	}
 

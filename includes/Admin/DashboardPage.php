@@ -15,6 +15,7 @@ use SiteOwnerSEO\Checks\ImageAltCheck;
 use SiteOwnerSEO\Checks\NoindexCheck;
 use SiteOwnerSEO\Checks\PageIndex;
 use SiteOwnerSEO\Checks\PageScan;
+use SiteOwnerSEO\Checks\Priority;
 use SiteOwnerSEO\Compatibility;
 use SiteOwnerSEO\Checks\MetaDescriptionCheck;
 use SiteOwnerSEO\Checks\Score;
@@ -41,8 +42,10 @@ final class DashboardPage {
 			);
 		}
 
+		$this->maybe_start();
 		$this->maybe_recheck();
 
+		$started = (bool) get_option( 'sos_started', false ) || (int) get_option( PageScan::LAST_READ_OPTION, 0 ) > 0;
 		$meta      = MetaDescriptionCheck::run();
 		$titles    = TitleCheck::run();
 		$canonical = CanonicalCheck::run();
@@ -51,18 +54,31 @@ final class DashboardPage {
 		$alt       = ImageAltCheck::from_scan( $scan );
 		$noindex   = NoindexCheck::from_scan( $scan );
 		$summary   = Score::compute( $meta, $titles, $canonical, $h1, $alt, $noindex );
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only picks which problems to show.
+		$only = isset( $_GET['sos_sev'] ) && in_array( $_GET['sos_sev'], array( 'critical', 'warning' ), true ) ? sanitize_key( wp_unslash( (string) $_GET['sos_sev'] ) ) : '';
 		?>
 		<div class="wrap sos-wrap sos-app">
 			<header class="sos-head">
 				<div>
 					<h1><?php esc_html_e( 'SEO Insights', 'site-owner-seo' ); ?></h1>
-					<p class="sos-muted"><?php echo esc_html( self::last_checked_text() ); ?></p>
+					<p class="sos-muted"><?php echo esc_html( $started ? self::last_checked_text() : __( 'Not scanned yet', 'site-owner-seo' ) ); ?></p>
 				</div>
-				<?php $this->render_recheck_button(); ?>
+				<?php
+				if ( $started ) {
+					$this->render_recheck_button();
+				}
+				?>
 			</header>
 			<?php Compatibility::render_notice(); ?>
-			<?php $this->render_scan_progress( $scan ); ?>
-			<?php $this->render_score( $summary, (int) $scan['total'] ); ?>
+			<?php
+			if ( ! $started ) {
+				$this->render_welcome();
+				echo '</div>';
+				return;
+			}
+			$this->render_scan_progress( $scan );
+			$this->render_score( $summary, (int) $scan['total'], $only );
+			?>
 
 			<h2 class="sos-section-title"><?php esc_html_e( 'Details for each check', 'site-owner-seo' ); ?></h2>
 			<div class="sos-card">
@@ -129,8 +145,42 @@ final class DashboardPage {
 		>
 			<p><strong><?php esc_html_e( 'Reading your pages in the background. The results below update when it is done.', 'site-owner-seo' ); ?></strong> <span class="sos-scan-count"></span></p>
 			<p><progress max="<?php echo esc_attr( (string) $scan['total'] ); ?>" value="0"></progress></p>
-			<p class="sos-scan-error" hidden><?php esc_html_e( 'Could not finish reading the pages. Press "Check again now" to try again.', 'site-owner-seo' ); ?></p>
+			<p class="sos-scan-error" hidden><?php esc_html_e( 'Could not finish reading the pages. Press "Scan now" to try again.', 'site-owner-seo' ); ?></p>
 		</div>
+		<?php
+	}
+
+	/**
+	 * The first-run button: remembers that the owner has started, so the welcome card is not shown again.
+	 * The link carries a nonce, so another website cannot trigger it.
+	 *
+	 * @return void
+	 */
+	private function maybe_start(): void {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( ! isset( $_GET['sos_start'] ) ) {
+			return;
+		}
+		check_admin_referer( 'sos_start' );
+		update_option( 'sos_started', 1, false );
+	}
+
+	/**
+	 * First-run card shown before the first scan.
+	 *
+	 * @return void
+	 */
+	private function render_welcome(): void {
+		$url = wp_nonce_url( add_query_arg( 'sos_start', '1', admin_url( 'admin.php?page=' . Menu::DASHBOARD_SLUG ) ), 'sos_start' );
+		?>
+		<section class="sos-panel sos-welcome" aria-labelledby="sos-welcome-h">
+			<div class="sos-welcome-art" aria-hidden="true"><span></span></div>
+			<div class="sos-welcome-body">
+				<h2 id="sos-welcome-h"><?php esc_html_e( 'Welcome to Site Owner SEO!', 'site-owner-seo' ); ?></h2>
+				<p><?php esc_html_e( 'Run your first scan to see how search engines see your site. It checks every published page and takes about a minute.', 'site-owner-seo' ); ?></p>
+				<a class="button button-primary sos-btn-primary" href="<?php echo esc_url( $url ); ?>"><?php esc_html_e( 'Run first scan', 'site-owner-seo' ); ?></a>
+			</div>
+		</section>
 		<?php
 	}
 
@@ -326,7 +376,7 @@ final class DashboardPage {
 		printf(
 			'<a class="button sos-btn-secondary" href="%1$s">%2$s</a>',
 			esc_url( wp_nonce_url( add_query_arg( 'sos_recheck', '1', admin_url( 'admin.php?page=' . Menu::DASHBOARD_SLUG ) ), 'sos_recheck' ) ),
-			esc_html__( 'Check again now', 'site-owner-seo' )
+			esc_html__( 'Scan now', 'site-owner-seo' )
 		);
 	}
 
@@ -513,15 +563,13 @@ final class DashboardPage {
 	}
 
 	/**
-	 * How serious each kind of problem is. Critical problems can keep a page out of search results or leave it
-	 * without the basics; warnings make a page weaker but do not hide it.
+	 * How serious a kind of problem is.
 	 *
 	 * @param string $key Issue key from Score::compute().
 	 * @return string 'critical' or 'warning'
 	 */
 	public static function severity( string $key ): string {
-		$critical = array( 'meta_missing', 'title_missing', 'title_duplicate', 'h1_missing', 'noindex_page', 'canonical_invalid', 'canonical_other_domain' );
-		return in_array( $key, $critical, true ) ? 'critical' : 'warning';
+		return Priority::severity( $key );
 	}
 
 	/**
@@ -587,20 +635,179 @@ final class DashboardPage {
 		return '<span class="sos-pill sos-pill--' . esc_attr( $kind ) . '">' . self::icon( $kind ) . esc_html( $labels[ $kind ] ?? '' ) . '</span>';
 	}
 
+
 	/**
-	 * Prints the score ring, the issues to fix first and the count of problems by severity.
+	 * Importance of each page for the ranking: home page 3, pages in a menu 2, all others 1.
 	 *
-	 * @param array{score:?int,issues:array<int,array{key:string,count:int,post_ids:int[]}>} $summary Result of Score::compute().
-	 * @param int                                                                            $total   Published pages.
+	 * @return array<int,int>
+	 */
+	private static function importance(): array {
+		$map  = array();
+		$home = (int) get_option( 'page_on_front' );
+		foreach ( (array) get_nav_menu_locations() as $menu_id ) {
+			foreach ( (array) wp_get_nav_menu_items( (int) $menu_id ) as $item ) {
+				if ( 'post_type' === $item->type ) {
+					$map[ (int) $item->object_id ] = 2;
+				}
+			}
+		}
+		if ( $home > 0 ) {
+			$map[ $home ] = 3;
+		}
+		return $map;
+	}
+
+	/**
+	 * Plain wording for each problem: one page, many pages, and why it matters.
+	 *
+	 * @return array<string,array{one:string,many:string,why:string,group:string}>
+	 */
+	private static function issue_texts(): array {
+		/* translators: %s: number of pages */
+		$no_desc = __( '%s pages have no description', 'site-owner-seo' );
+		return array(
+			'meta_missing'           => array(
+				'one'   => __( 'This page has no description', 'site-owner-seo' ),
+				'many'  => $no_desc,
+				'why'   => __( 'Without one, Google picks random text from the page.', 'site-owner-seo' ),
+				'group' => 'descs',
+			),
+			'meta_too_short'         => array(
+				'one'   => __( 'The description is too short', 'site-owner-seo' ),
+				/* translators: %s: number of pages */
+				'many'  => __( '%s descriptions are too short', 'site-owner-seo' ),
+				'why'   => __( 'A very short description gives people little reason to click.', 'site-owner-seo' ),
+				'group' => 'descs',
+			),
+			'meta_too_long'          => array(
+				'one'   => __( 'The description is too long', 'site-owner-seo' ),
+				/* translators: %s: number of pages */
+				'many'  => __( '%s descriptions are too long', 'site-owner-seo' ),
+				'why'   => __( 'Google cuts it short, so the last part won’t show.', 'site-owner-seo' ),
+				'group' => 'descs',
+			),
+			'title_missing'          => array(
+				'one'   => __( 'This page has no SEO title', 'site-owner-seo' ),
+				/* translators: %s: number of pages */
+				'many'  => __( '%s pages have no SEO title', 'site-owner-seo' ),
+				'why'   => __( 'Google will write its own title, which may not say what you offer.', 'site-owner-seo' ),
+				'group' => 'titles',
+			),
+			'title_too_short'        => array(
+				'one'   => __( 'The title is too short', 'site-owner-seo' ),
+				/* translators: %s: number of pages */
+				'many'  => __( '%s titles are too short', 'site-owner-seo' ),
+				'why'   => __( 'A very short title says little about what the page offers.', 'site-owner-seo' ),
+				'group' => 'titles',
+			),
+			'title_too_long'         => array(
+				'one'   => __( 'The title is too long', 'site-owner-seo' ),
+				/* translators: %s: number of pages */
+				'many'  => __( '%s titles are too long', 'site-owner-seo' ),
+				'why'   => __( 'Google cuts long titles short, so people won’t see the end.', 'site-owner-seo' ),
+				'group' => 'titles',
+			),
+			'title_duplicate'        => array(
+				'one'   => __( 'This page has the same title as another page', 'site-owner-seo' ),
+				/* translators: %s: number of pages */
+				'many'  => __( '%s pages share a title with another page', 'site-owner-seo' ),
+				'why'   => __( 'Google can’t tell which one to show, so both may appear lower.', 'site-owner-seo' ),
+				'group' => 'titles',
+			),
+			'canonical_invalid'      => array(
+				'one'   => __( 'The canonical address is not a full web address', 'site-owner-seo' ),
+				/* translators: %s: number of pages */
+				'many'  => __( '%s pages have a canonical that is not a full web address', 'site-owner-seo' ),
+				'why'   => __( 'Google ignores a canonical it cannot read.', 'site-owner-seo' ),
+				'group' => 'canon',
+			),
+			'canonical_other_domain' => array(
+				'one'   => __( 'This page points Google to another website', 'site-owner-seo' ),
+				/* translators: %s: number of pages */
+				'many'  => __( '%s pages point Google to another website', 'site-owner-seo' ),
+				'why'   => __( 'Searchers may be sent to a different website instead of yours.', 'site-owner-seo' ),
+				'group' => 'canon',
+			),
+			'canonical_insecure'     => array(
+				'one'   => __( 'The canonical address uses http instead of https', 'site-owner-seo' ),
+				/* translators: %s: number of pages */
+				'many'  => __( '%s pages have a canonical that uses http instead of https', 'site-owner-seo' ),
+				'why'   => __( 'Google may prefer an insecure version of the page.', 'site-owner-seo' ),
+				'group' => 'canon',
+			),
+			'canonical_other_page'   => array(
+				'one'   => __( 'This page points Google to a different page', 'site-owner-seo' ),
+				/* translators: %s: number of pages */
+				'many'  => __( '%s pages point Google to a different page', 'site-owner-seo' ),
+				'why'   => __( 'This page may not appear in search results at all.', 'site-owner-seo' ),
+				'group' => 'canon',
+			),
+			'h1_missing'             => array(
+				'one'   => __( 'This page has no main heading (H1)', 'site-owner-seo' ),
+				/* translators: %s: number of pages */
+				'many'  => __( '%s pages have no main heading (H1)', 'site-owner-seo' ),
+				'why'   => __( 'The main heading tells people and Google what the page is about.', 'site-owner-seo' ),
+				'group' => 'content',
+			),
+			'h1_multiple'            => array(
+				'one'   => __( 'This page has more than one main heading (H1)', 'site-owner-seo' ),
+				/* translators: %s: number of pages */
+				'many'  => __( '%s pages have more than one main heading (H1)', 'site-owner-seo' ),
+				'why'   => __( 'Several main headings make the topic of the page unclear.', 'site-owner-seo' ),
+				'group' => 'content',
+			),
+			'alt_missing'            => array(
+				'one'   => __( 'Some images on this page have no description', 'site-owner-seo' ),
+				/* translators: %s: number of pages */
+				'many'  => __( '%s pages have images with no description', 'site-owner-seo' ),
+				'why'   => __( 'Image descriptions help people who use screen readers and help Google understand your images.', 'site-owner-seo' ),
+				'group' => 'content',
+			),
+			'noindex_page'           => array(
+				'one'   => __( 'This page is hidden from Google', 'site-owner-seo' ),
+				/* translators: %s: number of pages */
+				'many'  => __( '%s pages are hidden from Google', 'site-owner-seo' ),
+				'why'   => __( 'A setting tells search engines to skip it, so nobody finds it in search.', 'site-owner-seo' ),
+				'group' => 'content',
+			),
+		);
+	}
+
+	/**
+	 * Link that opens the right screen to fix a problem on one page.
+	 *
+	 * @param string $key     Issue key.
+	 * @param int    $post_id Page ID.
+	 * @return string
+	 */
+	private static function fix_url( string $key, int $post_id ): string {
+		if ( 1 === preg_match( '/^(h1|noindex)_/', $key ) ) {
+			return (string) get_edit_post_link( $post_id, 'raw' );
+		}
+		return add_query_arg(
+			array(
+				'page'    => Menu::FORM_SLUG,
+				'post_id' => $post_id,
+			),
+			admin_url( 'admin.php' )
+		);
+	}
+
+	/**
+	 * Prints the score ring, the issues to fix first, the count by severity and the recommendations.
+	 *
+	 * @param array $summary Result of Score::compute().
+	 * @param int   $total   Published pages.
+	 * @param string $only   Show only 'critical' or 'warning' problems, or '' for all.
 	 * @return void
 	 */
-	private function render_score( array $summary, int $total ): void {
+	private function render_score( array $summary, int $total, string $only = '' ): void {
 		if ( null === $summary['score'] ) {
 			echo '<div class="sos-panel"><p>' . esc_html__( 'No published pages or posts were found, so there is nothing to score yet.', 'site-owner-seo' ) . '</p></div>';
 			return;
 		}
 
-		$score  = $summary['score'];
+		$score  = (int) $summary['score'];
 		$band   = $score >= 80 ? 'good' : ( $score >= 50 ? 'warning' : 'critical' );
 		$names  = array(
 			'good'     => __( 'Good', 'site-owner-seo' ),
@@ -608,31 +815,28 @@ final class DashboardPage {
 			'critical' => __( 'Poor', 'site-owner-seo' ),
 		);
 		$helps  = array(
-			'good'     => __( 'Your pages are in good shape.', 'site-owner-seo' ),
-			'warning'  => __( 'A few things need your attention.', 'site-owner-seo' ),
-			'critical' => __( 'Several important problems are holding your pages back.', 'site-owner-seo' ),
+			'good'     => __( 'Your site is in good shape. Keep an eye on new pages.', 'site-owner-seo' ),
+			'warning'  => __( 'Fix the issues below to raise your score.', 'site-owner-seo' ),
+			'critical' => __( 'Start with the critical issues below. They hurt the most.', 'site-owner-seo' ),
 		);
-		$radius = 56;
-		$circ   = 2 * M_PI * $radius;
+		$circ   = 2 * M_PI * 56;
 		$dash   = round( $circ * $score / 100, 2 ) . ' ' . round( $circ, 2 );
-
-		$labels   = self::issue_labels();
-		$counts   = array(
+		$texts  = self::issue_texts();
+		$counts = array(
 			'critical' => 0,
 			'warning'  => 0,
 		);
-		$affected = array();
-		foreach ( $summary['issues'] as $issue ) {
-			$counts[ self::severity( $issue['key'] ) ] += (int) $issue['count'];
-			foreach ( $issue['post_ids'] as $pid ) {
-				$affected[ (int) $pid ] = true;
-			}
+		foreach ( $summary['all'] as $issue ) {
+			$counts[ Priority::severity( $issue['key'] ) ] += (int) $issue['count'];
 		}
-		$passed = max( 0, $total - count( $affected ) );
+		$passed = max( 0, (int) $summary['tests'] - (int) $summary['failed'] );
+		$top    = Priority::rank( $summary['all'], self::importance(), 5, $only );
+		$base   = admin_url( 'admin.php?page=' . Menu::DASHBOARD_SLUG );
 		?>
 		<div class="sos-grid">
 			<section class="sos-panel sos-score-panel" aria-labelledby="sos-score-h">
-				<h2 id="sos-score-h"><?php esc_html_e( 'Your SEO score', 'site-owner-seo' ); ?></h2>
+				<h2 id="sos-score-h"><?php esc_html_e( 'Overall score', 'site-owner-seo' ); ?></h2>
+				<p class="sos-muted sos-tight"><?php esc_html_e( 'All published pages', 'site-owner-seo' ); ?></p>
 				<div class="sos-score-row">
 					<div class="sos-ring sos-ring--<?php echo esc_attr( $band ); ?>">
 						<svg width="132" height="132" viewBox="0 0 132 132" aria-hidden="true" focusable="false">
@@ -642,68 +846,175 @@ final class DashboardPage {
 						<div class="sos-ring-text"><strong><?php echo esc_html( number_format_i18n( $score ) ); ?></strong><span><?php esc_html_e( 'out of 100', 'site-owner-seo' ); ?></span></div>
 					</div>
 					<div class="sos-score-side">
-						<span class="sos-pill sos-pill--<?php echo esc_attr( $band ); ?>"><?php echo self::icon( $band ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed markup. ?><?php echo esc_html( $names[ $band ] ); ?></span>
+						<?php echo self::band_pill( $band, $names[ $band ] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped inside. ?>
 						<p><?php echo esc_html( $helps[ $band ] ); ?></p>
-						<p class="sos-muted"><?php esc_html_e( '80 and above is Good, 50 to 79 needs work, below 50 is Poor.', 'site-owner-seo' ); ?></p>
+						<p class="sos-muted"><?php esc_html_e( 'Good 80-100 · Needs work 50-79 · Poor 0-49', 'site-owner-seo' ); ?></p>
 					</div>
 				</div>
-				<p class="sos-muted"><?php esc_html_e( 'The score is the share of checks your pages pass: a good description, a good title, a sound canonical address, a single H1 heading, a description for every image, and being open to search engines, on every published page. Page speed will be added later.', 'site-owner-seo' ); ?></p>
+				<p class="sos-muted"><?php esc_html_e( 'The score is the share of checks your pages pass: a good description, a good title, a sound canonical address, a single H1 heading, a description for every image, and being open to search engines, on every published page.', 'site-owner-seo' ); ?></p>
 			</section>
 
-			<section class="sos-panel sos-summary-panel" aria-labelledby="sos-sum-h">
-				<h2 id="sos-sum-h"><?php esc_html_e( 'Summary', 'site-owner-seo' ); ?></h2>
-				<ul class="sos-sev-list">
-					<?php foreach ( array( 'critical' => $counts['critical'], 'warning' => $counts['warning'], 'good' => $passed ) as $kind => $num ) : ?>
-						<li class="sos-sev sos-sev--<?php echo esc_attr( $kind ); ?>">
-							<?php echo self::pill( $kind ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped inside. ?>
-							<strong><?php echo esc_html( number_format_i18n( $num ) ); ?></strong>
-							<span class="sos-muted">
-								<?php echo esc_html( 'good' === $kind ? __( 'pages with no problems', 'site-owner-seo' ) : __( 'problems found', 'site-owner-seo' ) ); ?>
-							</span>
-						</li>
-					<?php endforeach; ?>
-				</ul>
-			</section>
+			<?php $this->render_speed_card(); ?>
 		</div>
 
 		<section class="sos-panel" aria-labelledby="sos-top-h">
-			<h2 id="sos-top-h"><?php esc_html_e( 'Fix these first', 'site-owner-seo' ); ?></h2>
-			<?php if ( ! $summary['issues'] ) : ?>
+			<div class="sos-panel-head">
+				<h2 id="sos-top-h"><?php esc_html_e( 'Top 5 issues to fix first', 'site-owner-seo' ); ?></h2>
+				<?php if ( '' !== $only ) : ?>
+					<span class="sos-muted">
+						<?php echo esc_html( 'critical' === $only ? __( 'Showing only: Critical', 'site-owner-seo' ) : __( 'Showing only: Warnings', 'site-owner-seo' ) ); ?>
+						<a href="<?php echo esc_url( $base ); ?>"><?php esc_html_e( 'Show all', 'site-owner-seo' ); ?></a>
+					</span>
+				<?php endif; ?>
+			</div>
+			<?php if ( ! $summary['all'] ) : ?>
 				<div class="sos-allclear">
-					<span class="sos-allclear-icon"><?php echo self::icon( 'good', 40 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed markup. ?></span>
+					<span class="sos-allclear-icon"><?php echo self::icon( 'good', 48 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed markup. ?></span>
 					<div>
-						<p><strong><?php esc_html_e( 'All clear', 'site-owner-seo' ); ?></strong></p>
-						<p><?php esc_html_e( 'No problems found. Your pages pass every check.', 'site-owner-seo' ); ?></p>
+						<p><strong><?php esc_html_e( 'Nothing to fix right now', 'site-owner-seo' ); ?></strong></p>
+						<?php /* translators: %s: number of checks */ ?>
+						<p><?php echo esc_html( sprintf( __( 'All %s checks passed. Look again after you publish or change pages.', 'site-owner-seo' ), number_format_i18n( $passed ) ) ); ?></p>
 					</div>
 				</div>
+			<?php elseif ( ! $top ) : ?>
+				<p><?php esc_html_e( 'Nothing to show for this filter.', 'site-owner-seo' ); ?></p>
 			<?php else : ?>
 				<ol class="sos-issues">
 					<?php
-					foreach ( $summary['issues'] as $issue ) :
-						$url = 1 === preg_match( '/^(h1|noindex)_/', $issue['key'] )
-							? (string) get_edit_post_link( $issue['post_ids'][0], 'raw' )
-							: add_query_arg(
-								array(
-									'page'    => Menu::FORM_SLUG,
-									'post_id' => $issue['post_ids'][0],
-								),
-								admin_url( 'admin.php' )
-							);
-						$label = $labels[ $issue['key'] ] ?? $issue['key'];
-						$first = (string) get_the_title( $issue['post_ids'][0] );
+					foreach ( $top as $item ) :
+						$t     = $texts[ $item['key'] ] ?? array(
+							'one'  => $item['key'],
+							'many' => '%s',
+							'why'  => '',
+						);
+						$title = (string) get_the_title( $item['post_id'] );
+						$line  = $item['grouped'] ? sprintf( $t['many'], number_format_i18n( $item['count'] ) ) : $t['one'];
 						?>
 						<li>
-							<span class="sos-issue-sev"><?php echo self::pill( self::severity( $issue['key'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped inside. ?></span>
+							<span class="sos-issue-sev"><?php echo self::pill( $item['severity'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped inside. ?></span>
 							<div class="sos-issue-body">
-								<p class="sos-issue-text"><?php echo esc_html( $label ); ?> <span class="sos-muted">(<?php echo esc_html( number_format_i18n( $issue['count'] ) ); ?>)</span></p>
-								<?php if ( '' !== $first ) : ?>
-									<p class="sos-muted"><?php esc_html_e( 'Start with:', 'site-owner-seo' ); ?> <bdi><?php echo esc_html( $first ); ?></bdi></p>
+								<p class="sos-issue-text"><?php echo esc_html( $line ); ?></p>
+								<p class="sos-muted">
+									<?php echo esc_html( $item['grouped'] ? __( 'Start with:', 'site-owner-seo' ) : __( 'Page:', 'site-owner-seo' ) ); ?>
+									<bdi><strong><?php echo esc_html( '' !== $title ? $title : __( '(no title)', 'site-owner-seo' ) ); ?></strong></bdi>
+								</p>
+								<?php if ( '' !== $t['why'] ) : ?>
+									<p><strong><?php esc_html_e( 'Why it matters:', 'site-owner-seo' ); ?></strong> <?php echo esc_html( $t['why'] ); ?></p>
 								<?php endif; ?>
 							</div>
-							<a class="button sos-btn-secondary" href="<?php echo esc_url( $url ); ?>"><?php esc_html_e( 'Fix this', 'site-owner-seo' ); ?><span class="screen-reader-text">: <?php echo esc_html( $label ); ?></span></a>
+							<a class="button sos-btn-secondary" href="<?php echo esc_url( self::fix_url( $item['key'], $item['post_id'] ) ); ?>"><?php esc_html_e( 'Fix this', 'site-owner-seo' ); ?><span class="screen-reader-text">: <?php echo esc_html( $line ); ?></span></a>
 						</li>
 					<?php endforeach; ?>
 				</ol>
+			<?php endif; ?>
+		</section>
+
+		<section aria-labelledby="sos-sum-h" class="sos-summary">
+			<h2 id="sos-sum-h" class="sos-section-title"><?php esc_html_e( 'Results by severity', 'site-owner-seo' ); ?></h2>
+			<div class="sos-sev-cards">
+				<?php
+				$cards = array(
+					'critical' => array( __( 'Critical', 'site-owner-seo' ), $counts['critical'] ),
+					'warning'  => array( __( 'Warnings', 'site-owner-seo' ), $counts['warning'] ),
+					'good'     => array( __( 'Passed', 'site-owner-seo' ), $passed ),
+				);
+				foreach ( $cards as $kind => $card ) :
+					$on = $only === $kind;
+					?>
+					<div class="sos-sev-card<?php echo $on ? ' is-on' : ''; ?>">
+						<div class="sos-sev-label sos-sev-label--<?php echo esc_attr( $kind ); ?>"><?php echo self::icon( $kind, 20 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed markup. ?><span><?php echo esc_html( $card[0] ); ?></span></div>
+						<strong class="sos-sev-num"><?php echo esc_html( number_format_i18n( $card[1] ) ); ?></strong>
+						<?php if ( 'good' !== $kind ) : ?>
+							<a class="button sos-btn-secondary" aria-pressed="<?php echo $on ? 'true' : 'false'; ?>" href="<?php echo esc_url( $on ? $base : add_query_arg( 'sos_sev', $kind, $base ) ); ?>"><?php echo esc_html( $on ? __( 'Showing these now', 'site-owner-seo' ) : __( 'Show only these', 'site-owner-seo' ) ); ?><span class="screen-reader-text">: <?php echo esc_html( $card[0] ); ?></span></a>
+						<?php endif; ?>
+					</div>
+				<?php endforeach; ?>
+			</div>
+		</section>
+
+		<?php $this->render_recommendations( $summary['all'], $texts ); ?>
+		<?php
+	}
+
+	/**
+	 * A band label (Good, Needs work or Poor) with its icon.
+	 *
+	 * @param string $kind  good, warning or critical.
+	 * @param string $label Words to show.
+	 * @return string HTML.
+	 */
+	private static function band_pill( string $kind, string $label ): string {
+		return '<span class="sos-pill sos-pill--' . esc_attr( $kind ) . '">' . self::icon( $kind ) . esc_html( $label ) . '</span>';
+	}
+
+	/**
+	 * Placeholder for the page speed card; the real card arrives in the next step.
+	 *
+	 * @return void
+	 */
+	private function render_speed_card(): void {
+		do_action( 'sos_dashboard_speed_card' );
+	}
+
+	/**
+	 * Recommendations grouped by topic, each group opens and closes.
+	 *
+	 * @param array<int,array{key:string,count:int,post_ids:int[]}> $all   Every problem.
+	 * @param array                                                  $texts Wording per problem.
+	 * @return void
+	 */
+	private function render_recommendations( array $all, array $texts ): void {
+		$groups = array(
+			'titles'  => array( __( 'Titles', 'site-owner-seo' ), __( 'The headline people see in search results.', 'site-owner-seo' ) ),
+			'descs'   => array( __( 'Descriptions', 'site-owner-seo' ), __( 'The short text under your link in search results.', 'site-owner-seo' ) ),
+			'canon'   => array( __( 'Canonicals', 'site-owner-seo' ), __( 'Tells Google which address is the main one for a page.', 'site-owner-seo' ) ),
+			'content' => array( __( 'Page content', 'site-owner-seo' ), __( 'Headings, images and whether search engines may show the page.', 'site-owner-seo' ) ),
+		);
+		$rows   = array_fill_keys( array_keys( $groups ), array() );
+		foreach ( $all as $issue ) {
+			$t = $texts[ $issue['key'] ] ?? null;
+			if ( ! $t || ! isset( $rows[ $t['group'] ] ) ) {
+				continue;
+			}
+			$rows[ $t['group'] ][] = array(
+				'text' => $issue['count'] > 1 ? sprintf( $t['many'], number_format_i18n( $issue['count'] ) ) : $t['one'],
+				'url'  => self::fix_url( $issue['key'], (int) $issue['post_ids'][0] ),
+			);
+		}
+		?>
+		<section class="sos-panel" aria-labelledby="sos-rec-h">
+			<h2 id="sos-rec-h"><?php esc_html_e( 'Recommendations', 'site-owner-seo' ); ?></h2>
+			<?php if ( ! $all ) : ?>
+				<p class="sos-muted"><?php esc_html_e( 'No recommendations right now.', 'site-owner-seo' ); ?></p>
+			<?php else : ?>
+				<?php
+				$first = true;
+				foreach ( $groups as $key => $info ) :
+					$items = $rows[ $key ];
+					?>
+					<details class="sos-group"<?php echo ( $first && $items ) ? ' open' : ''; ?>>
+						<summary>
+							<svg class="sos-chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5"/></svg>
+							<span class="sos-group-text">
+								<span class="sos-group-name"><?php echo esc_html( $info[0] ); ?> <span class="sos-muted">(<?php echo esc_html( number_format_i18n( count( $items ) ) ); ?>)</span></span>
+								<span class="sos-muted"><?php echo esc_html( $info[1] ); ?></span>
+							</span>
+						</summary>
+						<ul class="sos-group-list">
+							<?php if ( ! $items ) : ?>
+								<li class="sos-muted"><?php esc_html_e( 'Nothing to fix here.', 'site-owner-seo' ); ?></li>
+							<?php endif; ?>
+							<?php foreach ( $items as $row ) : ?>
+								<li><span><?php echo esc_html( $row['text'] ); ?></span> <a href="<?php echo esc_url( $row['url'] ); ?>"><?php esc_html_e( 'Show pages', 'site-owner-seo' ); ?></a></li>
+							<?php endforeach; ?>
+						</ul>
+					</details>
+					<?php
+					if ( $items ) {
+						$first = false;
+					}
+				endforeach;
+				?>
 			<?php endif; ?>
 		</section>
 		<?php
