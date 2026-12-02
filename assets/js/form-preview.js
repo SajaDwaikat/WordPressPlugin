@@ -92,7 +92,37 @@
 		return url;
 	}
 
+	var bases = {};
+	var names = {};
+	try {
+		bases = JSON.parse( data.langBases || '{}' ) || {};
+		names = JSON.parse( data.langNames || '{}' ) || {};
+	} catch ( e ) {
+		bases = {};
+	}
+
+	// The language a canonical address belongs to, or '' (the longest matching language address wins).
+	window.sosCanonicalLang = function ( value ) {
+		var best = '';
+		var bestLength = 0;
+		Object.keys( bases ).forEach( function ( code ) {
+			if ( value.indexOf( bases[ code ] ) === 0 && bases[ code ].length > bestLength ) {
+				best = code;
+				bestLength = bases[ code ].length;
+			}
+		} );
+		return best;
+	};
+
 	function extras() {
+		var canon = document.getElementById( 'sos_canonical' );
+		var canonWarn = document.getElementById( 'sos_canonical-warn' );
+		if ( canon && canonWarn ) {
+			var other = data.lang ? window.sosCanonicalLang( canon.value.trim() ) : '';
+			var differs = '' !== other && other !== data.lang;
+			canonWarn.hidden = ! differs;
+			canonWarn.textContent = differs ? ( canonWarn.getAttribute( 'data-text' ) || '' ).replace( '%1$s', names[ other ] || other ).replace( '%2$s', names[ data.lang ] || data.lang ) : '';
+		}
 		var title = fields.title ? fields.title.value.trim() : '';
 		var warn = document.getElementById( 'sos_title-warn' );
 		if ( warn ) {
@@ -138,7 +168,7 @@
 		counter( 'description' );
 	}
 
-	[ fields.title, fields.description, fields.slug ].forEach( function ( field ) {
+	[ fields.title, fields.description, fields.slug, document.getElementById( 'sos_canonical' ) ].forEach( function ( field ) {
 		if ( field ) {
 			field.addEventListener( 'input', update );
 		}

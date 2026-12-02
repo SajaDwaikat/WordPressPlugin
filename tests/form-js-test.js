@@ -8,7 +8,7 @@ const html=`<body><form class="sos-form" data-unsaved="x">
 <div class="sos-field"><input id="sos_slug" class="sos-input" data-initial="pricing" value="pricing"><bdi id="sos-fulladdr"></bdi><p id="sos_slug-warn" hidden></p></div>
 <div class="sos-field"><input id="sos_canonical" class="sos-input" data-initial="" data-default="http://x.local/pricing/" value=""><button type="button" class="sos-clear" data-target="sos_canonical"></button></div>
 <button id="sos-reset-all" type="button"></button><button id="sos-restore-all" type="button"></button><p id="sos-tools-msg" data-reset="filled" data-restore="restored"></p>
-<div id="sos-confirm" hidden><bdi id="sos-confirm-old"></bdi><bdi id="sos-confirm-new"></bdi><button type="button" id="sos-confirm-yes"></button><button type="button" id="sos-confirm-no"></button></div>
+<div id="sos-confirm" hidden><div id="sos-confirm-slug" hidden><bdi id="sos-confirm-old"></bdi><bdi id="sos-confirm-new"></bdi></div><p id="sos-confirm-canon" hidden></p><button type="button" id="sos-confirm-yes"></button><button type="button" id="sos-confirm-no"></button></div>
 </form></body>`;
 const dom=new JSDOM(html,{runScripts:'outside-only'});const w=dom.window;
 w.eval(fs.readFileSync(R+'form-preview.js','utf8'));w.eval(fs.readFileSync(R+'form-page.js','utf8'));

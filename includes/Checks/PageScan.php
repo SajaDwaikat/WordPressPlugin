@@ -234,4 +234,24 @@ final class PageScan {
 			'unread'  => $unread,
 		);
 	}
+
+	/**
+	 * Keeps only the given pages in a scan result, so the dashboard can show one language.
+	 *
+	 * @param array $scan Result of run().
+	 * @param int[] $ids  Pages to keep.
+	 * @return array Same shape as run().
+	 */
+	public static function only( array $scan, array $ids ): array {
+		$keep   = array_flip( $ids );
+		$pages  = array_intersect_key( $scan['pages'], $keep );
+		$unread = array_intersect_key( $scan['unread'], $keep );
+		return array(
+			'total'   => count( $pages ) + count( $unread ),
+			'checked' => count( $pages ),
+			'pending' => count( array_filter( $unread, static function ( $reason ) { return 'later' === $reason; } ) ),
+			'pages'   => $pages,
+			'unread'  => $unread,
+		);
+	}
 }

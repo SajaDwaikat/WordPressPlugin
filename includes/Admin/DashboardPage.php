@@ -18,6 +18,7 @@ use SiteOwnerSEO\Checks\PageScan;
 use SiteOwnerSEO\Checks\PageSpeed;
 use SiteOwnerSEO\Checks\Priority;
 use SiteOwnerSEO\Compatibility;
+use SiteOwnerSEO\Multilingual;
 use SiteOwnerSEO\Checks\MetaDescriptionCheck;
 use SiteOwnerSEO\Checks\Score;
 use SiteOwnerSEO\Checks\TitleCheck;
@@ -47,10 +48,15 @@ final class DashboardPage {
 		$this->maybe_recheck();
 
 		$started = (bool) get_option( 'sos_started', false ) || (int) get_option( PageScan::LAST_READ_OPTION, 0 ) > 0;
+		// One language at a time, or all of them (ML-09, ML-14). Reading is done for every language, only the results are limited.
+		$multi = Multilingual::active();
+		$lang  = $multi ? Multilingual::current( true ) : '';
+		PageIndex::scope( $multi && Multilingual::ALL !== $lang ? $lang : '' );
 		$meta      = MetaDescriptionCheck::run();
 		$titles    = TitleCheck::run();
 		$canonical = CanonicalCheck::run();
-		$scan      = PageScan::run();
+		$scan_all  = PageScan::run();
+		$scan      = $multi && Multilingual::ALL !== $lang ? PageScan::only( $scan_all, PageIndex::ids() ) : $scan_all;
 		$h1        = H1Check::from_scan( $scan );
 		$alt       = ImageAltCheck::from_scan( $scan );
 		$noindex   = NoindexCheck::from_scan( $scan );
@@ -72,6 +78,9 @@ final class DashboardPage {
 			</header>
 			<?php Compatibility::render_notice(); ?>
 			<?php
+			if ( $multi ) {
+				Multilingual::render_selector( Menu::DASHBOARD_SLUG, $lang, true );
+			}
 			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only picks which message to show.
 			$checked = isset( $_GET['sos_checked'] ) ? sanitize_key( wp_unslash( (string) $_GET['sos_checked'] ) ) : '';
 			if ( 'ok' === $checked ) {
@@ -84,7 +93,7 @@ final class DashboardPage {
 				echo '</div>';
 				return;
 			}
-			$this->render_scan_progress( $scan );
+			$this->render_scan_progress( $scan_all );
 			$this->render_score( $summary, (int) $scan['total'], $only, (array) $scan['unread'] );
 			?>
 
@@ -611,6 +620,24 @@ final class DashboardPage {
 	}
 
 	/**
+	 * A small label with the language of a page, shown only when all languages are listed together (ML-09).
+	 *
+	 * @param int $post_id Page ID.
+	 * @return string Escaped markup, or an empty string.
+	 */
+	private static function lang_chip( int $post_id ): string {
+		if ( ! Multilingual::active() || Multilingual::ALL !== Multilingual::current( true ) ) {
+			return '';
+		}
+		$code      = Multilingual::post_language( $post_id );
+		$languages = Multilingual::languages();
+		if ( '' === $code || ! isset( $languages[ $code ] ) ) {
+			return '';
+		}
+		return ' <span class="sos-lang-chip" lang="' . esc_attr( $code ) . '" dir="auto">' . esc_html( $languages[ $code ] ) . '</span>';
+	}
+
+	/**
 	 * Small icon that always comes with a word, so meaning never depends on colour alone.
 	 *
 	 * @param string $kind critical, warning or good.
@@ -917,7 +944,7 @@ final class DashboardPage {
 								<p class="sos-issue-text"><?php echo esc_html( $line ); ?></p>
 								<p class="sos-muted">
 									<?php echo esc_html( $item['grouped'] ? __( 'Start with:', 'site-owner-seo' ) : __( 'Page:', 'site-owner-seo' ) ); ?>
-									<bdi><strong><?php echo esc_html( '' !== $title ? $title : __( '(no title)', 'site-owner-seo' ) ); ?></strong></bdi>
+									<bdi><strong><?php echo esc_html( '' !== $title ? $title : __( '(no title)', 'site-owner-seo' ) ); ?></strong></bdi><?php echo self::lang_chip( (int) $item['post_id'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped inside. ?>
 								</p>
 								<?php if ( '' !== $t['why'] ) : ?>
 									<p><strong><?php esc_html_e( 'Why it matters:', 'site-owner-seo' ); ?></strong> <?php echo esc_html( $t['why'] ); ?></p>
@@ -1001,7 +1028,7 @@ final class DashboardPage {
 					<?php $title = (string) get_the_title( $id ); ?>
 					<li>
 						<div class="sos-page-main">
-							<strong dir="auto"><?php echo esc_html( '' !== $title ? $title : __( '(no title)', 'site-owner-seo' ) ); ?></strong>
+							<strong dir="auto"><?php echo esc_html( '' !== $title ? $title : __( '(no title)', 'site-owner-seo' ) ); ?></strong><?php echo self::lang_chip( (int) $id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped inside. ?>
 							<ul class="sos-page-issues">
 								<?php foreach ( $keys as $key ) : ?>
 									<li><?php echo self::pill( Priority::severity( $key ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped inside. ?> <span><?php echo esc_html( $texts[ $key ]['one'] ?? $key ); ?></span> <a href="<?php echo esc_url( self::fix_url( $key, $id ) ); ?>"><?php esc_html_e( 'Fix this', 'site-owner-seo' ); ?><span class="screen-reader-text">: <?php echo esc_html( $texts[ $key ]['one'] ?? $key ); ?></span></a></li>

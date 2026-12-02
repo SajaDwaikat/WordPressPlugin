@@ -9,6 +9,7 @@ declare( strict_types=1 );
 
 namespace SiteOwnerSEO\Checks;
 
+use SiteOwnerSEO\Multilingual;
 use SiteOwnerSEO\SeoFields;
 
 defined( 'ABSPATH' ) || exit;
@@ -84,7 +85,7 @@ final class TitleCheck {
 				$problems[ $kind ][] = $id;
 			}
 			if ( 'missing' !== $kind ) {
-				$seen[ self::normalize( $title ) ][] = $id;
+				$seen[ Multilingual::post_language( $id ) . '|' . self::normalize( $title ) ][] = $id; // Only the same language counts as a duplicate (LC-08).
 			}
 		}
 

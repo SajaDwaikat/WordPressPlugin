@@ -1128,3 +1128,60 @@ html[dir="rtl"] .sos-chev {
 		position: static;
 	}
 }
+
+/* Language chooser and language labels. */
+.sos-langbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+	margin-block: 0 16px;
+}
+
+.sos-langbar-label {
+	font-weight: 600;
+}
+
+.sos-seg {
+	display: inline-flex;
+	flex-wrap: wrap;
+	border: 1px solid #8a8577;
+	border-radius: 4px;
+	overflow: hidden;
+	background: #fff;
+}
+
+.sos-seg-item {
+	display: inline-flex;
+	align-items: center;
+	min-block-size: 44px;
+	padding: 6px 16px;
+	border-inline-end: 1px solid #8a8577;
+	color: var(--sos-text);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.sos-seg-item:last-child {
+	border-inline-end: 0;
+}
+
+.sos-seg-item.is-on {
+	background: var(--sos-brand);
+	color: #fff;
+}
+
+.sos-langform select {
+	min-block-size: 44px;
+}
+
+.sos-lang-chip {
+	display: inline-block;
+	margin-inline-start: 8px;
+	padding: 1px 8px;
+	border-radius: 4px;
+	background: var(--sos-chip);
+	font-size: 12px;
+	line-height: 18px;
+	font-weight: 600;
+}

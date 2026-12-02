@@ -117,26 +117,33 @@
 		} );
 	}
 
-	// 2c. Confirm before changing the address of a live page.
+	// 2c. Confirm before changing the address of a live page, or before a canonical points to another language.
 	var live = document.getElementById( 'sos-live' );
 	var slugField = field( 'sos_slug' );
 	var dialog = document.getElementById( 'sos-confirm' );
 	var confirmed = false;
-	if ( live && '1' === live.value && slugField && dialog ) {
+	if ( dialog ) {
 		var yes = document.getElementById( 'sos-confirm-yes' );
 		var no = document.getElementById( 'sos-confirm-no' );
+		var slugBox = document.getElementById( 'sos-confirm-slug' );
+		var canonBox = document.getElementById( 'sos-confirm-canon' );
+		var canonWarn = document.getElementById( 'sos_canonical-warn' );
 		form.addEventListener( 'submit', function ( event ) {
-			var changed = slugField.value.trim() !== ( slugField.getAttribute( 'data-initial' ) || '' ).trim();
-			if ( confirmed || ! changed ) {
+			var slugChanged = !! ( live && '1' === live.value && slugField ) && slugField.value.trim() !== ( slugField.getAttribute( 'data-initial' ) || '' ).trim();
+			var canonical = !! canonWarn && ! canonWarn.hidden;
+			if ( confirmed || ( ! slugChanged && ! canonical ) ) {
 				return;
 			}
 			event.preventDefault();
-			saving = false;
-			var addr = document.getElementById( 'sos-fulladdr' );
-			document.getElementById( 'sos-confirm-new' ).textContent = addr ? addr.textContent : slugField.value;
-			var preview = document.getElementById( 'sos-preview' );
-			var oldUrl = preview ? preview.getAttribute( 'data-url' ) : '';
-			document.getElementById( 'sos-confirm-old' ).textContent = oldUrl;
+			slugBox.hidden = ! slugChanged;
+			canonBox.hidden = ! canonical;
+			canonBox.textContent = canonical ? canonWarn.textContent : '';
+			if ( slugChanged ) {
+				var addr = document.getElementById( 'sos-fulladdr' );
+				document.getElementById( 'sos-confirm-new' ).textContent = addr ? addr.textContent : slugField.value;
+				var preview = document.getElementById( 'sos-preview' );
+				document.getElementById( 'sos-confirm-old' ).textContent = preview ? preview.getAttribute( 'data-url' ) : '';
+			}
 			dialog.hidden = false;
 			yes.focus();
 		}, true );
@@ -148,7 +155,10 @@
 		} );
 		no.addEventListener( 'click', function () {
 			dialog.hidden = true;
-			slugField.focus();
+			var target = ! slugBox.hidden && slugField ? slugField : field( 'sos_canonical' );
+			if ( target ) {
+				target.focus();
+			}
 		} );
 		dialog.addEventListener( 'keydown', function ( event ) {
 			if ( 'Escape' === event.key ) {

@@ -16,6 +16,7 @@ use SiteOwnerSEO\Checks\PageScan;
 use SiteOwnerSEO\Checks\TitleCheck;
 use SiteOwnerSEO\Compatibility;
 use SiteOwnerSEO\Defaults;
+use SiteOwnerSEO\Multilingual;
 use SiteOwnerSEO\PostTypes;
 use SiteOwnerSEO\SeoFields;
 
@@ -461,6 +462,36 @@ final class FormPage {
 			$post = null;
 		}
 
+		// Language: the selector decides; arriving from a "Fix this" link without a choice follows the page's own language (ML-14).
+		$multi   = Multilingual::active();
+		$lang    = '';
+		$missing = null;
+		$note    = '';
+		if ( $multi ) {
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			if ( $post && ! isset( $_GET['sos_lang'] ) && '' !== Multilingual::post_language( $post->ID ) ) {
+				Multilingual::remember( Multilingual::post_language( $post->ID ) );
+			}
+			$saved_choice = (string) get_user_meta( get_current_user_id(), Multilingual::USER_META, true );
+			$lang         = Multilingual::current();
+			if ( Multilingual::ALL === $saved_choice ) {
+				$note = sprintf(
+					/* translators: %s: language name */
+					__( 'The form edits one language at a time, so it shows %s, your site\'s main language.', 'site-owner-seo' ),
+					Multilingual::languages()[ $lang ] ?? $lang
+				);
+			}
+			if ( $post && Multilingual::post_language( $post->ID ) !== $lang ) {
+				$other = Multilingual::translation( $post->ID, $lang );
+				if ( $other && current_user_can( 'edit_post', $other ) ) {
+					$post = get_post( $other );
+				} else {
+					$missing = $post;
+					$post    = null;
+				}
+			}
+		}
+
 		$errors = array();
 		$values = null;
 		$state  = get_transient( self::state_key() );
@@ -481,6 +512,15 @@ final class FormPage {
 				</div>
 			</header>
 			<?php Compatibility::render_notice(); ?>
+			<?php
+			if ( $multi ) {
+				$keep = $post ? $post->ID : ( $missing ? $missing->ID : 0 );
+				Multilingual::render_selector( Menu::FORM_SLUG, $lang, false, $keep ? array( 'post_id' => $keep ) : array() );
+				if ( '' !== $note ) {
+					echo '<p class="sos-muted">' . esc_html( $note ) . '</p>';
+				}
+			}
+			?>
 			<?php $this->render_notice( $message, $post ); ?>
 			<?php if ( $post && '' !== $fix && '' === $message ) : ?>
 				<div class="sos-fixing" role="status">
@@ -490,10 +530,12 @@ final class FormPage {
 			<?php endif; ?>
 
 			<div class="sos-cols">
-				<?php $this->render_finder( $post ? $post->ID : 0 ); ?>
+				<?php $this->render_finder( $post ? $post->ID : 0, $multi ? $lang : '' ); ?>
 				<div class="sos-main">
 					<?php if ( $post ) : ?>
 						<?php $this->render_form( $post, $values, $errors ); ?>
+					<?php elseif ( $missing ) : ?>
+						<?php $this->render_missing( $missing, $lang ); ?>
 					<?php else : ?>
 						<div class="sos-panel"><p><?php esc_html_e( 'Select a page on the left to start.', 'site-owner-seo' ); ?></p></div>
 					<?php endif; ?>
@@ -545,8 +587,18 @@ final class FormPage {
 	 * @param int $selected Selected page ID, or 0.
 	 * @return void
 	 */
-	private function render_finder( int $selected ): void {
+	private function render_finder( int $selected, string $lang = '' ): void {
 		$choices = self::choices();
+		if ( '' !== $lang ) {
+			$choices = array_values(
+				array_filter(
+					$choices,
+					static function ( $choice ) use ( $lang ) {
+						return Multilingual::post_language( $choice->ID ) === $lang;
+					}
+				)
+			);
+		}
 		$status  = DashboardPage::page_status();
 		$words   = array(
 			'critical' => __( 'Critical problem', 'site-owner-seo' ),
@@ -559,6 +611,9 @@ final class FormPage {
 			data-many="<?php /* translators: %s: number of pages */ echo esc_attr__( 'Showing %s pages', 'site-owner-seo' ); ?>"
 			data-none="<?php echo esc_attr__( 'No page matches your search.', 'site-owner-seo' ); ?>">
 			<h2 id="sos-find-h"><?php esc_html_e( 'Find a page', 'site-owner-seo' ); ?></h2>
+			<?php if ( '' !== $lang ) : ?>
+				<p class="sos-muted"><?php echo esc_html( sprintf( /* translators: %s: language name */ __( 'Showing pages in %s only', 'site-owner-seo' ), Multilingual::languages()[ $lang ] ?? $lang ) ); ?></p>
+			<?php endif; ?>
 			<label for="sos-find-q" class="screen-reader-text"><?php esc_html_e( 'Find a page', 'site-owner-seo' ); ?></label>
 			<input type="search" id="sos-find-q" class="sos-input" placeholder="<?php esc_attr_e( 'Search by title or address', 'site-owner-seo' ); ?>" aria-describedby="sos-find-count" />
 			<p class="sos-muted" id="sos-find-count" aria-live="polite"></p>
@@ -697,8 +752,13 @@ final class FormPage {
 
 				<div class="sos-confirm" id="sos-confirm" role="alertdialog" aria-modal="true" aria-labelledby="sos-confirm-h" aria-describedby="sos-confirm-d" hidden>
 					<h3 id="sos-confirm-h"><?php esc_html_e( 'Check before saving', 'site-owner-seo' ); ?></h3>
-					<p id="sos-confirm-d"><?php esc_html_e( 'You are changing the address of a live page. People who saved the old link may see an error page.', 'site-owner-seo' ); ?></p>
-					<p><?php esc_html_e( 'Old:', 'site-owner-seo' ); ?> <bdi dir="ltr" id="sos-confirm-old"></bdi><br /><?php esc_html_e( 'New:', 'site-owner-seo' ); ?> <bdi dir="ltr" id="sos-confirm-new"></bdi></p>
+					<div id="sos-confirm-d">
+						<div id="sos-confirm-slug" hidden>
+							<p><?php esc_html_e( 'You are changing the address of a live page. People who saved the old link may see an error page.', 'site-owner-seo' ); ?></p>
+							<p><?php esc_html_e( 'Old:', 'site-owner-seo' ); ?> <bdi dir="ltr" id="sos-confirm-old"></bdi><br /><?php esc_html_e( 'New:', 'site-owner-seo' ); ?> <bdi dir="ltr" id="sos-confirm-new"></bdi></p>
+						</div>
+						<p id="sos-confirm-canon" hidden></p>
+					</div>
 					<p>
 						<button type="button" class="button button-primary sos-btn-primary" id="sos-confirm-yes"><?php esc_html_e( 'Yes, save these changes', 'site-owner-seo' ); ?></button>
 						<button type="button" class="button sos-btn-secondary" id="sos-confirm-no"><?php esc_html_e( 'Go back and edit', 'site-owner-seo' ); ?></button>
@@ -840,6 +900,61 @@ final class FormPage {
 	}
 
 	/**
+	 * Start of the web address of every language, so a canonical that points to another language can be spotted.
+	 *
+	 * @return array<string,string>
+	 */
+	private static function language_bases(): array {
+		$bases = array();
+		if ( Multilingual::active() ) {
+			foreach ( array_keys( Multilingual::languages() ) as $code ) {
+				$bases[ (string) $code ] = Multilingual::home_url( (string) $code );
+			}
+		}
+		return $bases;
+	}
+
+	/**
+	 * Shown when the chosen language has no version of the page yet (ML-02). Nothing is created here.
+	 *
+	 * @param \WP_Post $page The page in its own language.
+	 * @param string   $lang Chosen language code.
+	 * @return void
+	 */
+	private function render_missing( \WP_Post $page, string $lang ): void {
+		$name   = Multilingual::languages()[ $lang ] ?? $lang;
+		$plugin = Multilingual::plugin_name();
+		$label  = '' !== trim( $page->post_title ) ? $page->post_title : __( '(no title)', 'site-owner-seo' );
+		echo '<div class="sos-panel sos-missing">';
+		/* translators: %s: language name */
+		echo '<h2 class="sos-form-title">' . esc_html( sprintf( __( 'No %s version yet', 'site-owner-seo' ), $name ) ) . '</h2>';
+		echo '<p>' . esc_html(
+			sprintf(
+				/* translators: 1: page title, 2: language name */
+				__( 'The page "%1$s" has no version in %2$s, so there are no search settings to edit in this language. Create the translation first, then come back here.', 'site-owner-seo' ),
+				$label,
+				$name
+			)
+		) . '</p>';
+		$edit = get_edit_post_link( $page, 'raw' );
+		if ( $edit ) {
+			printf(
+				'<p><a class="button sos-btn-secondary" href="%1$s">%2$s</a></p>',
+				esc_url( $edit ),
+				esc_html(
+					sprintf(
+						/* translators: 1: language name, 2: translation plugin name */
+						__( 'Add a version in %1$s with %2$s', 'site-owner-seo' ),
+						$name,
+						$plugin
+					)
+				)
+			);
+		}
+		echo '</div>';
+	}
+
+	/**
 	 * Prints the Google-style preview. The script fills it and keeps it in step with the fields.
 	 *
 	 * @param \WP_Post $post The page.
@@ -851,6 +966,9 @@ final class FormPage {
 			'data-site'           => get_bloginfo( 'name' ),
 			'data-url'            => (string) get_permalink( $post ),
 			'data-slug'           => $post->post_name,
+			'data-lang'           => Multilingual::post_language( $post->ID ),
+			'data-lang-bases'     => wp_json_encode( self::language_bases() ),
+			'data-lang-names'     => wp_json_encode( Multilingual::languages() ),
 			'data-live'           => in_array( $post->post_status, array( 'publish', 'private' ), true ) ? '1' : '0',
 			'data-fallback-title' => $title,
 			'data-no-description' => __( 'No description yet. Google will choose the text itself.', 'site-owner-seo' ),
@@ -865,7 +983,10 @@ final class FormPage {
 			'data-long'           => __( 'may be cut off in Google', 'site-owner-seo' ),
 		);
 		?>
-		<div class="sos-preview" id="sos-preview"
+		<?php
+		$page_lang = Multilingual::post_language( $post->ID );
+		?>
+		<div class="sos-preview" id="sos-preview"<?php echo '' !== $page_lang ? ' lang="' . esc_attr( $page_lang ) . '" dir="' . ( Multilingual::is_rtl( $page_lang ) ? 'rtl' : 'ltr' ) . '"' : ''; ?>
 		<?php
 		foreach ( $attrs as $name => $value ) {
 			printf( ' %1$s="%2$s"', esc_attr( $name ), esc_attr( $value ) );
@@ -920,6 +1041,9 @@ final class FormPage {
 			<?php endif; ?>
 			<?php if ( 'title' === $key || 'description' === $key ) : ?>
 				<p class="sos-help sos-empty-note" id="<?php echo esc_attr( $name ); ?>-empty" hidden><?php esc_html_e( 'Empty, so your site uses the grey text shown in the box.', 'site-owner-seo' ); ?></p>
+			<?php endif; ?>
+			<?php if ( 'canonical' === $key ) : ?>
+				<p class="sos-warn-line" id="sos_canonical-warn" hidden data-text="<?php /* translators: 1: language of the address, 2: language of this page */ echo esc_attr__( 'This address belongs to the %1$s version of this page. Google may send people searching in %2$s there instead.', 'site-owner-seo' ); ?>"></p>
 			<?php endif; ?>
 			<?php if ( 'slug' === $key ) : ?>
 				<p class="sos-help sos-fulladdr"><?php esc_html_e( 'Full address:', 'site-owner-seo' ); ?> <bdi dir="ltr" id="sos-fulladdr"></bdi></p>

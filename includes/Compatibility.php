@@ -63,6 +63,19 @@ final class Compatibility {
 	 * @return void
 	 */
 	public static function render_notice(): void {
+		$unsupported = Multilingual::unsupported();
+		if ( '' !== $unsupported ) {
+			printf(
+				'<div class="notice notice-warning"><p>%s</p></div>',
+				esc_html(
+					sprintf(
+						/* translators: %s: name of the translation plugin */
+						__( '%s is active, but Site Owner SEO works with Polylang and WPML only. Your site is treated as single-language: saving affects only the page you are editing, and you manage each translation yourself.', 'site-owner-seo' ),
+						$unsupported
+					)
+				)
+			);
+		}
 		$others = self::active_plugins();
 		if ( ! $others || self::output_enabled() ) {
 			return;

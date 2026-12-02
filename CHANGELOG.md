@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.3.0 (2026-11-30)
+- New: multilingual support for Polylang and WPML. A language chooser on the dashboard (with "All languages") and the form; the form edits the page of the chosen language, lists only that language's pages and shows "No <language> version yet" with a link when a translation is missing; the dashboard scores one language at a time, labels each page with its language when all are shown, and counts duplicate titles only inside one language; a warning and a confirmation appear before a canonical address points to another language; an unsupported translation plugin (TranslatePress, Weglot) gets a notice and the site is treated as single-language. No hreflang tags are printed.
 - New: a "Check this page again" link next to a page that could not be read, which reads only that page and returns to the dashboard.
 - Changed: suggested values now read the paragraphs of the page (and, for page-builder pages, the page as a visitor sees it) and skip menus, footers and scripts.
 - Fixed: the SEO Management page script was not loading, so "Reset to default", "Restore previous value", the page search and the unsaved-changes warning did nothing. Scripts now also change their version when the file changes, so a browser never keeps an old copy.

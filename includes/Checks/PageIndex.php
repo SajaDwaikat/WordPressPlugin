@@ -9,6 +9,7 @@ declare( strict_types=1 );
 
 namespace SiteOwnerSEO\Checks;
 
+use SiteOwnerSEO\Multilingual;
 use SiteOwnerSEO\PostTypes;
 
 defined( 'ABSPATH' ) || exit;
@@ -36,6 +37,26 @@ final class PageIndex {
 	private static ?array $modified = null;
 
 	/**
+	 * Language the checks are limited to, or an empty string for all languages.
+	 *
+	 * @var string
+	 */
+	private static string $scope = '';
+
+	/**
+	 * Limits every check to one language (ML-09). An empty string means all languages.
+	 *
+	 * @param string $lang Language code or an empty string.
+	 * @return void
+	 */
+	public static function scope( string $lang ): void {
+		if ( $lang !== self::$scope ) {
+			self::$scope = $lang;
+			self::$ids   = null;
+		}
+	}
+
+	/**
 	 * IDs of all published pages and posts, sorted by title.
 	 *
 	 * @return int[]
@@ -56,6 +77,16 @@ final class PageIndex {
 					)
 				)
 			);
+			if ( '' !== self::$scope && Multilingual::active() ) {
+				self::$ids = array_values(
+					array_filter(
+						self::$ids,
+						static function ( $id ) {
+							return Multilingual::post_language( $id ) === self::$scope;
+						}
+					)
+				);
+			}
 		}
 		return self::$ids;
 	}
