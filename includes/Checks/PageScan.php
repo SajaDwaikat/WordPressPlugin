@@ -76,6 +76,42 @@ final class PageScan {
 	}
 
 	/**
+	 * Name of the last good result kept for a page, used when a fresh read fails.
+	 *
+	 * @param int $id Page ID.
+	 * @return string
+	 */
+	private static function last_key( int $id ): string {
+		return 'sos_scanlast_' . $id;
+	}
+
+	/**
+	 * What identifies the state of a page: it changes when the page is edited, the website address changes or the
+	 * permalink structure changes. A fresh check requested by the owner does not change it.
+	 *
+	 * @param int $id Page ID.
+	 * @return string
+	 */
+	private static function signature( int $id ): string {
+		return md5( self::FORMAT . self::stamp( $id ) . home_url() . (string) get_option( 'permalink_structure' ) );
+	}
+
+	/**
+	 * The last good result of a page that has not changed since it was read. A busy server may fail to answer, but the
+	 * page itself is the same, so its earlier answer is still true.
+	 *
+	 * @param int $id Page ID.
+	 * @return array{h1:int,images:int,alt_missing:int,noindex:bool,alt_srcs:string[]}|null
+	 */
+	private static function last_known( int $id ): ?array {
+		$kept = get_transient( self::last_key( $id ) );
+		if ( ! is_array( $kept ) || ( $kept['sig'] ?? '' ) !== self::signature( $id ) ) {
+			return null;
+		}
+		return self::shape( $kept['answer'] ?? null );
+	}
+
+	/**
 	 * Turns a saved result into the shape the checks use, or null when it is not complete.
 	 *
 	 * @param mixed $kept Value read from the saved result.
@@ -155,6 +191,14 @@ final class PageScan {
 			'alt_srcs'    => $images['missing'] > 0 ? ImageAltCheck::missing_sources( $html ) : array(),
 		);
 		set_transient( self::cache_key( $id ), $answer, self::CACHE_SECONDS );
+		set_transient(
+			self::last_key( $id ),
+			array(
+				'sig'    => self::signature( $id ),
+				'answer' => $answer,
+			),
+			30 * DAY_IN_SECONDS
+		);
 		delete_transient( self::fail_key( $id ) );
 
 		return array(
@@ -168,7 +212,7 @@ final class PageScan {
 	 *
 	 * @param int $fetch_limit Most pages to open on the website in this call. 0 reads none, so the dashboard
 	 *                         can open at once and the pages are read in the background.
-	 * @return array{total:int,checked:int,pending:int,pages:array<int,array{h1:int,images:int,alt_missing:int,noindex:bool,alt_srcs:string[]}>,unread:array<int,string>}
+	 * @return array{total:int,checked:int,pending:int,pages:array<int,array{h1:int,images:int,alt_missing:int,noindex:bool,alt_srcs:string[]}>,unread:array<int,string>,stale:int[]}
 	 *         Total pages, pages that could be read, pages still waiting to be read, the answers per readable page,
 	 *         and the reason for every page that could not be read.
 	 */
@@ -191,6 +235,8 @@ final class PageScan {
 		$pending = 0;
 		$fetches = 0;
 
+		$stale = array();
+
 		foreach ( $ids as $id ) {
 			$id   = (int) $id;
 			$kept = self::cached( $id );
@@ -199,22 +245,39 @@ final class PageScan {
 				continue;
 			}
 
-			$failed = get_transient( self::fail_key( $id ) );
+			$earlier = self::last_known( $id ); // The page has not changed, so this is still true if a fresh read fails.
+			$failed  = get_transient( self::fail_key( $id ) );
+
 			if ( is_string( $failed ) ) {
-				$unread[ $id ] = $failed; // Tried a moment ago; wait before trying again.
+				if ( null !== $earlier ) {
+					$pages[ $id ] = $earlier;
+					$stale[]      = $id;
+				} else {
+					$unread[ $id ] = $failed; // Tried a moment ago; wait before trying again.
+				}
 				continue;
 			}
 
 			if ( $fetches >= $fetch_limit ) {
-				$unread[ $id ] = 'later';
 				++$pending;
+				if ( null !== $earlier ) {
+					$pages[ $id ] = $earlier;
+					$stale[]      = $id;
+				} else {
+					$unread[ $id ] = 'later';
+				}
 				continue;
 			}
 			++$fetches;
 
 			$read = self::read_one( $id );
 			if ( null === $read['answer'] ) {
-				$unread[ $id ] = $read['reason'];
+				if ( null !== $earlier ) {
+					$pages[ $id ] = $earlier;
+					$stale[]      = $id;
+				} else {
+					$unread[ $id ] = $read['reason'];
+				}
 				continue;
 			}
 			$pages[ $id ] = $read['answer'];
@@ -226,6 +289,7 @@ final class PageScan {
 			'pending' => $pending,
 			'pages'   => $pages,
 			'unread'  => $unread,
+			'stale'   => $stale,
 		);
 	}
 }
