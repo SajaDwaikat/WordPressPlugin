@@ -35,6 +35,27 @@ final class PageSpeed {
 	}
 
 	/**
+	 * Whether Google can open this address at all. A website on the owner's own computer (.local, .test,
+	 * localhost, a private network address) can only be opened from that computer.
+	 *
+	 * @param string $url Address to check.
+	 * @return bool
+	 */
+	public static function is_public( string $url ): bool {
+		$host = strtolower( (string) wp_parse_url( $url, PHP_URL_HOST ) );
+		if ( '' === $host || false === strpos( $host, '.' ) ) {
+			return false; // For example "localhost" or a bare computer name.
+		}
+		if ( 1 === preg_match( '/\.(local|localhost|test|example|invalid|internal|lan|home|corp)$/', $host ) ) {
+			return false;
+		}
+		if ( filter_var( $host, FILTER_VALIDATE_IP ) ) {
+			return false !== filter_var( $host, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE );
+		}
+		return true;
+	}
+
+	/**
 	 * Only these two ways of measuring exist.
 	 *
 	 * @param string $strategy Value to check.
@@ -72,6 +93,29 @@ final class PageSpeed {
 			return null;
 		}
 		return max( 0, min( 100, (int) round( 100 * (float) $raw ) ) );
+	}
+
+	/**
+	 * Tells apart why Google refused: a key it does not accept, a page it cannot open, or a limit.
+	 *
+	 * @param mixed $json Decoded error answer.
+	 * @return string key, unreachable, quota, or empty when unknown.
+	 */
+	public static function error_reason( $json ): string {
+		if ( ! is_array( $json ) ) {
+			return '';
+		}
+		$text = strtolower( wp_json_encode( $json['error'] ?? array() ) );
+		if ( false !== strpos( $text, 'api key' ) || false !== strpos( $text, 'api_key' ) ) {
+			return 'key';
+		}
+		if ( false !== strpos( $text, 'failed_document_request' ) || false !== strpos( $text, 'dns_failure' ) || false !== strpos( $text, 'unable to resolve' ) ) {
+			return 'unreachable';
+		}
+		if ( false !== strpos( $text, 'quota' ) || false !== strpos( $text, 'rate' ) ) {
+			return 'quota';
+		}
+		return '';
 	}
 
 	/**
@@ -114,6 +158,13 @@ final class PageSpeed {
 			}
 		}
 
+		if ( ! self::is_public( self::url() ) ) {
+			return array(
+				'score' => null,
+				'error' => 'local',
+			);
+		}
+
 		$args = array(
 			'url'      => self::url(),
 			'strategy' => $strategy,
@@ -146,9 +197,14 @@ final class PageSpeed {
 			);
 		}
 		if ( 400 === $code || 403 === $code ) {
+			$body   = (string) wp_remote_retrieve_body( $response );
+			$reason = self::error_reason( json_decode( $body, true ) );
+			if ( '' === $reason ) {
+				$reason = '' !== $key ? 'key' : 'network';
+			}
 			return array(
 				'score' => null,
-				'error' => '' !== $key ? 'key' : 'quota',
+				'error' => $reason,
 			);
 		}
 		$score = 200 === $code ? self::parse( json_decode( (string) wp_remote_retrieve_body( $response ), true ) ) : null;

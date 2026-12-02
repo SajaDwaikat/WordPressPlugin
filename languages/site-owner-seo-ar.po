@@ -742,61 +742,78 @@ msgstr ""
 
 #: includes/Admin/DashboardPage.php:1008
 msgid ""
+"Google can’t open this website because it runs on your own computer. Page "
+"speed works once the website is online. Your other results are still up to "
+"date."
+msgstr ""
+"لا يستطيع Google فتح هذا الموقع لأنه يعمل على جهازك الشخصي. تعمل سرعة الصفحة"
+" عندما يصبح الموقع على الإنترنت. نتائجك الأخرى ما زالت محدّثة."
+
+#: includes/Admin/DashboardPage.php:1009
+msgid ""
+"Google could not open your home page. Check that the website is online and "
+"open to the public, then try again. Your other results are still up to date."
+msgstr ""
+"تعذّر على Google فتح صفحتك الرئيسية. تأكد أن الموقع على الإنترنت ومتاح "
+"للجميع ثم حاول مرة أخرى. نتائجك الأخرى ما زالت محدّثة."
+
+#: includes/Admin/DashboardPage.php:1010
+msgid ""
 "Google did not accept your PageSpeed key. Check it in Settings. Your other "
 "results are still up to date."
 msgstr ""
 "لم يقبل Google مفتاح PageSpeed الذي أدخلته. تحقق منه في الإعدادات. نتائجك "
 "الأخرى ما زالت محدّثة."
 
-#: includes/Admin/DashboardPage.php:1010
+#: includes/Admin/DashboardPage.php:1012
 msgid "Retry"
 msgstr "أعِد المحاولة"
 
-#: includes/Admin/DashboardPage.php:1026
+#: includes/Admin/DashboardPage.php:1028
 msgid "Titles"
 msgstr "العناوين"
 
-#: includes/Admin/DashboardPage.php:1026
+#: includes/Admin/DashboardPage.php:1028
 msgid "The headline people see in search results."
 msgstr "العنوان الذي يراه الناس في نتائج البحث."
 
-#: includes/Admin/DashboardPage.php:1027
+#: includes/Admin/DashboardPage.php:1029
 msgid "Descriptions"
 msgstr "الأوصاف"
 
-#: includes/Admin/DashboardPage.php:1027
+#: includes/Admin/DashboardPage.php:1029
 msgid "The short text under your link in search results."
 msgstr "النص القصير تحت رابطك في نتائج البحث."
 
-#: includes/Admin/DashboardPage.php:1028
+#: includes/Admin/DashboardPage.php:1030
 msgid "Canonicals"
 msgstr "الروابط الأساسية (Canonical)"
 
-#: includes/Admin/DashboardPage.php:1028
+#: includes/Admin/DashboardPage.php:1030
 msgid "Tells Google which address is the main one for a page."
 msgstr "تخبر Google بالعنوان الرئيسي للصفحة."
 
-#: includes/Admin/DashboardPage.php:1029
+#: includes/Admin/DashboardPage.php:1031
 msgid "Page content"
 msgstr "محتوى الصفحة"
 
-#: includes/Admin/DashboardPage.php:1029
+#: includes/Admin/DashboardPage.php:1031
 msgid "Headings, images and whether search engines may show the page."
 msgstr "العناوين والصور وهل يُسمح لمحركات البحث بعرض الصفحة."
 
-#: includes/Admin/DashboardPage.php:1044
+#: includes/Admin/DashboardPage.php:1046
 msgid "Recommendations"
 msgstr "التوصيات"
 
-#: includes/Admin/DashboardPage.php:1046
+#: includes/Admin/DashboardPage.php:1048
 msgid "No recommendations right now."
 msgstr "لا توجد توصيات الآن."
 
-#: includes/Admin/DashboardPage.php:1063
+#: includes/Admin/DashboardPage.php:1065
 msgid "Nothing to fix here."
 msgstr "لا شيء لإصلاحه هنا."
 
-#: includes/Admin/DashboardPage.php:1066
+#: includes/Admin/DashboardPage.php:1068
 msgid "Show pages"
 msgstr "اعرض الصفحات"
 

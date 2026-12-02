@@ -1005,6 +1005,8 @@ final class DashboardPage {
 					<div class="sos-alert-body">
 						<p data-reason="network"><?php esc_html_e( 'We couldn’t reach Google PageSpeed. Your other results are still up to date.', 'site-owner-seo' ); ?></p>
 						<p data-reason="quota" hidden><?php esc_html_e( 'Google PageSpeed is busy or has reached its free limit. Add your own free key in Settings to avoid this. Your other results are still up to date.', 'site-owner-seo' ); ?></p>
+						<p data-reason="local" hidden><?php esc_html_e( 'Google can’t open this website because it runs on your own computer. Page speed works once the website is online. Your other results are still up to date.', 'site-owner-seo' ); ?></p>
+						<p data-reason="unreachable" hidden><?php esc_html_e( 'Google could not open your home page. Check that the website is online and open to the public, then try again. Your other results are still up to date.', 'site-owner-seo' ); ?></p>
 						<p data-reason="key" hidden><?php esc_html_e( 'Google did not accept your PageSpeed key. Check it in Settings. Your other results are still up to date.', 'site-owner-seo' ); ?></p>
 					</div>
 					<button type="button" class="button sos-btn-secondary sos-speed-retry"><?php esc_html_e( 'Retry', 'site-owner-seo' ); ?></button>

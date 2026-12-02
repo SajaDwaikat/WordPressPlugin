@@ -6,6 +6,8 @@
 
 define( 'ABSPATH', __DIR__ . '/' );
 define( 'DAY_IN_SECONDS', 86400 );
+function wp_parse_url( $u, $c = -1 ) { return parse_url( $u, $c ); }
+function wp_json_encode( $v ) { return json_encode( $v ); }
 require __DIR__ . '/../includes/Settings.php';
 require __DIR__ . '/../includes/Checks/PageSpeed.php';
 
@@ -35,6 +37,20 @@ check( 'band 49 critical', 'critical' === PageSpeed::band( 49 ) );
 
 check( 'strategy desktop', 'desktop' === PageSpeed::strategy( 'desktop' ) );
 check( 'strategy default', 'mobile' === PageSpeed::strategy( 'anything' ) );
+
+// Addresses Google cannot open.
+check( 'local .local', false === PageSpeed::is_public( 'http://sajaseo-migration.local/' ) );
+check( 'localhost', false === PageSpeed::is_public( 'http://localhost:8080/' ) );
+check( 'private ip', false === PageSpeed::is_public( 'http://192.168.1.5/' ) );
+check( '.test', false === PageSpeed::is_public( 'https://shop.test/' ) );
+check( 'public site', true === PageSpeed::is_public( 'https://www.example.org/' ) );
+check( 'public ip', true === PageSpeed::is_public( 'http://8.8.8.8/' ) );
+
+// Why Google refused.
+check( 'reason key', 'key' === PageSpeed::error_reason( array( 'error' => array( 'message' => 'API key not valid. Please pass a valid API key.' ) ) ) );
+check( 'reason unreachable', 'unreachable' === PageSpeed::error_reason( array( 'error' => array( 'message' => 'Lighthouse returned error: FAILED_DOCUMENT_REQUEST.' ) ) ) );
+check( 'reason quota', 'quota' === PageSpeed::error_reason( array( 'error' => array( 'message' => 'Quota exceeded for quota metric' ) ) ) );
+check( 'reason unknown', '' === PageSpeed::error_reason( array( 'error' => array( 'message' => 'weird' ) ) ) );
 
 // Key handling.
 $cur = array( 'editors_can_use_form' => true, 'delete_on_uninstall' => false, 'psi_key' => 'OLDKEY1234' );
