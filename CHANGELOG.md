@@ -7,6 +7,7 @@
 - New: image alt text check (main content only; decorative images, tracking pixels, header and footer are skipped).
 - New: the score includes the H1 and alt text checks. Both read each page once and share the saved result.
 - Faster: the dashboard opens at once. Pages are read in the background, two at a time, with a progress bar, and the page reloads with the results when done. A page that fails is left alone for five minutes instead of being tried again on every visit.
+- Fixed: the form said the images of a page had not been checked even when the dashboard had checked them. The form now has a button that checks just that page.
 - Faster: the page list and the saved titles, descriptions and canonicals are loaded with a few database questions instead of three per page.
 - New: image descriptions can be written in the SEO Management form. They are saved on the media library image and, where the image is written in the page content, in the content too (the page editor keeps the description there). Images are found by file name, so a website address from before a move is no problem.
 - Improved: the alt text card links to that form.

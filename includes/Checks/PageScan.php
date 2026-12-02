@@ -43,15 +43,55 @@ final class PageScan {
 	private const FORMAT = 5;
 
 	/**
-	 * Name of the saved result for one page. It changes when the page is edited or a fresh check is asked for.
+	 * When a page was last changed (GMT). Both the dashboard and the form take it from here, so they always
+	 * agree on the name of a saved result.
 	 *
-	 * @param int    $id       Page ID.
-	 * @param string $epoch    Value of the fresh check option.
-	 * @param string $modified When the page was last changed (GMT).
+	 * @param int $id Page ID.
 	 * @return string
 	 */
-	private static function cache_key( int $id, string $epoch, string $modified ): string {
-		return 'sos_scan_' . $id . '_' . md5( self::FORMAT . $epoch . $modified . home_url() . (string) get_option( 'permalink_structure' ) );
+	private static function stamp( int $id ): string {
+		$all = PageIndex::modified();
+		return $all[ $id ] ?? (string) get_post_field( 'post_modified_gmt', $id );
+	}
+
+	/**
+	 * Name of the saved result for one page. It changes when the page is edited or a fresh check is asked for.
+	 *
+	 * @param int $id Page ID.
+	 * @return string
+	 */
+	private static function cache_key( int $id ): string {
+		$epoch = (string) get_option( self::EPOCH_OPTION, '0' );
+		return 'sos_scan_' . $id . '_' . md5( self::FORMAT . $epoch . self::stamp( $id ) . home_url() . (string) get_option( 'permalink_structure' ) );
+	}
+
+	/**
+	 * Name of the note kept for a page that could not be read.
+	 *
+	 * @param int $id Page ID.
+	 * @return string
+	 */
+	private static function fail_key( int $id ): string {
+		return 'sos_scanfail_' . $id . '_' . md5( (string) get_option( self::EPOCH_OPTION, '0' ) . self::stamp( $id ) );
+	}
+
+	/**
+	 * Turns a saved result into the shape the checks use, or null when it is not complete.
+	 *
+	 * @param mixed $kept Value read from the saved result.
+	 * @return array{h1:int,images:int,alt_missing:int,noindex:bool,alt_srcs:string[]}|null
+	 */
+	private static function shape( $kept ): ?array {
+		if ( ! is_array( $kept ) || ! isset( $kept['h1'], $kept['images'], $kept['alt_missing'], $kept['noindex'], $kept['alt_srcs'] ) || ! is_array( $kept['alt_srcs'] ) ) {
+			return null;
+		}
+		return array(
+			'h1'          => (int) $kept['h1'],
+			'images'      => (int) $kept['images'],
+			'alt_missing' => (int) $kept['alt_missing'],
+			'noindex'     => ! empty( $kept['noindex'] ),
+			'alt_srcs'    => array_map( 'strval', $kept['alt_srcs'] ),
+		);
 	}
 
 	/**
@@ -61,11 +101,7 @@ final class PageScan {
 	 * @return array{h1:int,images:int,alt_missing:int,noindex:bool,alt_srcs:string[]}|null
 	 */
 	public static function cached( int $id ): ?array {
-		$kept = get_transient( self::cache_key( $id, (string) get_option( self::EPOCH_OPTION, '0' ), (string) get_post_field( 'post_modified_gmt', $id ) ) );
-		if ( ! is_array( $kept ) || ! isset( $kept['alt_missing'], $kept['alt_srcs'] ) ) {
-			return null;
-		}
-		return $kept;
+		return self::shape( get_transient( self::cache_key( $id ) ) );
 	}
 
 	/**
@@ -75,6 +111,56 @@ final class PageScan {
 	 */
 	public static function forget_all(): void {
 		update_option( self::EPOCH_OPTION, (string) microtime( true ), false );
+	}
+
+	/**
+	 * Opens one page on the website and keeps what the checks need. A page that cannot be read is remembered for a
+	 * few minutes so it is not tried again at once.
+	 *
+	 * @param int $id Page ID.
+	 * @return array{answer:?array,reason:string} The answer, or null with the reason the page could not be read.
+	 */
+	public static function read_one( int $id ): array {
+		$response = wp_remote_get(
+			(string) get_permalink( $id ),
+			array(
+				'timeout'     => 10,
+				'redirection' => 3,
+				'sslverify'   => apply_filters( 'https_local_ssl_verify', false ), // Same rule WordPress uses for requests to itself.
+				'user-agent'  => 'SiteOwnerSEO/' . SOS_VERSION,
+			)
+		);
+
+		$reason = '';
+		if ( is_wp_error( $response ) ) {
+			$reason = 0 === strpos( $response->get_error_message(), 'cURL error 28' ) ? 'timeout' : $response->get_error_message();
+		} elseif ( 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
+			$reason = 'HTTP ' . (int) wp_remote_retrieve_response_code( $response );
+		}
+		if ( '' !== $reason ) {
+			set_transient( self::fail_key( $id ), $reason, self::FAILURE_SECONDS );
+			return array(
+				'answer' => null,
+				'reason' => $reason,
+			);
+		}
+
+		$html   = (string) wp_remote_retrieve_body( $response );
+		$images = ImageAltCheck::analyse( $html );
+		$answer = array(
+			'h1'          => H1Check::count_h1( $html ),
+			'images'      => $images['images'],
+			'alt_missing' => $images['missing'],
+			'noindex'     => NoindexCheck::html_blocks( $html ) || NoindexCheck::header_blocks( wp_remote_retrieve_header( $response, 'x-robots-tag' ) ),
+			'alt_srcs'    => $images['missing'] > 0 ? ImageAltCheck::missing_sources( $html ) : array(),
+		);
+		set_transient( self::cache_key( $id ), $answer, self::CACHE_SECONDS );
+		delete_transient( self::fail_key( $id ) );
+
+		return array(
+			'answer' => $answer,
+			'reason' => '',
+		);
 	}
 
 	/**
@@ -100,32 +186,20 @@ final class PageScan {
 			)
 		);
 
-		$epoch    = (string) get_option( self::EPOCH_OPTION, '0' );
-		$modified = PageIndex::modified();
-		$pages    = array();
-		$unread   = array();
-		$pending  = 0;
-		$fetches  = 0;
+		$pages   = array();
+		$unread  = array();
+		$pending = 0;
+		$fetches = 0;
 
 		foreach ( $ids as $id ) {
-			$id    = (int) $id;
-			$stamp = $modified[ $id ] ?? '';
-			$key   = self::cache_key( $id, $epoch, $stamp );
-			$fail  = 'sos_scanfail_' . $id . '_' . md5( $epoch . $stamp );
-			$kept  = get_transient( $key );
-
-			if ( is_array( $kept ) && isset( $kept['h1'], $kept['images'], $kept['alt_missing'], $kept['noindex'] ) ) {
-				$pages[ $id ] = array(
-					'h1'          => (int) $kept['h1'],
-					'images'      => (int) $kept['images'],
-					'alt_missing' => (int) $kept['alt_missing'],
-					'noindex'     => ! empty( $kept['noindex'] ),
-					'alt_srcs'    => isset( $kept['alt_srcs'] ) && is_array( $kept['alt_srcs'] ) ? array_map( 'strval', $kept['alt_srcs'] ) : array(),
-				);
+			$id   = (int) $id;
+			$kept = self::cached( $id );
+			if ( null !== $kept ) {
+				$pages[ $id ] = $kept;
 				continue;
 			}
 
-			$failed = get_transient( $fail );
+			$failed = get_transient( self::fail_key( $id ) );
 			if ( is_string( $failed ) ) {
 				$unread[ $id ] = $failed; // Tried a moment ago; wait before trying again.
 				continue;
@@ -138,38 +212,12 @@ final class PageScan {
 			}
 			++$fetches;
 
-			$response = wp_remote_get(
-				(string) get_permalink( $id ),
-				array(
-					'timeout'     => 10,
-					'redirection' => 3,
-					'sslverify'   => apply_filters( 'https_local_ssl_verify', false ), // Same rule WordPress uses for requests to itself.
-					'user-agent'  => 'SiteOwnerSEO/' . SOS_VERSION,
-				)
-			);
-			if ( is_wp_error( $response ) ) {
-				$unread[ $id ] = 0 === strpos( $response->get_error_message(), 'cURL error 28' ) ? 'timeout' : $response->get_error_message();
-				set_transient( $fail, $unread[ $id ], self::FAILURE_SECONDS );
+			$read = self::read_one( $id );
+			if ( null === $read['answer'] ) {
+				$unread[ $id ] = $read['reason'];
 				continue;
 			}
-			$code = (int) wp_remote_retrieve_response_code( $response );
-			if ( 200 !== $code ) {
-				$unread[ $id ] = 'HTTP ' . $code;
-				set_transient( $fail, $unread[ $id ], self::FAILURE_SECONDS );
-				continue;
-			}
-
-			$html   = (string) wp_remote_retrieve_body( $response );
-			$images = ImageAltCheck::analyse( $html );
-			$answer = array(
-				'h1'          => H1Check::count_h1( $html ),
-				'images'      => $images['images'],
-				'alt_missing' => $images['missing'],
-				'noindex'     => NoindexCheck::html_blocks( $html ) || NoindexCheck::header_blocks( wp_remote_retrieve_header( $response, 'x-robots-tag' ) ),
-				'alt_srcs'    => $images['missing'] > 0 ? ImageAltCheck::missing_sources( $html ) : array(),
-			);
-			set_transient( $key, $answer, self::CACHE_SECONDS );
-			$pages[ $id ] = $answer;
+			$pages[ $id ] = $read['answer'];
 		}
 
 		return array(

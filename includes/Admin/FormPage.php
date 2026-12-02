@@ -28,6 +28,8 @@ final class FormPage {
 
 	private const ACTION = 'sos_save_seo';
 
+	private const SCAN_ACTION = 'sos_scan_page';
+
 	/**
 	 * Longest image description that is saved.
 	 */
@@ -40,6 +42,7 @@ final class FormPage {
 	 */
 	public function register(): void {
 		add_action( 'admin_post_' . self::ACTION, array( $this, 'handle_save' ) );
+		add_action( 'admin_post_' . self::SCAN_ACTION, array( $this, 'handle_scan' ) );
 	}
 
 	/**
@@ -128,6 +131,41 @@ final class FormPage {
 	private static function posted( string $key ): string {
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing
 		return isset( $_POST[ $key ] ) ? sanitize_text_field( wp_unslash( (string) $_POST[ $key ] ) ) : '';
+	}
+
+	/**
+	 * Reads this one page on the website, so its images can be listed without going to the dashboard.
+	 *
+	 * @return void
+	 */
+	public function handle_scan(): void {
+		// Reading which page to check changes nothing by itself; the nonce below protects the action.
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$post_id = isset( $_GET['post_id'] ) ? absint( wp_unslash( (string) $_GET['post_id'] ) ) : 0;
+		check_admin_referer( self::SCAN_ACTION . '_' . $post_id );
+		self::require_form_access();
+
+		$post = $post_id ? get_post( $post_id ) : null;
+		if ( ! $post || ! in_array( $post->post_type, self::post_types(), true ) || ! current_user_can( 'edit_post', $post_id ) ) {
+			wp_die(
+				esc_html__( 'You are not allowed to edit this page.', 'site-owner-seo' ),
+				'',
+				array( 'response' => 403 )
+			);
+		}
+
+		$read = PageScan::read_one( $post_id );
+		wp_safe_redirect(
+			add_query_arg(
+				array(
+					'page'    => Menu::FORM_SLUG,
+					'post_id' => $post_id,
+					'sos_msg' => null === $read['answer'] ? 'scan_failed' : 'scanned',
+				),
+				admin_url( 'admin.php' )
+			)
+		);
+		exit;
 	}
 
 	/**
@@ -414,6 +452,8 @@ final class FormPage {
 			'saved'         => array( 'success', __( 'Saved. Your changes are stored for this page.', 'site-owner-seo' ) ),
 			'slug_adjusted' => array( 'warning', __( 'Saved, but another page already uses that address, so a different one was chosen. Check the page address below.', 'site-owner-seo' ) ),
 			'slug_failed'   => array( 'error', __( 'The title, description and canonical address were saved, but the page address could not be changed.', 'site-owner-seo' ) ),
+			'scanned'       => array( 'success', __( 'Checked. The images of this page are listed below.', 'site-owner-seo' ) ),
+			'scan_failed'   => array( 'warning', __( 'This page could not be read in time. Please try again in a few minutes.', 'site-owner-seo' ) ),
 			'error'         => array( 'error', __( 'Nothing was saved. Please fix the problems marked below.', 'site-owner-seo' ) ),
 		);
 		if ( ! isset( $notices[ $message ] ) ) {
@@ -562,7 +602,18 @@ final class FormPage {
 		echo '<h3>' . esc_html__( 'Image descriptions (alt text)', 'site-owner-seo' ) . '</h3>';
 
 		if ( null === PageScan::cached( $post->ID ) ) {
-			echo '<p class="description">' . esc_html__( 'The images on this page have not been checked yet. Open SEO Insights and press "Check again now", then come back here.', 'site-owner-seo' ) . '</p>';
+			$url = wp_nonce_url(
+				add_query_arg(
+					array(
+						'action'  => self::SCAN_ACTION,
+						'post_id' => $post->ID,
+					),
+					admin_url( 'admin-post.php' )
+				),
+				self::SCAN_ACTION . '_' . $post->ID
+			);
+			echo '<p class="description">' . esc_html__( 'The images on this page have not been checked yet.', 'site-owner-seo' ) . '</p>';
+			printf( '<p><a class="button" href="%1$s">%2$s</a></p>', esc_url( $url ), esc_html__( 'Check the images of this page', 'site-owner-seo' ) );
 			return;
 		}
 
