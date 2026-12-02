@@ -138,8 +138,8 @@ msgid "Edit title"
 msgstr "تعديل العنوان"
 
 #: includes/Admin/DashboardPage.php:315 includes/Admin/DashboardPage.php:519
-#: includes/Admin/DashboardPage.php:901 includes/Admin/DashboardPage.php:985
-#: includes/Admin/DashboardPage.php:998 includes/Admin/FormPage.php:510
+#: includes/Admin/DashboardPage.php:902 includes/Admin/DashboardPage.php:986
+#: includes/Admin/DashboardPage.php:999 includes/Admin/FormPage.php:510
 #: includes/Admin/FormPage.php:566 includes/Admin/FormPage.php:706
 msgid "(no title)"
 msgstr "(بدون عنوان)"
@@ -301,7 +301,7 @@ msgid ""
 msgstr ""
 "تمت قراءة %1$s من %2$s صفحة. الباقي تعذّرت قراءته أو ما زالت قراءته جارية."
 
-#: includes/Admin/DashboardPage.php:520 includes/Admin/DashboardPage.php:974
+#: includes/Admin/DashboardPage.php:520 includes/Admin/DashboardPage.php:975
 msgid "Waiting to be read"
 msgstr "بانتظار القراءة"
 
@@ -379,7 +379,7 @@ msgstr "لم يتم الفحص بعد."
 msgid "Last checked %s ago."
 msgstr "آخر فحص قبل %s."
 
-#: includes/Admin/DashboardPage.php:632 includes/Admin/DashboardPage.php:919
+#: includes/Admin/DashboardPage.php:632 includes/Admin/DashboardPage.php:920
 msgid "Critical"
 msgstr "حرج"
 
@@ -388,7 +388,7 @@ msgid "Warning"
 msgstr "تحذير"
 
 #: includes/Admin/DashboardPage.php:634 includes/Admin/DashboardPage.php:815
-#: includes/Admin/DashboardPage.php:1039 includes/Admin/FormPage.php:496
+#: includes/Admin/DashboardPage.php:1040 includes/Admin/FormPage.php:496
 msgid "Good"
 msgstr "جيد"
 
@@ -595,12 +595,12 @@ msgid ""
 "No published pages or posts were found, so there is nothing to score yet."
 msgstr "لم يتم العثور على صفحات أو مقالات منشورة، لذلك لا توجد نتيجة بعد."
 
-#: includes/Admin/DashboardPage.php:816 includes/Admin/DashboardPage.php:1040
+#: includes/Admin/DashboardPage.php:816 includes/Admin/DashboardPage.php:1041
 #: includes/Admin/FormPage.php:495
 msgid "Needs work"
 msgstr "يحتاج تحسين"
 
-#: includes/Admin/DashboardPage.php:817 includes/Admin/DashboardPage.php:1041
+#: includes/Admin/DashboardPage.php:817 includes/Admin/DashboardPage.php:1042
 msgid "Poor"
 msgstr "ضعيف"
 
@@ -624,7 +624,7 @@ msgstr "النتيجة العامة"
 msgid "All published pages"
 msgstr "كل الصفحات المنشورة"
 
-#: includes/Admin/DashboardPage.php:848 includes/Admin/DashboardPage.php:1065
+#: includes/Admin/DashboardPage.php:848 includes/Admin/DashboardPage.php:1066
 msgid "out of 100"
 msgstr "من 100"
 
@@ -634,6 +634,14 @@ msgstr "جيد 80-100 · يحتاج تحسين 50-79 · ضعيف 0-49"
 
 #: includes/Admin/DashboardPage.php:856
 msgid ""
+"These results come from this plugin reading your own pages. They do not show"
+" whether Google has found or indexed them."
+msgstr ""
+"هذه النتائج من قراءة الإضافة لصفحات موقعك نفسه. وهي لا تدل على أن Google "
+"وجدها أو فهرسها."
+
+#: includes/Admin/DashboardPage.php:857
+msgid ""
 "The score is the share of checks your pages pass: a good description, a good"
 " title, a sound canonical address, a single H1 heading, a description for "
 "every image, and being open to search engines, on every published page."
@@ -642,120 +650,120 @@ msgstr ""
 "Canonical سليم، وعنوان رئيسي H1 واحد، ووصف لكل صورة، وأن تكون الصفحة ظاهرة "
 "لمحركات البحث، على كل صفحة منشورة."
 
-#: includes/Admin/DashboardPage.php:864
+#: includes/Admin/DashboardPage.php:865
 msgid "Top 5 issues to fix first"
 msgstr "أهم 5 مشكلات لإصلاحها أولًا"
 
-#: includes/Admin/DashboardPage.php:867
+#: includes/Admin/DashboardPage.php:868
 msgid "Showing only: Critical"
 msgstr "المعروض فقط: الحرجة"
 
-#: includes/Admin/DashboardPage.php:867
+#: includes/Admin/DashboardPage.php:868
 msgid "Showing only: Warnings"
 msgstr "المعروض فقط: التحذيرات"
 
-#: includes/Admin/DashboardPage.php:868
+#: includes/Admin/DashboardPage.php:869
 msgid "Show all"
 msgstr "اعرض الكل"
 
-#: includes/Admin/DashboardPage.php:876
+#: includes/Admin/DashboardPage.php:877
 msgid "Nothing to fix right now"
 msgstr "لا شيء يحتاج إلى إصلاح الآن"
 
-#: includes/Admin/DashboardPage.php:878
+#: includes/Admin/DashboardPage.php:879
 #, php-format
 msgid "All %s checks passed. Look again after you publish or change pages."
 msgstr ""
 "نجحت جميع الفحوصات وعددها %s. افحص مرة أخرى بعد نشر الصفحات أو تعديلها."
 
-#: includes/Admin/DashboardPage.php:882
+#: includes/Admin/DashboardPage.php:883
 msgid "Nothing to show for this filter."
 msgstr "لا شيء لعرضه بهذا الفلتر."
 
-#: includes/Admin/DashboardPage.php:900
+#: includes/Admin/DashboardPage.php:901
 msgid "Start with:"
 msgstr "ابدأ بـ:"
 
-#: includes/Admin/DashboardPage.php:900
+#: includes/Admin/DashboardPage.php:901
 msgid "Page:"
 msgstr "الصفحة:"
 
-#: includes/Admin/DashboardPage.php:904
+#: includes/Admin/DashboardPage.php:905
 msgid "Why it matters:"
 msgstr "لماذا يهم:"
 
-#: includes/Admin/DashboardPage.php:907 includes/Admin/DashboardPage.php:988
+#: includes/Admin/DashboardPage.php:908 includes/Admin/DashboardPage.php:989
 msgid "Fix this"
 msgstr "أصلح هذا"
 
-#: includes/Admin/DashboardPage.php:915
+#: includes/Admin/DashboardPage.php:916
 msgid "Results by severity"
 msgstr "النتائج حسب الخطورة"
 
-#: includes/Admin/DashboardPage.php:920
+#: includes/Admin/DashboardPage.php:921
 msgid "Warnings"
 msgstr "تحذيرات"
 
-#: includes/Admin/DashboardPage.php:921
+#: includes/Admin/DashboardPage.php:922
 msgid "Passed"
 msgstr "ناجحة"
 
-#: includes/Admin/DashboardPage.php:931
+#: includes/Admin/DashboardPage.php:932
 #, php-format
 msgid "out of %s checks"
 msgstr "من أصل %s فحص"
 
-#: includes/Admin/DashboardPage.php:934
+#: includes/Admin/DashboardPage.php:935
 msgid "Showing these now"
 msgstr "معروضة الآن"
 
-#: includes/Admin/DashboardPage.php:934
+#: includes/Admin/DashboardPage.php:935
 msgid "Show only these"
 msgstr "اعرض هذه فقط"
 
-#: includes/Admin/DashboardPage.php:975
+#: includes/Admin/DashboardPage.php:976
 msgid "The page took too long to open"
 msgstr "استغرق فتح الصفحة وقتًا طويلًا"
 
-#: includes/Admin/DashboardPage.php:979
+#: includes/Admin/DashboardPage.php:980
 msgid "Pages that need attention"
 msgstr "الصفحات التي تحتاج إلى انتباه"
 
-#: includes/Admin/DashboardPage.php:1000
+#: includes/Admin/DashboardPage.php:1001
 msgid "Not checked"
 msgstr "لم تُفحص"
 
-#: includes/Admin/DashboardPage.php:1000
+#: includes/Admin/DashboardPage.php:1001
 #, php-format
 msgid "The page could not be read (%s)"
 msgstr "تعذّرت قراءة الصفحة (%s)"
 
-#: includes/Admin/DashboardPage.php:1029
+#: includes/Admin/DashboardPage.php:1030
 msgid "On phones"
 msgstr "على الهواتف"
 
-#: includes/Admin/DashboardPage.php:1030
+#: includes/Admin/DashboardPage.php:1031
 msgid "On computers"
 msgstr "على الحواسيب"
 
-#: includes/Admin/DashboardPage.php:1055 includes/Admin/SettingsPage.php:92
+#: includes/Admin/DashboardPage.php:1056 includes/Admin/SettingsPage.php:92
 msgid "Page speed"
 msgstr "سرعة الصفحة"
 
-#: includes/Admin/DashboardPage.php:1056
+#: includes/Admin/DashboardPage.php:1057
 msgid "How fast your home page opens, from Google PageSpeed:"
 msgstr "مدى سرعة فتح صفحتك الرئيسية، حسب Google PageSpeed:"
 
-#: includes/Admin/DashboardPage.php:1072
+#: includes/Admin/DashboardPage.php:1073
 msgid "Checking page speed…"
 msgstr "جارٍ فحص سرعة الصفحة…"
 
-#: includes/Admin/DashboardPage.php:1076
+#: includes/Admin/DashboardPage.php:1077
 msgid ""
 "We couldn’t reach Google PageSpeed. Your other results are still up to date."
 msgstr "تعذّر الوصول إلى Google PageSpeed. نتائجك الأخرى ما زالت محدّثة."
 
-#: includes/Admin/DashboardPage.php:1077
+#: includes/Admin/DashboardPage.php:1078
 msgid ""
 "Google PageSpeed is busy or has reached its free limit. Add your own free "
 "key in Settings to avoid this. Your other results are still up to date."
@@ -763,7 +771,7 @@ msgstr ""
 "Google PageSpeed مشغول أو وصل إلى حدّه المجاني. أضف مفتاحك المجاني في "
 "الإعدادات لتجنب ذلك. نتائجك الأخرى ما زالت محدّثة."
 
-#: includes/Admin/DashboardPage.php:1078
+#: includes/Admin/DashboardPage.php:1079
 msgid ""
 "Google can’t open this website because it runs on your own computer. Page "
 "speed works once the website is online. Your other results are still up to "
@@ -772,7 +780,7 @@ msgstr ""
 "لا يستطيع Google فتح هذا الموقع لأنه يعمل على جهازك الشخصي. تعمل سرعة الصفحة"
 " عندما يصبح الموقع على الإنترنت. نتائجك الأخرى ما زالت محدّثة."
 
-#: includes/Admin/DashboardPage.php:1079
+#: includes/Admin/DashboardPage.php:1080
 msgid ""
 "Google could not open your home page. Check that the website is online and "
 "open to the public, then try again. Your other results are still up to date."
@@ -780,7 +788,7 @@ msgstr ""
 "تعذّر على Google فتح صفحتك الرئيسية. تأكد أن الموقع على الإنترنت ومتاح "
 "للجميع ثم حاول مرة أخرى. نتائجك الأخرى ما زالت محدّثة."
 
-#: includes/Admin/DashboardPage.php:1080
+#: includes/Admin/DashboardPage.php:1081
 msgid ""
 "Google did not accept your PageSpeed key. Check it in Settings. Your other "
 "results are still up to date."
@@ -788,55 +796,55 @@ msgstr ""
 "لم يقبل Google مفتاح PageSpeed الذي أدخلته. تحقق منه في الإعدادات. نتائجك "
 "الأخرى ما زالت محدّثة."
 
-#: includes/Admin/DashboardPage.php:1082
+#: includes/Admin/DashboardPage.php:1083
 msgid "Retry"
 msgstr "أعِد المحاولة"
 
-#: includes/Admin/DashboardPage.php:1098
+#: includes/Admin/DashboardPage.php:1099
 msgid "Titles"
 msgstr "العناوين"
 
-#: includes/Admin/DashboardPage.php:1098
+#: includes/Admin/DashboardPage.php:1099
 msgid "The headline people see in search results."
 msgstr "العنوان الذي يراه الناس في نتائج البحث."
 
-#: includes/Admin/DashboardPage.php:1099
+#: includes/Admin/DashboardPage.php:1100
 msgid "Descriptions"
 msgstr "الأوصاف"
 
-#: includes/Admin/DashboardPage.php:1099
+#: includes/Admin/DashboardPage.php:1100
 msgid "The short text under your link in search results."
 msgstr "النص القصير تحت رابطك في نتائج البحث."
 
-#: includes/Admin/DashboardPage.php:1100
+#: includes/Admin/DashboardPage.php:1101
 msgid "Canonicals"
 msgstr "الروابط الأساسية (Canonical)"
 
-#: includes/Admin/DashboardPage.php:1100
+#: includes/Admin/DashboardPage.php:1101
 msgid "Tells Google which address is the main one for a page."
 msgstr "تخبر Google بالعنوان الرئيسي للصفحة."
 
-#: includes/Admin/DashboardPage.php:1101
+#: includes/Admin/DashboardPage.php:1102
 msgid "Page content"
 msgstr "محتوى الصفحة"
 
-#: includes/Admin/DashboardPage.php:1101
+#: includes/Admin/DashboardPage.php:1102
 msgid "Headings, images and whether search engines may show the page."
 msgstr "العناوين والصور وهل يُسمح لمحركات البحث بعرض الصفحة."
 
-#: includes/Admin/DashboardPage.php:1116
+#: includes/Admin/DashboardPage.php:1117
 msgid "Recommendations"
 msgstr "التوصيات"
 
-#: includes/Admin/DashboardPage.php:1118
+#: includes/Admin/DashboardPage.php:1119
 msgid "No recommendations right now."
 msgstr "لا توجد توصيات الآن."
 
-#: includes/Admin/DashboardPage.php:1135
+#: includes/Admin/DashboardPage.php:1136
 msgid "Nothing to fix here."
 msgstr "لا شيء لإصلاحه هنا."
 
-#: includes/Admin/DashboardPage.php:1138
+#: includes/Admin/DashboardPage.php:1139
 msgid "Show pages"
 msgstr "اعرض الصفحات"
 
