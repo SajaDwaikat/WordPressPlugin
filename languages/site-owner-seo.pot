@@ -132,8 +132,8 @@ msgid "Edit title"
 msgstr ""
 
 #: includes/Admin/DashboardPage.php:315 includes/Admin/DashboardPage.php:519
-#: includes/Admin/DashboardPage.php:902 includes/Admin/DashboardPage.php:986
-#: includes/Admin/DashboardPage.php:999 includes/Admin/FormPage.php:510
+#: includes/Admin/DashboardPage.php:901 includes/Admin/DashboardPage.php:985
+#: includes/Admin/DashboardPage.php:998 includes/Admin/FormPage.php:510
 #: includes/Admin/FormPage.php:566 includes/Admin/FormPage.php:706
 msgid "(no title)"
 msgstr ""
@@ -280,7 +280,7 @@ msgid ""
 "read."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:520 includes/Admin/DashboardPage.php:975
+#: includes/Admin/DashboardPage.php:520 includes/Admin/DashboardPage.php:974
 msgid "Waiting to be read"
 msgstr ""
 
@@ -358,7 +358,7 @@ msgstr ""
 msgid "Last checked %s ago."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:632 includes/Admin/DashboardPage.php:920
+#: includes/Admin/DashboardPage.php:632 includes/Admin/DashboardPage.php:919
 msgid "Critical"
 msgstr ""
 
@@ -367,7 +367,7 @@ msgid "Warning"
 msgstr ""
 
 #: includes/Admin/DashboardPage.php:634 includes/Admin/DashboardPage.php:815
-#: includes/Admin/DashboardPage.php:1040 includes/Admin/FormPage.php:496
+#: includes/Admin/DashboardPage.php:1039 includes/Admin/FormPage.php:496
 msgid "Good"
 msgstr ""
 
@@ -574,12 +574,12 @@ msgid ""
 "No published pages or posts were found, so there is nothing to score yet."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:816 includes/Admin/DashboardPage.php:1041
+#: includes/Admin/DashboardPage.php:816 includes/Admin/DashboardPage.php:1040
 #: includes/Admin/FormPage.php:495
 msgid "Needs work"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:817 includes/Admin/DashboardPage.php:1042
+#: includes/Admin/DashboardPage.php:817 includes/Admin/DashboardPage.php:1041
 msgid "Poor"
 msgstr ""
 
@@ -603,7 +603,7 @@ msgstr ""
 msgid "All published pages"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:848 includes/Admin/DashboardPage.php:1066
+#: includes/Admin/DashboardPage.php:848 includes/Admin/DashboardPage.php:1065
 msgid "out of 100"
 msgstr ""
 
@@ -613,203 +613,197 @@ msgstr ""
 
 #: includes/Admin/DashboardPage.php:856
 msgid ""
-"These results come from this plugin reading your own pages. They do not show"
-" whether Google has found or indexed them."
-msgstr ""
-
-#: includes/Admin/DashboardPage.php:857
-msgid ""
 "The score is the share of checks your pages pass: a good description, a good"
 " title, a sound canonical address, a single H1 heading, a description for "
 "every image, and being open to search engines, on every published page."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:865
+#: includes/Admin/DashboardPage.php:864
 msgid "Top 5 issues to fix first"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:868
+#: includes/Admin/DashboardPage.php:867
 msgid "Showing only: Critical"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:868
+#: includes/Admin/DashboardPage.php:867
 msgid "Showing only: Warnings"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:869
+#: includes/Admin/DashboardPage.php:868
 msgid "Show all"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:877
+#: includes/Admin/DashboardPage.php:876
 msgid "Nothing to fix right now"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:879
+#: includes/Admin/DashboardPage.php:878
 #, php-format
 msgid "All %s checks passed. Look again after you publish or change pages."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:883
+#: includes/Admin/DashboardPage.php:882
 msgid "Nothing to show for this filter."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:901
+#: includes/Admin/DashboardPage.php:900
 msgid "Start with:"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:901
+#: includes/Admin/DashboardPage.php:900
 msgid "Page:"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:905
+#: includes/Admin/DashboardPage.php:904
 msgid "Why it matters:"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:908 includes/Admin/DashboardPage.php:989
+#: includes/Admin/DashboardPage.php:907 includes/Admin/DashboardPage.php:988
 msgid "Fix this"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:916
+#: includes/Admin/DashboardPage.php:915
 msgid "Results by severity"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:921
+#: includes/Admin/DashboardPage.php:920
 msgid "Warnings"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:922
+#: includes/Admin/DashboardPage.php:921
 msgid "Passed"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:932
+#: includes/Admin/DashboardPage.php:931
 #, php-format
 msgid "out of %s checks"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:935
+#: includes/Admin/DashboardPage.php:934
 msgid "Showing these now"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:935
+#: includes/Admin/DashboardPage.php:934
 msgid "Show only these"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:976
+#: includes/Admin/DashboardPage.php:975
 msgid "The page took too long to open"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:980
+#: includes/Admin/DashboardPage.php:979
 msgid "Pages that need attention"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:1001
+#: includes/Admin/DashboardPage.php:1000
 msgid "Not checked"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:1001
+#: includes/Admin/DashboardPage.php:1000
 #, php-format
 msgid "The page could not be read (%s)"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:1030
+#: includes/Admin/DashboardPage.php:1029
 msgid "On phones"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:1031
+#: includes/Admin/DashboardPage.php:1030
 msgid "On computers"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:1056 includes/Admin/SettingsPage.php:92
+#: includes/Admin/DashboardPage.php:1055 includes/Admin/SettingsPage.php:92
 msgid "Page speed"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:1057
+#: includes/Admin/DashboardPage.php:1056
 msgid "How fast your home page opens, from Google PageSpeed:"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:1073
+#: includes/Admin/DashboardPage.php:1072
 msgid "Checking page speed…"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:1077
+#: includes/Admin/DashboardPage.php:1076
 msgid ""
 "We couldn’t reach Google PageSpeed. Your other results are still up to date."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:1078
+#: includes/Admin/DashboardPage.php:1077
 msgid ""
 "Google PageSpeed is busy or has reached its free limit. Add your own free "
 "key in Settings to avoid this. Your other results are still up to date."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:1079
+#: includes/Admin/DashboardPage.php:1078
 msgid ""
 "Google can’t open this website because it runs on your own computer. Page "
 "speed works once the website is online. Your other results are still up to "
 "date."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:1080
+#: includes/Admin/DashboardPage.php:1079
 msgid ""
 "Google could not open your home page. Check that the website is online and "
 "open to the public, then try again. Your other results are still up to date."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:1081
+#: includes/Admin/DashboardPage.php:1080
 msgid ""
 "Google did not accept your PageSpeed key. Check it in Settings. Your other "
 "results are still up to date."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:1083
+#: includes/Admin/DashboardPage.php:1082
 msgid "Retry"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:1099
+#: includes/Admin/DashboardPage.php:1098
 msgid "Titles"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:1099
+#: includes/Admin/DashboardPage.php:1098
 msgid "The headline people see in search results."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:1100
+#: includes/Admin/DashboardPage.php:1099
 msgid "Descriptions"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:1100
+#: includes/Admin/DashboardPage.php:1099
 msgid "The short text under your link in search results."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:1101
+#: includes/Admin/DashboardPage.php:1100
 msgid "Canonicals"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:1101
+#: includes/Admin/DashboardPage.php:1100
 msgid "Tells Google which address is the main one for a page."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:1102
+#: includes/Admin/DashboardPage.php:1101
 msgid "Page content"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:1102
+#: includes/Admin/DashboardPage.php:1101
 msgid "Headings, images and whether search engines may show the page."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:1117
+#: includes/Admin/DashboardPage.php:1116
 msgid "Recommendations"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:1119
+#: includes/Admin/DashboardPage.php:1118
 msgid "No recommendations right now."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:1136
+#: includes/Admin/DashboardPage.php:1135
 msgid "Nothing to fix here."
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:1139
+#: includes/Admin/DashboardPage.php:1138
 msgid "Show pages"
 msgstr ""
 

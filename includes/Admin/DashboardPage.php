@@ -853,7 +853,6 @@ final class DashboardPage {
 						<p class="sos-muted"><?php esc_html_e( 'Good 80-100 · Needs work 50-79 · Poor 0-49', 'site-owner-seo' ); ?></p>
 					</div>
 				</div>
-				<p class="sos-muted sos-source-note"><?php esc_html_e( 'These results come from this plugin reading your own pages. They do not show whether Google has found or indexed them.', 'site-owner-seo' ); ?></p>
 				<p class="sos-muted"><?php esc_html_e( 'The score is the share of checks your pages pass: a good description, a good title, a sound canonical address, a single H1 heading, a description for every image, and being open to search engines, on every published page.', 'site-owner-seo' ); ?></p>
 			</section>
 

@@ -1022,9 +1022,3 @@ html[dir="rtl"] .sos-chev {
 	gap: 6px 12px;
 }
 
-.sos-source-note {
-	padding: 8px 12px;
-	border-radius: 4px;
-	background: var(--sos-info);
-	color: var(--sos-text);
-}
