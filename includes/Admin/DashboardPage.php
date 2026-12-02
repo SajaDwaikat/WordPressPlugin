@@ -78,7 +78,7 @@ final class DashboardPage {
 				return;
 			}
 			$this->render_scan_progress( $scan );
-			$this->render_score( $summary, (int) $scan['total'], $only );
+			$this->render_score( $summary, (int) $scan['total'], $only, (array) $scan['unread'] );
 			?>
 
 			<h2 class="sos-section-title"><?php esc_html_e( 'Details for each check', 'site-owner-seo' ); ?></h2>
@@ -800,9 +800,10 @@ final class DashboardPage {
 	 * @param array $summary Result of Score::compute().
 	 * @param int   $total   Published pages.
 	 * @param string $only   Show only 'critical' or 'warning' problems, or '' for all.
+	 * @param array<int,string> $unread Pages that could not be read yet, with the reason.
 	 * @return void
 	 */
-	private function render_score( array $summary, int $total, string $only = '' ): void {
+	private function render_score( array $summary, int $total, string $only = '', array $unread = array() ): void {
 		if ( null === $summary['score'] ) {
 			echo '<div class="sos-panel"><p>' . esc_html__( 'No published pages or posts were found, so there is nothing to score yet.', 'site-owner-seo' ) . '</p></div>';
 			return;
@@ -925,6 +926,10 @@ final class DashboardPage {
 					<div class="sos-sev-card<?php echo $on ? ' is-on' : ''; ?>">
 						<div class="sos-sev-label sos-sev-label--<?php echo esc_attr( $kind ); ?>"><?php echo self::icon( $kind, 20 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed markup. ?><span><?php echo esc_html( $card[0] ); ?></span></div>
 						<strong class="sos-sev-num"><?php echo esc_html( number_format_i18n( $card[1] ) ); ?></strong>
+						<?php if ( 'good' === $kind ) : ?>
+							<?php /* translators: %s: number of checks that were run */ ?>
+							<p class="sos-muted"><?php echo esc_html( sprintf( __( 'out of %s checks', 'site-owner-seo' ), number_format_i18n( (int) $summary['tests'] ) ) ); ?></p>
+						<?php endif; ?>
 						<?php if ( 'good' !== $kind ) : ?>
 							<a class="button sos-btn-secondary" aria-pressed="<?php echo $on ? 'true' : 'false'; ?>" href="<?php echo esc_url( $on ? $base : add_query_arg( 'sos_sev', $kind, $base ) ); ?>"><?php echo esc_html( $on ? __( 'Showing these now', 'site-owner-seo' ) : __( 'Show only these', 'site-owner-seo' ) ); ?><span class="screen-reader-text">: <?php echo esc_html( $card[0] ); ?></span></a>
 						<?php endif; ?>
@@ -933,7 +938,72 @@ final class DashboardPage {
 			</div>
 		</section>
 
+		<?php $this->render_problem_pages( $summary['all'], $texts, $unread ); ?>
 		<?php $this->render_recommendations( $summary['all'], $texts ); ?>
+		<?php
+	}
+
+	/**
+	 * Lists every page that has a problem, with each problem named, and every page that could not be read yet.
+	 *
+	 * @param array<int,array{key:string,count:int,post_ids:int[]}> $all    Every problem.
+	 * @param array                                                  $texts  Wording per problem.
+	 * @param array<int,string>                                      $unread Page ID => why the page could not be read.
+	 * @return void
+	 */
+	private function render_problem_pages( array $all, array $texts, array $unread ): void {
+		$pages = array();
+		foreach ( $all as $issue ) {
+			foreach ( $issue['post_ids'] as $id ) {
+				$pages[ (int) $id ][] = (string) $issue['key'];
+			}
+		}
+		if ( ! $pages && ! $unread ) {
+			return;
+		}
+		// Pages with a critical problem first, then by title.
+		uasort(
+			$pages,
+			static function ( array $a, array $b ): int {
+				$ca = count( array_filter( $a, static fn( string $k ): bool => 'critical' === Priority::severity( $k ) ) );
+				$cb = count( array_filter( $b, static fn( string $k ): bool => 'critical' === Priority::severity( $k ) ) );
+				return $cb <=> $ca;
+			}
+		);
+		$reasons = array(
+			'later'   => __( 'Waiting to be read', 'site-owner-seo' ),
+			'timeout' => __( 'The page took too long to open', 'site-owner-seo' ),
+		);
+		?>
+		<section class="sos-panel" aria-labelledby="sos-pages-h">
+			<h2 id="sos-pages-h"><?php esc_html_e( 'Pages that need attention', 'site-owner-seo' ); ?></h2>
+			<ul class="sos-page-list">
+				<?php foreach ( $pages as $id => $keys ) : ?>
+					<?php $title = (string) get_the_title( $id ); ?>
+					<li>
+						<div class="sos-page-main">
+							<strong dir="auto"><?php echo esc_html( '' !== $title ? $title : __( '(no title)', 'site-owner-seo' ) ); ?></strong>
+							<ul class="sos-page-issues">
+								<?php foreach ( $keys as $key ) : ?>
+									<li><?php echo self::pill( Priority::severity( $key ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped inside. ?> <span><?php echo esc_html( $texts[ $key ]['one'] ?? $key ); ?></span> <a href="<?php echo esc_url( self::fix_url( $key, $id ) ); ?>"><?php esc_html_e( 'Fix this', 'site-owner-seo' ); ?><span class="screen-reader-text">: <?php echo esc_html( $texts[ $key ]['one'] ?? $key ); ?></span></a></li>
+								<?php endforeach; ?>
+							</ul>
+						</div>
+					</li>
+				<?php endforeach; ?>
+				<?php foreach ( $unread as $id => $reason ) : ?>
+					<?php $title = (string) get_the_title( (int) $id ); ?>
+					<li>
+						<div class="sos-page-main">
+							<strong dir="auto"><?php echo esc_html( '' !== $title ? $title : __( '(no title)', 'site-owner-seo' ) ); ?></strong>
+							<ul class="sos-page-issues">
+								<li><span class="sos-pill sos-pill--warning"><?php echo self::icon( 'warning' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed markup. ?><?php esc_html_e( 'Not checked', 'site-owner-seo' ); ?></span> <span><?php echo esc_html( $reasons[ $reason ] ?? sprintf( /* translators: %s: technical reason, for example HTTP 404 */ __( 'The page could not be read (%s)', 'site-owner-seo' ), $reason ) ); ?></span></li>
+							</ul>
+						</div>
+					</li>
+				<?php endforeach; ?>
+			</ul>
+		</section>
 		<?php
 	}
 
