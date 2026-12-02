@@ -15,6 +15,7 @@ use SiteOwnerSEO\Checks\MetaDescriptionCheck;
 use SiteOwnerSEO\Checks\PageScan;
 use SiteOwnerSEO\Checks\TitleCheck;
 use SiteOwnerSEO\Compatibility;
+use SiteOwnerSEO\Defaults;
 use SiteOwnerSEO\PostTypes;
 use SiteOwnerSEO\SeoFields;
 
@@ -29,6 +30,13 @@ final class FormPage {
 	private const ACTION = 'sos_save_seo';
 
 	private const SCAN_ACTION = 'sos_scan_page';
+
+	/**
+	 * Suggested values for the page being shown (title, description, canonical).
+	 *
+	 * @var array<string,string>
+	 */
+	private $defaults = array();
 
 	/**
 	 * Longest image description that is saved.
@@ -578,6 +586,7 @@ final class FormPage {
 			);
 		}
 		$messages = self::error_messages();
+		$this->defaults = self::suggest( $post );
 		$is_live  = in_array( $post->post_status, array( 'publish', 'private' ), true );
 		wp_enqueue_script( 'sos-form-preview', SOS_URL . 'assets/js/form-preview.js', array(), SOS_VERSION, true );
 		?>
@@ -649,7 +658,7 @@ final class FormPage {
 					<button type="button" class="button sos-btn-secondary" id="sos-reset-all"><?php esc_html_e( 'Reset to default', 'site-owner-seo' ); ?></button>
 					<button type="button" class="button sos-btn-secondary" id="sos-restore-all"><?php esc_html_e( 'Restore previous value', 'site-owner-seo' ); ?></button>
 					<p class="sos-muted sos-tools-msg" id="sos-tools-msg" role="status" aria-live="polite"
-						data-reset="<?php echo esc_attr__( 'Fields cleared. Your site will use its default values after you save.', 'site-owner-seo' ); ?>"
+						data-reset="<?php echo esc_attr__( 'Suggested values filled in from this page. Check them, then save.', 'site-owner-seo' ); ?>"
 						data-restore="<?php echo esc_attr__( 'Previous values restored. Save to keep them.', 'site-owner-seo' ); ?>"></p>
 				</div>
 
@@ -670,6 +679,22 @@ final class FormPage {
 		</aside>
 		</div>
 		<?php
+	}
+
+	/**
+	 * Builds the suggested values for a page from its own words.
+	 *
+	 * @param \WP_Post $post The page.
+	 * @return array{title:string,description:string,canonical:string}
+	 */
+	private static function suggest( \WP_Post $post ): array {
+		$site = (string) get_bloginfo( 'name' );
+		$text = '' !== trim( $post->post_excerpt ) ? $post->post_excerpt : strip_shortcodes( $post->post_content );
+		return array(
+			'title'       => Defaults::title( (string) $post->post_title, $site ),
+			'description' => Defaults::description( (string) $text, (string) $post->post_title, $site, (string) get_bloginfo( 'description' ) ),
+			'canonical'   => 'publish' === $post->post_status ? (string) get_permalink( $post ) : '',
+		);
 	}
 
 	/**
@@ -809,9 +834,9 @@ final class FormPage {
 				<?php endif; ?>
 			</div>
 			<?php if ( 'textarea' === $type ) : ?>
-				<textarea id="<?php echo esc_attr( $name ); ?>" name="<?php echo esc_attr( $name ); ?>" rows="3" class="large-text sos-input" dir="<?php echo esc_attr( $dir ); ?>" data-initial="<?php echo esc_attr( $value ); ?>" aria-describedby="<?php echo esc_attr( $name ); ?>-help"><?php echo esc_textarea( $value ); ?></textarea>
+				<textarea id="<?php echo esc_attr( $name ); ?>" name="<?php echo esc_attr( $name ); ?>" rows="3" class="large-text sos-input" dir="<?php echo esc_attr( $dir ); ?>" data-initial="<?php echo esc_attr( $value ); ?>"<?php echo isset( $this->defaults[ $key ] ) ? ' data-default="' . esc_attr( $this->defaults[ $key ] ) . '"' : ''; ?> aria-describedby="<?php echo esc_attr( $name ); ?>-help"><?php echo esc_textarea( $value ); ?></textarea>
 			<?php else : ?>
-				<input type="text" id="<?php echo esc_attr( $name ); ?>" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $value ); ?>" class="large-text sos-input" dir="<?php echo esc_attr( $dir ); ?>" data-initial="<?php echo esc_attr( $value ); ?>" aria-describedby="<?php echo esc_attr( $name ); ?>-help" />
+				<input type="text" id="<?php echo esc_attr( $name ); ?>" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $value ); ?>" class="large-text sos-input" dir="<?php echo esc_attr( $dir ); ?>" data-initial="<?php echo esc_attr( $value ); ?>"<?php echo isset( $this->defaults[ $key ] ) ? ' data-default="' . esc_attr( $this->defaults[ $key ] ) . '"' : ''; ?> aria-describedby="<?php echo esc_attr( $name ); ?>-help" />
 			<?php endif; ?>
 			<p class="description sos-help" id="<?php echo esc_attr( $name ); ?>-help"><?php echo esc_html( $help ); ?></p>
 			<?php if ( 'title' === $key ) : ?>

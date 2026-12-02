@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.3.0 (2026-11-30)
+- Changed: "Reset to default" now fills in suggested values built from the page itself (title with the site name, a description taken from the page text, and the page address as the canonical address) instead of emptying the field.
 - Changed: SEO Management follows the new design: sticky search preview beside the fields, "You came here to fix" banner from the dashboard, full address under the page address, warnings for a long title or a live page address change, a confirmation step before changing a live address, "View page" after saving, and a bottom action bar.
 - New: H1 check on the dashboard, with a "Check again now" button and the reason for any page that could not be read.
 - New: Arabic translation and refreshed translation template.

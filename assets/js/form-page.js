@@ -40,7 +40,7 @@
 		}
 	}
 
-	// 2. Reset and restore.
+	// 2. Reset (fills the suggested value) and restore.
 	var form = document.querySelector( '.sos-form' );
 	if ( ! form ) {
 		return;
@@ -77,7 +77,7 @@
 		btn.addEventListener( 'click', function () {
 			var el = field( btn.getAttribute( 'data-target' ) );
 			if ( el ) {
-				setValue( el, '' );
+				setValue( el, el.getAttribute( 'data-default' ) || '' );
 			}
 		} );
 	} );
@@ -96,7 +96,7 @@
 		Array.prototype.forEach.call( form.querySelectorAll( selector ), function ( btn ) {
 			var el = field( btn.getAttribute( 'data-target' ) );
 			if ( el ) {
-				el.value = clear ? '' : ( el.getAttribute( 'data-initial' ) || '' );
+				el.value = clear ? ( el.getAttribute( 'data-default' ) || '' ) : ( el.getAttribute( 'data-initial' ) || '' );
 				el.dispatchEvent( new Event( 'input', { bubbles: true } ) );
 			}
 		} );

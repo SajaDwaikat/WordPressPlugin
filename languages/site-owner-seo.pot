@@ -8,7 +8,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: site-owner-seo\n"
 
-#: includes/Admin/DashboardPage.php:40 includes/Admin/FormPage.php:65
+#: includes/Admin/DashboardPage.php:40 includes/Admin/FormPage.php:73
 #: includes/Admin/SettingsPage.php:57
 msgid "You do not have permission to open this page."
 msgstr ""
@@ -42,7 +42,7 @@ msgstr ""
 msgid "Main heading (H1)"
 msgstr ""
 
-#: includes/Admin/DashboardPage.php:106 includes/Admin/FormPage.php:683
+#: includes/Admin/DashboardPage.php:106 includes/Admin/FormPage.php:708
 msgid "Image descriptions (alt text)"
 msgstr ""
 
@@ -133,8 +133,8 @@ msgstr ""
 
 #: includes/Admin/DashboardPage.php:315 includes/Admin/DashboardPage.php:519
 #: includes/Admin/DashboardPage.php:913 includes/Admin/DashboardPage.php:997
-#: includes/Admin/DashboardPage.php:1010 includes/Admin/FormPage.php:528
-#: includes/Admin/FormPage.php:587 includes/Admin/FormPage.php:748
+#: includes/Admin/DashboardPage.php:1010 includes/Admin/FormPage.php:536
+#: includes/Admin/FormPage.php:596 includes/Admin/FormPage.php:773
 msgid "(no title)"
 msgstr ""
 
@@ -367,7 +367,7 @@ msgid "Warning"
 msgstr ""
 
 #: includes/Admin/DashboardPage.php:634 includes/Admin/DashboardPage.php:827
-#: includes/Admin/DashboardPage.php:1051 includes/Admin/FormPage.php:514
+#: includes/Admin/DashboardPage.php:1051 includes/Admin/FormPage.php:522
 msgid "Good"
 msgstr ""
 
@@ -575,7 +575,7 @@ msgid ""
 msgstr ""
 
 #: includes/Admin/DashboardPage.php:828 includes/Admin/DashboardPage.php:1052
-#: includes/Admin/FormPage.php:513
+#: includes/Admin/FormPage.php:521
 msgid "Needs work"
 msgstr ""
 
@@ -807,318 +807,318 @@ msgstr ""
 msgid "Show pages"
 msgstr ""
 
-#: includes/Admin/FormPage.php:108
+#: includes/Admin/FormPage.php:116
 #, php-format
 msgid "The page title is too long. Please keep it under %d characters."
 msgstr ""
 
-#: includes/Admin/FormPage.php:112
+#: includes/Admin/FormPage.php:120
 #, php-format
 msgid "The description is too long. Please keep it under %d characters."
 msgstr ""
 
-#: includes/Admin/FormPage.php:115
+#: includes/Admin/FormPage.php:123
 msgid "The page address cannot be empty for a page that is live."
 msgstr ""
 
-#: includes/Admin/FormPage.php:116
+#: includes/Admin/FormPage.php:124
 msgid "The page address is too long."
 msgstr ""
 
-#: includes/Admin/FormPage.php:119
+#: includes/Admin/FormPage.php:127
 msgid ""
 "The canonical address must be a full web address that starts with http:// or"
 " https://."
 msgstr ""
 
-#: includes/Admin/FormPage.php:120
+#: includes/Admin/FormPage.php:128
 msgid "The canonical address is too long."
 msgstr ""
 
-#: includes/Admin/FormPage.php:151 includes/Admin/FormPage.php:188
+#: includes/Admin/FormPage.php:159 includes/Admin/FormPage.php:196
 msgid "You are not allowed to edit this page."
 msgstr ""
 
-#: includes/Admin/FormPage.php:439 includes/Admin/Menu.php:85
+#: includes/Admin/FormPage.php:447 includes/Admin/Menu.php:85
 #: includes/Admin/Menu.php:86
 msgid "SEO Management"
 msgstr ""
 
-#: includes/Admin/FormPage.php:440
+#: includes/Admin/FormPage.php:448
 msgid "Choose a page, then change how it looks in search results."
 msgstr ""
 
-#: includes/Admin/FormPage.php:447
+#: includes/Admin/FormPage.php:455
 msgid "You came here to fix:"
 msgstr ""
 
-#: includes/Admin/FormPage.php:448
+#: includes/Admin/FormPage.php:456
 msgid "Back to SEO Insights"
 msgstr ""
 
-#: includes/Admin/FormPage.php:458
+#: includes/Admin/FormPage.php:466
 msgid "Select a page on the left to start."
 msgstr ""
 
-#: includes/Admin/FormPage.php:474
+#: includes/Admin/FormPage.php:482
 msgid "Saved. Your changes are stored for this page."
 msgstr ""
 
-#: includes/Admin/FormPage.php:475
+#: includes/Admin/FormPage.php:483
 msgid ""
 "Saved, including the image descriptions. Check the page again to see the new"
 " score."
 msgstr ""
 
-#: includes/Admin/FormPage.php:476
+#: includes/Admin/FormPage.php:484
 msgid ""
 "Saved, but another page already uses that address, so a different one was "
 "chosen. Check the page address below."
 msgstr ""
 
-#: includes/Admin/FormPage.php:477
+#: includes/Admin/FormPage.php:485
 msgid ""
 "The title, description and canonical address were saved, but the page "
 "address could not be changed."
 msgstr ""
 
-#: includes/Admin/FormPage.php:478
+#: includes/Admin/FormPage.php:486
 msgid "Checked. The images of this page are listed below."
 msgstr ""
 
-#: includes/Admin/FormPage.php:479
+#: includes/Admin/FormPage.php:487
 msgid ""
 "This page could not be read in time. Please try again in a few minutes."
 msgstr ""
 
-#: includes/Admin/FormPage.php:480
+#: includes/Admin/FormPage.php:488
 msgid "Nothing was saved. Please fix the problems marked below."
 msgstr ""
 
-#: includes/Admin/FormPage.php:490
+#: includes/Admin/FormPage.php:498
 msgid "View page"
 msgstr ""
 
-#: includes/Admin/FormPage.php:491
+#: includes/Admin/FormPage.php:499
 msgid "(opens in a new tab)"
 msgstr ""
 
-#: includes/Admin/FormPage.php:512
+#: includes/Admin/FormPage.php:520
 msgid "Critical problem"
 msgstr ""
 
-#: includes/Admin/FormPage.php:518
+#: includes/Admin/FormPage.php:526
 msgid "Showing 1 page"
 msgstr ""
 
-#: includes/Admin/FormPage.php:519
+#: includes/Admin/FormPage.php:527
 #, php-format
 msgid "Showing %s pages"
 msgstr ""
 
-#: includes/Admin/FormPage.php:520
+#: includes/Admin/FormPage.php:528
 msgid "No page matches your search."
 msgstr ""
 
-#: includes/Admin/FormPage.php:521 includes/Admin/FormPage.php:522
+#: includes/Admin/FormPage.php:529 includes/Admin/FormPage.php:530
 msgid "Find a page"
 msgstr ""
 
-#: includes/Admin/FormPage.php:523
+#: includes/Admin/FormPage.php:531
 msgid "Search by title or address"
 msgstr ""
 
-#: includes/Admin/FormPage.php:525
+#: includes/Admin/FormPage.php:533
 msgid "Pages"
 msgstr ""
 
-#: includes/Admin/FormPage.php:552
+#: includes/Admin/FormPage.php:560
 msgid "Not published"
 msgstr ""
 
-#: includes/Admin/FormPage.php:587
+#: includes/Admin/FormPage.php:596
 msgid "SEO settings for"
 msgstr ""
 
-#: includes/Admin/FormPage.php:588
+#: includes/Admin/FormPage.php:597
 msgid "How this page appears in Google and other search engines."
 msgstr ""
 
-#: includes/Admin/FormPage.php:588
+#: includes/Admin/FormPage.php:597
 msgid "View this page"
 msgstr ""
 
-#: includes/Admin/FormPage.php:591
+#: includes/Admin/FormPage.php:600
 msgid "You have changes that are not saved yet."
 msgstr ""
 
-#: includes/Admin/FormPage.php:601
+#: includes/Admin/FormPage.php:610
 msgid "Page title"
 msgstr ""
 
-#: includes/Admin/FormPage.php:607
+#: includes/Admin/FormPage.php:616
 msgid ""
 "This is the title people see in Google. Leave empty to use the page's normal"
 " title."
 msgstr ""
 
-#: includes/Admin/FormPage.php:611
+#: includes/Admin/FormPage.php:620
 msgid "Meta description"
 msgstr ""
 
-#: includes/Admin/FormPage.php:617
+#: includes/Admin/FormPage.php:626
 msgid ""
 "A short summary shown under the title in Google. Leave empty to let Google "
 "choose."
 msgstr ""
 
-#: includes/Admin/FormPage.php:621
+#: includes/Admin/FormPage.php:630
 msgid "Page address (URL slug)"
 msgstr ""
 
-#: includes/Admin/FormPage.php:628
+#: includes/Admin/FormPage.php:637
 msgid ""
 "This page is live. If you change its address, visitors who use the old "
 "address are sent to the new one automatically."
 msgstr ""
 
-#: includes/Admin/FormPage.php:629
+#: includes/Admin/FormPage.php:638
 msgid ""
 "The last part of the page web address. Leave empty to let WordPress choose."
 msgstr ""
 
-#: includes/Admin/FormPage.php:633
+#: includes/Admin/FormPage.php:642
 msgid "Canonical address"
 msgstr ""
 
-#: includes/Admin/FormPage.php:639
+#: includes/Admin/FormPage.php:648
 msgid ""
 "The main web address for this page, starting with https://. Leave empty to "
 "use the page's own address."
 msgstr ""
 
-#: includes/Admin/FormPage.php:647
+#: includes/Admin/FormPage.php:656
 msgid "Saves the values for this page only."
 msgstr ""
 
-#: includes/Admin/FormPage.php:648 includes/Admin/SettingsPage.php:123
+#: includes/Admin/FormPage.php:657 includes/Admin/SettingsPage.php:123
 msgid "Save changes"
 msgstr ""
 
-#: includes/Admin/FormPage.php:649 includes/Admin/FormPage.php:833
+#: includes/Admin/FormPage.php:658 includes/Admin/FormPage.php:858
 msgid "Reset to default"
 msgstr ""
 
-#: includes/Admin/FormPage.php:650 includes/Admin/FormPage.php:831
+#: includes/Admin/FormPage.php:659 includes/Admin/FormPage.php:856
 msgid "Restore previous value"
 msgstr ""
 
-#: includes/Admin/FormPage.php:652
-msgid "Fields cleared. Your site will use its default values after you save."
+#: includes/Admin/FormPage.php:661
+msgid "Suggested values filled in from this page. Check them, then save."
 msgstr ""
 
-#: includes/Admin/FormPage.php:653
+#: includes/Admin/FormPage.php:662
 msgid "Previous values restored. Save to keep them."
 msgstr ""
 
-#: includes/Admin/FormPage.php:657
+#: includes/Admin/FormPage.php:666
 msgid "Check before saving"
 msgstr ""
 
-#: includes/Admin/FormPage.php:658
+#: includes/Admin/FormPage.php:667
 msgid ""
 "You are changing the address of a live page. People who saved the old link "
 "may see an error page."
 msgstr ""
 
-#: includes/Admin/FormPage.php:659
+#: includes/Admin/FormPage.php:668
 msgid "Old:"
 msgstr ""
 
-#: includes/Admin/FormPage.php:659
+#: includes/Admin/FormPage.php:668
 msgid "New:"
 msgstr ""
 
-#: includes/Admin/FormPage.php:661
+#: includes/Admin/FormPage.php:670
 msgid "Yes, save these changes"
 msgstr ""
 
-#: includes/Admin/FormPage.php:662
+#: includes/Admin/FormPage.php:671
 msgid "Go back and edit"
 msgstr ""
 
-#: includes/Admin/FormPage.php:696
+#: includes/Admin/FormPage.php:721
 msgid "The images on this page have not been checked yet."
 msgstr ""
 
-#: includes/Admin/FormPage.php:697
+#: includes/Admin/FormPage.php:722
 msgid "Check the images of this page"
 msgstr ""
 
-#: includes/Admin/FormPage.php:703
+#: includes/Admin/FormPage.php:728
 msgid "Every image in the main content of this page has a description."
 msgstr ""
 
-#: includes/Admin/FormPage.php:726
+#: includes/Admin/FormPage.php:751
 msgid ""
 "Describe what each image shows in a short sentence. If an image is only "
 "decoration, you can leave it empty."
 msgstr ""
 
-#: includes/Admin/FormPage.php:734
+#: includes/Admin/FormPage.php:759
 #, php-format
 msgid ""
 "These images are not in this page's content or in your media library, so "
 "they cannot be described here. They come from your theme or template: %s"
 msgstr ""
 
-#: includes/Admin/FormPage.php:755
+#: includes/Admin/FormPage.php:780
 msgid "No description yet. Google will choose the text itself."
 msgstr ""
 
-#: includes/Admin/FormPage.php:761
+#: includes/Admin/FormPage.php:786
 #, php-format
 msgid "%s characters"
 msgstr ""
 
-#: includes/Admin/FormPage.php:762
+#: includes/Admin/FormPage.php:787
 msgid "a little short"
 msgstr ""
 
-#: includes/Admin/FormPage.php:763
+#: includes/Admin/FormPage.php:788
 msgid "good length"
 msgstr ""
 
-#: includes/Admin/FormPage.php:764
+#: includes/Admin/FormPage.php:789
 msgid "may be cut off in Google"
 msgstr ""
 
-#: includes/Admin/FormPage.php:774
+#: includes/Admin/FormPage.php:799
 msgid "Search result preview"
 msgstr ""
 
-#: includes/Admin/FormPage.php:780
+#: includes/Admin/FormPage.php:805
 msgid ""
 "This is a guide that updates as you type. Google decides what it really "
 "shows."
 msgstr ""
 
-#: includes/Admin/FormPage.php:818
+#: includes/Admin/FormPage.php:843
 #, php-format
 msgid ""
 "This title is %s characters. Google usually shows about 60, so the end will "
 "be cut off."
 msgstr ""
 
-#: includes/Admin/FormPage.php:821
+#: includes/Admin/FormPage.php:846
 msgid "Empty, so your site uses the grey text shown in the box."
 msgstr ""
 
-#: includes/Admin/FormPage.php:824
+#: includes/Admin/FormPage.php:849
 msgid "Full address:"
 msgstr ""
 
-#: includes/Admin/FormPage.php:825
+#: includes/Admin/FormPage.php:850
 msgid ""
 "This page is already live. Changing its address can break links people have "
 "saved. You will be asked to confirm when you save."
