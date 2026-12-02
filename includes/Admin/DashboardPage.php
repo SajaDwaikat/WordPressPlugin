@@ -462,7 +462,7 @@ final class DashboardPage {
 				$title = get_the_title( $post_id );
 				printf(
 					'<li><span dir="auto">%1$s</span> <span class="description">%2$s</span></li>',
-					esc_html( '' !== $title ? $title : __( '(no title)', 'site-owner-seo' ) ),
+					esc_html( '' !== $title ? $title : __( '(no title)', 'site-owner-seo' ) ) . ( 'later' === $reason ? '' : ' <code dir="ltr">' . esc_html( (string) get_permalink( $post_id ) ) . '</code>' ),
 					esc_html( 'later' === $reason ? __( 'Waiting to be read', 'site-owner-seo' ) : ( 'timeout' === $reason ? __( 'The page took too long to answer. It will be tried again in a few minutes.', 'site-owner-seo' ) : $reason ) )
 				);
 			}
