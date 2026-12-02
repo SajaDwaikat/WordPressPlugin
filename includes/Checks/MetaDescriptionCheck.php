@@ -9,7 +9,6 @@ declare( strict_types=1 );
 
 namespace SiteOwnerSEO\Checks;
 
-use SiteOwnerSEO\PostTypes;
 use SiteOwnerSEO\SeoFields;
 
 defined( 'ABSPATH' ) || exit;
@@ -63,17 +62,8 @@ final class MetaDescriptionCheck {
 	 *                                                      (missing, too_short, too_long).
 	 */
 	public static function run(): array {
-		$ids = get_posts(
-			array(
-				'post_type'      => PostTypes::supported(),
-				'post_status'    => 'publish',
-				'fields'         => 'ids',
-				'posts_per_page' => -1,
-				'orderby'        => 'title',
-				'order'          => 'ASC',
-				'no_found_rows'  => true,
-			)
-		);
+		$ids   = PageIndex::ids();
+		$saved = PageIndex::meta( SeoFields::META_DESCRIPTION );
 
 		$problems = array(
 			'missing'   => array(),
@@ -82,8 +72,7 @@ final class MetaDescriptionCheck {
 		);
 
 		foreach ( $ids as $id ) {
-			$id   = (int) $id;
-			$kind = self::classify( (string) get_post_meta( $id, SeoFields::META_DESCRIPTION, true ) );
+			$kind = self::classify( $saved[ $id ] ?? '' );
 			if ( 'ok' !== $kind ) {
 				$problems[ $kind ][] = $id;
 			}

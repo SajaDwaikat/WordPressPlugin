@@ -37,6 +37,7 @@ final class Plugin {
 			( new Admin\Menu() )->register();
 			( new Admin\SettingsPage() )->register();
 			( new Admin\FormPage() )->register();
+			( new Admin\ScanAjax() )->register();
 			add_filter( 'plugin_action_links_' . plugin_basename( SOS_FILE ), array( self::class, 'action_links' ) );
 		} else {
 			// Decided on init, so a theme or plugin can still use the sos_output_enabled filter.

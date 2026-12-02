@@ -9,7 +9,6 @@ declare( strict_types=1 );
 
 namespace SiteOwnerSEO\Checks;
 
-use SiteOwnerSEO\PostTypes;
 use SiteOwnerSEO\SeoFields;
 
 defined( 'ABSPATH' ) || exit;
@@ -78,17 +77,8 @@ final class CanonicalCheck {
 	 *                                                                  insecure, other_page).
 	 */
 	public static function run(): array {
-		$ids = get_posts(
-			array(
-				'post_type'      => PostTypes::supported(),
-				'post_status'    => 'publish',
-				'fields'         => 'ids',
-				'posts_per_page' => -1,
-				'orderby'        => 'title',
-				'order'          => 'ASC',
-				'no_found_rows'  => true,
-			)
-		);
+		$ids   = PageIndex::ids();
+		$saved = PageIndex::meta( SeoFields::META_CANONICAL );
 
 		$problems = array(
 			'invalid'      => array(),
@@ -100,12 +90,9 @@ final class CanonicalCheck {
 		$home     = home_url();
 
 		foreach ( $ids as $id ) {
-			$id   = (int) $id;
-			$kind = self::classify(
-				(string) get_post_meta( $id, SeoFields::META_CANONICAL, true ),
-				(string) get_permalink( $id ),
-				$home
-			);
+			$canonical = $saved[ $id ] ?? '';
+			// The page's own address is only needed to judge a canonical that was set by hand.
+			$kind = self::classify( $canonical, '' === trim( $canonical ) ? '' : (string) get_permalink( $id ), $home );
 
 			if ( 'default' !== $kind ) {
 				++$custom;

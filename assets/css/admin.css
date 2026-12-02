@@ -190,3 +190,9 @@
 	display: block;
 	margin-block-end: 4px;
 }
+
+/* Progress while the pages are read in the background. */
+.sos-scan progress {
+	inline-size: 100%;
+	max-inline-size: 420px;
+}

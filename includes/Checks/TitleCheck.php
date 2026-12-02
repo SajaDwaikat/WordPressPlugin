@@ -9,7 +9,6 @@ declare( strict_types=1 );
 
 namespace SiteOwnerSEO\Checks;
 
-use SiteOwnerSEO\PostTypes;
 use SiteOwnerSEO\SeoFields;
 
 defined( 'ABSPATH' ) || exit;
@@ -66,17 +65,8 @@ final class TitleCheck {
 	 *                                                      (missing, too_short, too_long, duplicate).
 	 */
 	public static function run(): array {
-		$ids = get_posts(
-			array(
-				'post_type'      => PostTypes::supported(),
-				'post_status'    => 'publish',
-				'fields'         => 'ids',
-				'posts_per_page' => -1,
-				'orderby'        => 'title',
-				'order'          => 'ASC',
-				'no_found_rows'  => true,
-			)
-		);
+		$ids   = PageIndex::ids();
+		$saved = PageIndex::meta( SeoFields::META_TITLE );
 
 		$problems = array(
 			'missing'   => array(),
@@ -87,8 +77,7 @@ final class TitleCheck {
 		$seen     = array();
 
 		foreach ( $ids as $id ) {
-			$id    = (int) $id;
-			$title = (string) get_post_meta( $id, SeoFields::META_TITLE, true );
+			$title = $saved[ $id ] ?? '';
 			$kind  = self::classify( $title );
 
 			if ( 'ok' !== $kind ) {

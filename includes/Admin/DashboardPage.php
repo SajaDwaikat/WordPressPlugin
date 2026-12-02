@@ -54,6 +54,7 @@ final class DashboardPage {
 		<div class="wrap sos-wrap">
 			<h1><?php esc_html_e( 'SEO Insights', 'site-owner-seo' ); ?></h1>
 			<?php Compatibility::render_notice(); ?>
+			<?php $this->render_scan_progress( $scan ); ?>
 			<div class="sos-card">
 				<h2><?php esc_html_e( 'Your SEO score', 'site-owner-seo' ); ?></h2>
 				<?php $this->render_score( $summary ); ?>
@@ -88,6 +89,42 @@ final class DashboardPage {
 				<h2><?php esc_html_e( 'Visible to search engines', 'site-owner-seo' ); ?></h2>
 				<?php $this->render_noindex( $noindex ); ?>
 			</div>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Prints the progress box while pages are still being read in the background, and starts the script.
+	 *
+	 * @param array $scan Result of PageScan::run().
+	 * @return void
+	 */
+	private function render_scan_progress( array $scan ): void {
+		if ( $scan['pending'] < 1 ) {
+			return;
+		}
+
+		wp_enqueue_script( 'sos-scan-progress', SOS_URL . 'assets/js/scan-progress.js', array(), SOS_VERSION, true );
+		$attrs = array(
+			'data-url'     => admin_url( 'admin-ajax.php' ),
+			'data-action'  => ScanAjax::ACTION,
+			'data-nonce'   => wp_create_nonce( ScanAjax::ACTION ),
+			'data-total'   => (string) $scan['total'],
+			'data-pending' => (string) $scan['pending'],
+			/* translators: 1: pages read so far, 2: total published pages and posts */
+			'data-count'   => __( '%1$s of %2$s pages read', 'site-owner-seo' ),
+		);
+		?>
+		<div class="notice notice-info inline sos-scan" id="sos-scan"
+		<?php
+		foreach ( $attrs as $name => $value ) {
+			printf( ' %1$s="%2$s"', esc_attr( $name ), esc_attr( $value ) );
+		}
+		?>
+		>
+			<p><strong><?php esc_html_e( 'Reading your pages in the background. The results below update when it is done.', 'site-owner-seo' ); ?></strong> <span class="sos-scan-count"></span></p>
+			<p><progress max="<?php echo esc_attr( (string) $scan['total'] ); ?>" value="0"></progress></p>
+			<p class="sos-scan-error" hidden><?php esc_html_e( 'Could not finish reading the pages. Press "Check again now" to try again.', 'site-owner-seo' ); ?></p>
 		</div>
 		<?php
 	}
@@ -414,7 +451,7 @@ final class DashboardPage {
 			echo '<p class="description">' . esc_html(
 				sprintf(
 					/* translators: 1: pages read, 2: total published pages and posts */
-					__( 'Read %1$s of %2$s pages. The others could not be read, or will be read on your next visit.', 'site-owner-seo' ),
+					__( 'Read %1$s of %2$s pages. The others could not be read, or are still being read.', 'site-owner-seo' ),
 					number_format_i18n( $result['checked'] ),
 					number_format_i18n( $result['total'] )
 				)
@@ -426,7 +463,7 @@ final class DashboardPage {
 				printf(
 					'<li><span dir="auto">%1$s</span> <span class="description">%2$s</span></li>',
 					esc_html( '' !== $title ? $title : __( '(no title)', 'site-owner-seo' ) ),
-					esc_html( 'later' === $reason ? __( 'Will be read on your next visit', 'site-owner-seo' ) : ( 'timeout' === $reason ? __( 'The page took too long to answer. It will be tried again on your next visit.', 'site-owner-seo' ) : $reason ) )
+					esc_html( 'later' === $reason ? __( 'Waiting to be read', 'site-owner-seo' ) : ( 'timeout' === $reason ? __( 'The page took too long to answer. It will be tried again in a few minutes.', 'site-owner-seo' ) : $reason ) )
 				);
 			}
 			echo '</ul>';
