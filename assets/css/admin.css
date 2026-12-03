@@ -891,7 +891,39 @@ html[dir="rtl"] .sos-chev {
 .sos-welcome-body h2,
 .sos-welcome-body p {
 	margin: 0;
-	max-inline-size: 56ch;
+	max-inline-size: 60ch;
+}
+
+.sos-welcome-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.sos-welcome-list li {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	margin-block: 8px;
+}
+
+.sos-welcome-list .sos-icon {
+	flex: none;
+	margin-block-start: 2px;
+	color: #1a6b3a;
+}
+
+.sos-welcome-body .sos-welcome-note {
+	padding: 10px 14px;
+	border-radius: 4px;
+	background: #dce9ee;
+}
+
+.sos-welcome-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 16px;
 }
 
 /* Page speed card */
@@ -1185,3 +1217,354 @@ html[dir="rtl"] .sos-chev {
 	line-height: 18px;
 	font-weight: 600;
 }
+
+/* Number of problems beside a language name. */
+.sos-count {
+	display: inline-block;
+	min-inline-size: 22px;
+	margin-inline-start: 6px;
+	padding: 0 7px;
+	border-radius: 999px;
+	background: var(--sos-chip);
+	color: var(--sos-text);
+	font-size: 12px;
+	line-height: 20px;
+	font-weight: 600;
+	text-align: center;
+}
+
+.sos-seg-item.is-on .sos-count {
+	background: #fff;
+	color: var(--sos-brand);
+}
+
+/* Language list with search (a details element, so it also works without the script). */
+.sos-lang-dd {
+	position: relative;
+}
+
+.sos-lang-dd > summary {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-block-size: 44px;
+	padding: 6px 14px;
+	border: 1px solid #8a8577;
+	border-radius: 4px;
+	background: #fff;
+	font-weight: 600;
+	cursor: pointer;
+	list-style: none;
+}
+
+.sos-lang-dd > summary::-webkit-details-marker {
+	display: none;
+}
+
+.sos-lang-dd > summary::after {
+	content: "";
+	inline-size: 8px;
+	block-size: 8px;
+	border-inline-end: 2px solid currentColor;
+	border-block-end: 2px solid currentColor;
+	transform: rotate(45deg);
+	margin-inline-start: 4px;
+}
+
+.sos-lang-panel {
+	position: absolute;
+	inset-block-start: calc(100% + 4px);
+	inset-inline-start: 0;
+	z-index: 20;
+	inline-size: 320px;
+	max-inline-size: 90vw;
+	padding: 10px;
+	border: 1px solid #8a8577;
+	border-radius: 6px;
+	background: #fff;
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+.sos-lang-search {
+	inline-size: 100%;
+	min-block-size: 40px;
+	margin-block-end: 6px;
+}
+
+.sos-lang-total {
+	margin-block: 4px 6px;
+}
+
+.sos-lang-list {
+	max-block-size: 260px;
+	margin: 0;
+	padding: 0;
+	overflow-y: auto;
+	list-style: none;
+}
+
+.sos-lang-list li {
+	margin: 0;
+}
+
+.sos-lang-list a {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	min-block-size: 40px;
+	padding: 6px 10px;
+	border-radius: 4px;
+	color: var(--sos-text);
+	text-decoration: none;
+}
+
+.sos-lang-list a:hover,
+.sos-lang-list a:focus {
+	background: var(--sos-chip);
+}
+
+.sos-lang-list a.is-on {
+	background: #e6f0f3;
+	font-weight: 600;
+}
+
+.sos-lang-list a.is-on::after {
+	content: "\2713";
+	margin-inline-start: 6px;
+}
+
+/* Language coverage table (ML-10). */
+.sos-table-wrap {
+	overflow-x: auto;
+	border: 1px solid #dcd9d0;
+	border-radius: 6px;
+}
+
+.sos-cov {
+	inline-size: 100%;
+	min-inline-size: 640px;
+	border-collapse: collapse;
+}
+
+.sos-cov th,
+.sos-cov td {
+	padding: 12px 14px;
+	border-block-end: 1px solid #e7e4dc;
+	text-align: start;
+	vertical-align: top;
+}
+
+.sos-cov thead th {
+	background: #f1eee5;
+	font-weight: 600;
+}
+
+.sos-cov tbody tr:last-child th,
+.sos-cov tbody tr:last-child td {
+	border-block-end: 0;
+}
+
+.sos-cov-ok,
+.sos-cov-bad {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-weight: 600;
+}
+
+.sos-cov-ok {
+	color: #1a6b3a;
+}
+
+.sos-cov-bad {
+	color: #8a5a00;
+	text-decoration: underline;
+}
+
+.sos-cov-sub {
+	display: block;
+	margin-block-start: 4px;
+	font-size: 12px;
+}
+
+/* Bulk editor. */
+.sos-count[hidden],
+.sos-changed-tag[hidden],
+.sos-bulk-bar[hidden],
+.sos-bulk-apply[hidden] {
+	display: none;
+}
+
+.sos-bulk-filter {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: end;
+	gap: 12px 16px;
+	margin-block: 12px;
+}
+
+.sos-bulk-find {
+	flex: 1 1 280px;
+}
+
+.sos-bulk-show {
+	flex: 0 0 200px;
+}
+
+.sos-bulk-filter label {
+	display: block;
+	margin-block-end: 4px;
+	font-weight: 600;
+}
+
+.sos-bulk-filter input[type="search"],
+.sos-bulk-filter select {
+	inline-size: 100%;
+	max-inline-size: none;
+	min-block-size: 44px;
+}
+
+.sos-bulk-hint {
+	margin-block: 8px 12px;
+	padding: 10px 14px;
+	border-radius: 4px;
+	background: #efece4;
+}
+
+.sos-bulk-table {
+	inline-size: 100%;
+	min-inline-size: 860px;
+	border-collapse: collapse;
+}
+
+.sos-bulk-table th,
+.sos-bulk-table td {
+	padding: 12px 14px;
+	border-block-end: 1px solid #e7e4dc;
+	text-align: start;
+	vertical-align: top;
+}
+
+.sos-bulk-table thead th {
+	background: #f1eee5;
+	font-weight: 600;
+}
+
+.sos-bulk-table tr.is-changed > * {
+	background: #eef5f7;
+}
+
+.sos-bulk-table tr.is-missing > * {
+	background: #faf8f2;
+}
+
+.sos-bulk-table tbody th {
+	inline-size: 200px;
+}
+
+.sos-bulk-path {
+	display: block;
+	margin-block-start: 4px;
+	background: none;
+	padding: 0;
+	font-size: 12px;
+	color: #5b5a55;
+}
+
+.sos-changed-tag {
+	display: inline-block;
+	margin-block-start: 6px;
+	padding: 1px 8px;
+	border-radius: 4px;
+	background: #dcebef;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.sos-bulk-table input[type="text"],
+.sos-bulk-table textarea {
+	inline-size: 100%;
+	max-inline-size: none;
+	min-block-size: 44px;
+}
+
+.sos-bulk-table textarea {
+	resize: vertical;
+}
+
+.sos-bulk-count {
+	margin-block: 4px 0;
+	font-size: 12px;
+}
+
+.sos-bulk-count.sos-state-empty {
+	color: #5b5a55;
+}
+
+.sos-bulk-count.sos-state-good {
+	color: #1a6b3a;
+}
+
+.sos-bulk-count.sos-state-too_short,
+.sos-bulk-count.sos-state-too_long {
+	color: #8a5a00;
+}
+
+.sos-bulk-foot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin-block-start: 14px;
+}
+
+.sos-pager {
+	display: inline-flex;
+	gap: 8px;
+}
+
+.sos-pager .disabled {
+	opacity: 0.5;
+	pointer-events: none;
+}
+
+.sos-bulk-bar {
+	position: sticky;
+	inset-block-end: 16px;
+	z-index: 10;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-block-start: 24px;
+	padding: 14px 20px;
+	border: 1px solid #c9c5b8;
+	border-radius: 8px;
+	background: #fff;
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+.sos-bulk-bar-text span {
+	display: block;
+}
+
+.sos-bulk-bar-buttons {
+	display: flex;
+	gap: 8px;
+}
+
+/* Google card and its Settings section */
+.sos-google-panel { margin-top: 16px; }
+.sos-google-sub { margin: 20px 0 6px; font-size: 14px; }
+.sos-google-list { margin: 8px 0 0; padding: 0; list-style: none; }
+.sos-google-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 8px 0; border-top: 1px solid var(--sos-line, #e2e0d8); }
+.sos-google-list li:first-child { border-top: 0; }
+.sos-google-foot { margin-top: 16px; }
+.sos-google-steps { margin: 8px 0 16px; padding-inline-start: 20px; }
+.sos-google-steps li { margin-bottom: 6px; }
+.sos-google-advanced { margin-top: 16px; }
+.sos-google-advanced summary { cursor: pointer; font-weight: 600; }
+.sos-google-advanced[open] summary { margin-bottom: 8px; }

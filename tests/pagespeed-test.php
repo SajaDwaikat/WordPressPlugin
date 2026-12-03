@@ -1,4 +1,5 @@
 <?php
+if ( ! function_exists( 'wp_strip_all_tags' ) ) { function wp_strip_all_tags( $t ) { return trim( strip_tags( (string) $t ) ); } }
 /**
  * Unit test for PageSpeed::parse(), band() and strategy(), and for the key handling in Settings::normalize().
  * Run: php tests/pagespeed-test.php

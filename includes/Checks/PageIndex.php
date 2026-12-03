@@ -22,16 +22,22 @@ defined( 'ABSPATH' ) || exit;
 final class PageIndex {
 
 	/**
+	 * Cached page IDs.
+	 *
 	 * @var int[]|null
 	 */
 	private static ?array $ids = null;
 
 	/**
+	 * Cached meta values.
+	 *
 	 * @var array<string,array<int,string>>
 	 */
 	private static array $meta = array();
 
 	/**
+	 * Cached scope.
+	 *
 	 * @var array<int,string>|null
 	 */
 	private static ?array $modified = null;

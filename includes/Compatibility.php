@@ -22,12 +22,12 @@ final class Compatibility {
 	 * Constant each known SEO plugin defines => its name.
 	 */
 	public const KNOWN = array(
-		'WPSEO_VERSION'                 => 'Yoast SEO',
-		'RANK_MATH_VERSION'             => 'Rank Math SEO',
-		'AIOSEO_VERSION'                => 'All in One SEO',
-		'SEOPRESS_VERSION'              => 'SEOPress',
-		'THE_SEO_FRAMEWORK_VERSION'     => 'The SEO Framework',
-		'SMARTCRAWL_VERSION'            => 'SmartCrawl',
+		'WPSEO_VERSION'             => 'Yoast SEO',
+		'RANK_MATH_VERSION'         => 'Rank Math SEO',
+		'AIOSEO_VERSION'            => 'All in One SEO',
+		'SEOPRESS_VERSION'          => 'SEOPress',
+		'THE_SEO_FRAMEWORK_VERSION' => 'The SEO Framework',
+		'SMARTCRAWL_VERSION'        => 'SmartCrawl',
 	);
 
 	/**
@@ -49,12 +49,12 @@ final class Compatibility {
 
 	/**
 	 * Whether this plugin may print the saved title, description and canonical on live pages.
-	 * Developers can force it with the `sos_output_enabled` filter.
+	 * Developers can force it with the `site_owner_seo_output_enabled` filter.
 	 *
 	 * @return bool
 	 */
 	public static function output_enabled(): bool {
-		return (bool) apply_filters( 'sos_output_enabled', array() === self::active_plugins() );
+		return (bool) apply_filters( 'site_owner_seo_output_enabled', array() === self::active_plugins() );
 	}
 
 	/**

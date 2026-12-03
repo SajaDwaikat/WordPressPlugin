@@ -12,6 +12,7 @@ namespace SiteOwnerSEO\Admin;
 use SiteOwnerSEO\Checks\CanonicalCheck;
 use SiteOwnerSEO\Checks\H1Check;
 use SiteOwnerSEO\Checks\ImageAltCheck;
+use SiteOwnerSEO\Checks\LanguageCoverage;
 use SiteOwnerSEO\Checks\NoindexCheck;
 use SiteOwnerSEO\Checks\PageIndex;
 use SiteOwnerSEO\Checks\PageScan;
@@ -45,22 +46,29 @@ final class DashboardPage {
 		}
 
 		$this->maybe_start();
+		$this->maybe_skip();
 		$this->maybe_recheck();
 
 		$started = (bool) get_option( 'sos_started', false ) || (int) get_option( PageScan::LAST_READ_OPTION, 0 ) > 0;
 		// One language at a time, or all of them (ML-09, ML-14). Reading is done for every language, only the results are limited.
-		$multi = Multilingual::active();
-		$lang  = $multi ? Multilingual::current( true ) : '';
+		$multi    = Multilingual::active();
+		$lang     = $multi ? Multilingual::current( true ) : '';
+		$scan_all = PageScan::run();
+		$counts   = $multi && $started ? self::issue_counts( $scan_all ) : array();
 		PageIndex::scope( $multi && Multilingual::ALL !== $lang ? $lang : '' );
 		$meta      = MetaDescriptionCheck::run();
 		$titles    = TitleCheck::run();
 		$canonical = CanonicalCheck::run();
-		$scan_all  = PageScan::run();
 		$scan      = $multi && Multilingual::ALL !== $lang ? PageScan::only( $scan_all, PageIndex::ids() ) : $scan_all;
 		$h1        = H1Check::from_scan( $scan );
 		$alt       = ImageAltCheck::from_scan( $scan );
 		$noindex   = NoindexCheck::from_scan( $scan );
-		$summary   = Score::compute( $meta, $titles, $canonical, $h1, $alt, $noindex );
+		$speed     = array(
+			'mobile'  => PageSpeed::cached( 'mobile' ),
+			'desktop' => PageSpeed::cached( 'desktop' ),
+		);
+		$has_speed = null !== $speed['mobile'] || null !== $speed['desktop'];
+		$summary   = Score::compute( $meta, $titles, $canonical, $h1, $alt, $noindex, self::importance(), PageIndex::ids(), $has_speed ? $speed : null );
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only picks which problems to show.
 		$only = isset( $_GET['sos_sev'] ) && in_array( $_GET['sos_sev'], array( 'critical', 'warning' ), true ) ? sanitize_key( wp_unslash( (string) $_GET['sos_sev'] ) ) : '';
 		?>
@@ -79,7 +87,8 @@ final class DashboardPage {
 			<?php Compatibility::render_notice(); ?>
 			<?php
 			if ( $multi ) {
-				Multilingual::render_selector( Menu::DASHBOARD_SLUG, $lang, true );
+				Multilingual::render_selector( Menu::DASHBOARD_SLUG, $lang, true, array(), $counts, __( 'Show results for', 'site-owner-seo' ) );
+				$this->render_language_notes( $lang );
 			}
 			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only picks which message to show.
 			$checked = isset( $_GET['sos_checked'] ) ? sanitize_key( wp_unslash( (string) $_GET['sos_checked'] ) ) : '';
@@ -88,13 +97,21 @@ final class DashboardPage {
 			} elseif ( 'fail' === $checked ) {
 				echo '<div class="notice notice-warning is-dismissible" role="status"><p>' . esc_html__( 'This page still could not be read in time. Please try again in a few minutes.', 'site-owner-seo' ) . '</p></div>';
 			}
+			// The welcome card shows once, before the first scan. "Skip for now" hides it, and the Settings page can bring it back.
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only picks what to show.
+			$again = isset( $_GET['sos_welcome'] );
+			if ( $again || ( ! $started && ! get_option( 'sos_welcome_skipped', false ) ) ) {
+				$this->render_welcome( $started );
+				echo '</div>';
+				return;
+			}
 			if ( ! $started ) {
-				$this->render_welcome();
+				$this->render_not_started();
 				echo '</div>';
 				return;
 			}
 			$this->render_scan_progress( $scan_all );
-			$this->render_score( $summary, (int) $scan['total'], $only, (array) $scan['unread'] );
+			$this->render_score( $summary, (int) $scan['total'], $only, (array) $scan['unread'], $multi ? $lang : '' );
 			?>
 
 			<h2 class="sos-section-title"><?php esc_html_e( 'Details for each check', 'site-owner-seo' ); ?></h2>
@@ -183,20 +200,68 @@ final class DashboardPage {
 	}
 
 	/**
-	 * First-run card shown before the first scan.
+	 * "Skip for now": remembers that the owner chose not to scan yet, so the welcome card is not shown again.
+	 * The link carries a nonce, so another website cannot trigger it.
 	 *
 	 * @return void
 	 */
-	private function render_welcome(): void {
-		$url = wp_nonce_url( add_query_arg( 'sos_start', '1', admin_url( 'admin.php?page=' . Menu::DASHBOARD_SLUG ) ), 'sos_start' );
+	private function maybe_skip(): void {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( ! isset( $_GET['sos_skip'] ) ) {
+			return;
+		}
+		check_admin_referer( 'sos_skip' );
+		update_option( 'sos_welcome_skipped', 1, false );
+	}
+
+	/**
+	 * Short welcome card: why this matters and how the plugin helps. Shown before the first scan, and again when
+	 * the owner asks for it on the Settings page.
+	 *
+	 * @param bool $started Whether a scan was already started (the card is then only a reminder).
+	 * @return void
+	 */
+	private function render_welcome( bool $started ): void {
+		$home = admin_url( 'admin.php?page=' . Menu::DASHBOARD_SLUG );
+		$go   = $started ? $home : wp_nonce_url( add_query_arg( 'sos_start', '1', $home ), 'sos_start' );
+		$skip = wp_nonce_url( add_query_arg( 'sos_skip', '1', $home ), 'sos_skip' );
 		?>
 		<section class="sos-panel sos-welcome" aria-labelledby="sos-welcome-h">
 			<div class="sos-welcome-art" aria-hidden="true"><span></span></div>
 			<div class="sos-welcome-body">
-				<h2 id="sos-welcome-h"><?php esc_html_e( 'Welcome to Site Owner SEO!', 'site-owner-seo' ); ?></h2>
-				<p><?php esc_html_e( 'Run your first scan to see how search engines see your site. It checks every published page and takes about a minute.', 'site-owner-seo' ); ?></p>
-				<a class="button button-primary sos-btn-primary" href="<?php echo esc_url( $url ); ?>"><?php esc_html_e( 'Run first scan', 'site-owner-seo' ); ?></a>
+				<h2 id="sos-welcome-h"><?php esc_html_e( 'Welcome! Let\'s see how search engines see your site', 'site-owner-seo' ); ?></h2>
+				<p><?php esc_html_e( 'Site Owner SEO checks your pages and tells you, in plain words, what to fix first.', 'site-owner-seo' ); ?></p>
+				<p><?php esc_html_e( 'Search engines can only show your pages to the right people when they understand them. Clear titles and descriptions bring more visitors who are looking for what you offer.', 'site-owner-seo' ); ?></p>
+				<ul class="sos-welcome-list">
+					<li><?php echo self::icon( 'good' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed markup. ?><span><?php esc_html_e( 'It finds problems such as missing titles, slow pages and pages hidden from Google.', 'site-owner-seo' ); ?></span></li>
+					<li><?php echo self::icon( 'good' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed markup. ?><span><?php esc_html_e( 'It explains why each problem matters, so you know what to fix first.', 'site-owner-seo' ); ?></span></li>
+					<li><?php echo self::icon( 'good' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed markup. ?><span><?php esc_html_e( 'It lets you edit titles, descriptions and page addresses for every language your site has.', 'site-owner-seo' ); ?></span></li>
+				</ul>
+				<p class="sos-welcome-note"><?php esc_html_e( 'Nothing on your site changes until you press Save.', 'site-owner-seo' ); ?></p>
+				<p class="sos-welcome-actions">
+					<a class="button button-primary sos-btn-primary" href="<?php echo esc_url( $go ); ?>"><?php echo esc_html( $started ? __( 'Back to my results', 'site-owner-seo' ) : __( 'Get started', 'site-owner-seo' ) ); ?></a>
+					<?php if ( ! $started ) : ?>
+						<a href="<?php echo esc_url( $skip ); ?>"><?php esc_html_e( 'Skip for now', 'site-owner-seo' ); ?></a>
+					<?php endif; ?>
+				</p>
 			</div>
+		</section>
+		<p class="sos-muted"><?php esc_html_e( 'You can see this welcome again from Site Owner SEO › Settings.', 'site-owner-seo' ); ?></p>
+		<?php
+	}
+
+	/**
+	 * Shown when the welcome card was skipped and no scan has run yet.
+	 *
+	 * @return void
+	 */
+	private function render_not_started(): void {
+		$url = wp_nonce_url( add_query_arg( 'sos_start', '1', admin_url( 'admin.php?page=' . Menu::DASHBOARD_SLUG ) ), 'sos_start' );
+		?>
+		<section class="sos-panel" aria-labelledby="sos-notscanned-h">
+			<h2 id="sos-notscanned-h"><?php esc_html_e( 'Not scanned yet', 'site-owner-seo' ); ?></h2>
+			<p><?php esc_html_e( 'Run your first scan to see how search engines see your site. It checks every published page and takes about a minute.', 'site-owner-seo' ); ?></p>
+			<p><a class="button button-primary sos-btn-primary" href="<?php echo esc_url( $url ); ?>"><?php esc_html_e( 'Run first scan', 'site-owner-seo' ); ?></a></p>
 		</section>
 		<?php
 	}
@@ -313,6 +378,7 @@ final class DashboardPage {
 	 *
 	 * @param array<int,string[]> $by_page   Page ID => problem labels.
 	 * @param string              $link_text Text of the link.
+	 * @param bool                $to_editor Link to the page editor instead of the form.
 	 * @return void
 	 */
 	private function render_problem_list( array $by_page, string $link_text, bool $to_editor = false ): void {
@@ -452,7 +518,6 @@ final class DashboardPage {
 			return;
 		}
 
-
 		$by_page = array();
 		foreach ( $result['counts'] as $post_id => $count ) {
 			/* translators: %s: number of images on the page that have no alt text */
@@ -491,7 +556,6 @@ final class DashboardPage {
 			echo '<p>' . esc_html__( 'No published pages or posts were found.', 'site-owner-seo' ) . '</p>';
 			return;
 		}
-
 
 		$labels = array(
 			'missing'  => __( 'No H1 heading', 'site-owner-seo' ),
@@ -689,6 +753,17 @@ final class DashboardPage {
 		if ( $home > 0 ) {
 			$map[ $home ] = 3;
 		}
+		// Every language counts its own home page and menu pages as important too (ML-11).
+		if ( Multilingual::active() ) {
+			foreach ( $map as $id => $weight ) {
+				foreach ( array_keys( Multilingual::languages() ) as $code ) {
+					$t = Multilingual::translation( (int) $id, (string) $code );
+					if ( $t > 0 && ! isset( $map[ $t ] ) ) {
+						$map[ $t ] = $weight;
+					}
+				}
+			}
+		}
 		return $map;
 	}
 
@@ -843,13 +918,14 @@ final class DashboardPage {
 	/**
 	 * Prints the score ring, the issues to fix first, the count by severity and the recommendations.
 	 *
-	 * @param array $summary Result of Score::compute().
-	 * @param int   $total   Published pages.
-	 * @param string $only   Show only 'critical' or 'warning' problems, or '' for all.
+	 * @param array             $summary Result of Score::compute().
+	 * @param int               $total   Published pages.
+	 * @param string            $only   Show only 'critical' or 'warning' problems, or '' for all.
 	 * @param array<int,string> $unread Pages that could not be read yet, with the reason.
+	 * @param string            $lang   Language code, or the all-languages value.
 	 * @return void
 	 */
-	private function render_score( array $summary, int $total, string $only = '', array $unread = array() ): void {
+	private function render_score( array $summary, int $total, string $only = '', array $unread = array(), string $lang = '' ): void {
 		if ( null === $summary['score'] ) {
 			echo '<div class="sos-panel"><p>' . esc_html__( 'No published pages or posts were found, so there is nothing to score yet.', 'site-owner-seo' ) . '</p></div>';
 			return;
@@ -884,7 +960,7 @@ final class DashboardPage {
 		<div class="sos-grid">
 			<section class="sos-panel sos-score-panel" aria-labelledby="sos-score-h">
 				<h2 id="sos-score-h"><?php esc_html_e( 'Overall score', 'site-owner-seo' ); ?></h2>
-				<p class="sos-muted sos-tight"><?php esc_html_e( 'All published pages', 'site-owner-seo' ); ?></p>
+				<p class="sos-muted sos-tight"><?php echo esc_html( self::scope_label( $lang ) ); ?></p>
 				<div class="sos-score-row">
 					<div class="sos-ring sos-ring--<?php echo esc_attr( $band ); ?>">
 						<svg width="132" height="132" viewBox="0 0 132 132" aria-hidden="true" focusable="false">
@@ -897,6 +973,9 @@ final class DashboardPage {
 						<?php echo self::band_pill( $band, $names[ $band ] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped inside. ?>
 						<p><?php echo esc_html( $helps[ $band ] ); ?></p>
 						<p class="sos-muted"><?php esc_html_e( 'Good 80-100 · Needs work 50-79 · Poor 0-49', 'site-owner-seo' ); ?></p>
+						<?php if ( empty( $summary['speed'] ) ) : ?>
+							<p class="sos-muted"><?php esc_html_e( 'Score excludes page speed', 'site-owner-seo' ); ?></p>
+						<?php endif; ?>
 					</div>
 				</div>
 				<p class="sos-muted"><?php esc_html_e( 'The score is the share of checks your pages pass: a good description, a good title, a sound canonical address, a single H1 heading, a description for every image, and being open to search engines, on every published page.', 'site-owner-seo' ); ?></p>
@@ -904,6 +983,8 @@ final class DashboardPage {
 
 			<?php $this->render_speed_card(); ?>
 		</div>
+
+		<?php GooglePanel::render(); ?>
 
 		<section class="sos-panel" aria-labelledby="sos-top-h">
 			<div class="sos-panel-head">
@@ -987,14 +1068,168 @@ final class DashboardPage {
 		<?php $this->render_problem_pages( $summary['all'], $texts, $unread ); ?>
 		<?php $this->render_recommendations( $summary['all'], $texts ); ?>
 		<?php
+		if ( Multilingual::active() && Multilingual::ALL === $lang ) {
+			$this->render_coverage( (array) $summary['all'] );
+		}
+		?>
+		<?php
+	}
+
+	/**
+	 * Words under the overall score saying which pages it covers.
+	 *
+	 * @param string $lang Language code, "all", or an empty string on a single-language site.
+	 * @return string
+	 */
+	private static function scope_label( string $lang ): string {
+		if ( '' === $lang || Multilingual::ALL === $lang ) {
+			return __( 'All published pages', 'site-owner-seo' );
+		}
+		/* translators: %s: language name */
+		return sprintf( __( 'Pages in %s', 'site-owner-seo' ), Multilingual::languages()[ $lang ] ?? $lang );
+	}
+
+	/**
+	 * Two short lines under the language chooser: what is shown, and where the languages come from.
+	 *
+	 * @param string $lang Language code or "all".
+	 * @return void
+	 */
+	private function render_language_notes( string $lang ): void {
+		$languages = Multilingual::languages();
+		if ( Multilingual::ALL === $lang ) {
+			$line = esc_html__( 'Showing all languages together.', 'site-owner-seo' );
+		} elseif ( Multilingual::default_language() === $lang ) {
+			/* translators: %s: language name */
+			$line = sprintf( esc_html__( 'Showing %s, your site\'s main language.', 'site-owner-seo' ), '<strong dir="auto">' . esc_html( $languages[ $lang ] ?? $lang ) . '</strong>' );
+		} else {
+			/* translators: %s: language name */
+			$line = sprintf( esc_html__( 'Showing %s.', 'site-owner-seo' ), '<strong dir="auto">' . esc_html( $languages[ $lang ] ?? $lang ) . '</strong>' );
+		}
+		echo '<p class="sos-muted sos-tight">' . wp_kses( $line, array( 'strong' => array( 'dir' => true ) ) ) . '</p>';
+		/* translators: %s: name of the translation plugin */
+		echo '<p class="sos-muted sos-tight">' . esc_html( sprintf( __( 'Languages come from %s. Add or remove a language there and this list updates by itself.', 'site-owner-seo' ), Multilingual::source_name() ) ) . '</p>';
+	}
+
+	/**
+	 * Number of problems for every language and for all languages together, shown beside each name in the chooser.
+	 * Each language is checked on its own, so a title used in two languages is not counted as a duplicate.
+	 *
+	 * @param array $scan_all Result of PageScan::run() for every page.
+	 * @return array<string,int> Language code (or "all") => number of problems.
+	 */
+	private static function issue_counts( array $scan_all ): array {
+		$counts = array();
+		$codes  = array_merge( array( Multilingual::ALL ), array_map( 'strval', array_keys( Multilingual::languages() ) ) );
+		foreach ( $codes as $code ) {
+			PageIndex::scope( Multilingual::ALL === $code ? '' : $code );
+			$scan   = Multilingual::ALL === $code ? $scan_all : PageScan::only( $scan_all, PageIndex::ids() );
+			$result = Score::compute( MetaDescriptionCheck::run(), TitleCheck::run(), CanonicalCheck::run(), H1Check::from_scan( $scan ), ImageAltCheck::from_scan( $scan ), NoindexCheck::from_scan( $scan ) );
+			$sum    = 0;
+			foreach ( (array) $result['all'] as $issue ) {
+				$sum += (int) $issue['count'];
+			}
+			$counts[ (string) $code ] = $sum;
+		}
+		PageIndex::scope( '' );
+		return $counts;
+	}
+
+	/**
+	 * The language coverage table: every page, and in each language whether it has a version and whether that
+	 * version is complete (ML-10). Shown only when all languages are listed together.
+	 *
+	 * @param array<int,array{key:string,count:int,post_ids:int[]}> $issues Every problem found.
+	 * @return void
+	 */
+	private function render_coverage( array $issues ): void {
+		$languages = Multilingual::languages();
+		$data      = LanguageCoverage::compute(
+			PageIndex::ids(),
+			$languages,
+			Multilingual::default_language(),
+			array( Multilingual::class, 'post_language' ),
+			array( Multilingual::class, 'translation' ),
+			$issues
+		);
+		if ( ! $data['rows'] ) {
+			return;
+		}
+		$total = count( $data['rows'] );
+		?>
+		<section class="sos-panel" aria-labelledby="sos-cov-h">
+			<h2 id="sos-cov-h"><?php esc_html_e( 'Language coverage', 'site-owner-seo' ); ?></h2>
+			<p class="sos-muted sos-tight"><?php esc_html_e( 'Every page in every language. A page with no version in a language can\'t show up in searches in that language.', 'site-owner-seo' ); ?></p>
+			<?php /* translators: 1: number of pages complete in every language, 2: number of pages */ ?>
+			<p><strong><?php echo esc_html( sprintf( __( '%1$s of %2$s pages are complete in every language.', 'site-owner-seo' ), number_format_i18n( (int) $data['complete'] ), number_format_i18n( $total ) ) ); ?></strong></p>
+			<div class="sos-table-wrap" tabindex="0" role="region" aria-label="<?php esc_attr_e( 'Language coverage', 'site-owner-seo' ); ?>">
+				<table class="sos-cov">
+					<thead>
+						<tr>
+							<th scope="col"><?php esc_html_e( 'Page', 'site-owner-seo' ); ?></th>
+							<?php foreach ( $languages as $code => $name ) : ?>
+								<th scope="col" lang="<?php echo esc_attr( (string) $code ); ?>" dir="auto"><?php echo esc_html( $name ); ?></th>
+							<?php endforeach; ?>
+						</tr>
+					</thead>
+					<tbody>
+						<?php foreach ( $data['rows'] as $lead => $cells ) : ?>
+							<?php $row_title = (string) get_the_title( (int) $lead ); ?>
+							<tr>
+								<th scope="row" dir="auto"><?php echo esc_html( '' !== $row_title ? $row_title : __( '(no title)', 'site-owner-seo' ) ); ?></th>
+								<?php foreach ( $languages as $code => $name ) : ?>
+									<?php
+									$cell  = $cells[ (string) $code ];
+									$title = $cell['id'] ? (string) get_the_title( (int) $cell['id'] ) : '';
+									$title = '' !== $title || ! $cell['id'] ? $title : __( '(no title)', 'site-owner-seo' );
+									?>
+									<td>
+										<?php if ( 'good' === $cell['status'] ) : ?>
+											<span class="sos-cov-ok"><?php echo self::icon( 'good' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed markup. ?><?php esc_html_e( 'Complete', 'site-owner-seo' ); ?></span>
+											<span class="sos-muted sos-cov-sub" dir="auto"><?php echo esc_html( $title ); ?></span>
+										<?php else : ?>
+											<?php
+											if ( $cell['id'] ) {
+												$href = add_query_arg(
+													array(
+														'page'     => Menu::FORM_SLUG,
+														'post_id'  => (int) $cell['id'],
+														'sos_lang' => (string) $code,
+													),
+													admin_url( 'admin.php' )
+												);
+											} else {
+												$href = (string) get_edit_post_link( (int) $lead, 'raw' );
+											}
+											?>
+											<a class="sos-cov-bad" href="<?php echo esc_url( $href ); ?>"><?php echo self::icon( 'warning' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed markup. ?><?php esc_html_e( 'Needs attention', 'site-owner-seo' ); ?><span class="screen-reader-text">: <?php echo esc_html( ( '' !== $row_title ? $row_title : __( '(no title)', 'site-owner-seo' ) ) . ', ' . $name ); ?></span></a>
+											<span class="sos-muted sos-cov-sub" dir="auto">
+												<?php
+												if ( $cell['id'] ) {
+													echo esc_html( __( 'Has things to fix', 'site-owner-seo' ) . ' · ' . $title );
+												} else {
+													esc_html_e( 'No version yet', 'site-owner-seo' );
+												}
+												?>
+											</span>
+										<?php endif; ?>
+									</td>
+								<?php endforeach; ?>
+							</tr>
+						<?php endforeach; ?>
+					</tbody>
+				</table>
+			</div>
+		</section>
+		<?php
 	}
 
 	/**
 	 * Lists every page that has a problem, with each problem named, and every page that could not be read yet.
 	 *
 	 * @param array<int,array{key:string,count:int,post_ids:int[]}> $all    Every problem.
-	 * @param array                                                  $texts  Wording per problem.
-	 * @param array<int,string>                                      $unread Page ID => why the page could not be read.
+	 * @param array                                                 $texts  Wording per problem.
+	 * @param array<int,string>                                     $unread Page ID => why the page could not be read.
 	 * @return void
 	 */
 	private function render_problem_pages( array $all, array $texts, array $unread ): void {
@@ -1120,7 +1355,7 @@ final class DashboardPage {
 					<span class="sos-alert-icon"><?php echo self::icon( 'critical' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Fixed markup. ?></span>
 					<div class="sos-alert-body">
 						<p data-reason="network"><?php esc_html_e( 'We couldn’t reach Google PageSpeed. Your other results are still up to date.', 'site-owner-seo' ); ?></p>
-						<p data-reason="quota" hidden><?php esc_html_e( 'Google PageSpeed is busy or has reached its free limit. Add your own free key in Settings to avoid this. Your other results are still up to date.', 'site-owner-seo' ); ?></p>
+						<p data-reason="quota" hidden><?php esc_html_e( 'Google PageSpeed refused the request or has reached its limit. Add your own free key in Settings. Your other results are still up to date.', 'site-owner-seo' ); ?></p>
 						<p data-reason="local" hidden><?php esc_html_e( 'Google can’t open this website because it runs on your own computer. Page speed works once the website is online. Your other results are still up to date.', 'site-owner-seo' ); ?></p>
 						<p data-reason="unreachable" hidden><?php esc_html_e( 'Google could not open your home page. Check that the website is online and open to the public, then try again. Your other results are still up to date.', 'site-owner-seo' ); ?></p>
 						<p data-reason="key" hidden><?php esc_html_e( 'Google did not accept your PageSpeed key. Check it in Settings. Your other results are still up to date.', 'site-owner-seo' ); ?></p>
@@ -1136,7 +1371,7 @@ final class DashboardPage {
 	 * Recommendations grouped by topic, each group opens and closes.
 	 *
 	 * @param array<int,array{key:string,count:int,post_ids:int[]}> $all   Every problem.
-	 * @param array                                                  $texts Wording per problem.
+	 * @param array                                                 $texts Wording per problem.
 	 * @return void
 	 */
 	private function render_recommendations( array $all, array $texts ): void {

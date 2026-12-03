@@ -37,8 +37,8 @@ final class CanonicalCheck {
 			return 'invalid';
 		}
 
-		$target = parse_url( $canonical );
-		$home   = parse_url( $home_url );
+		$target      = wp_parse_url( $canonical );
+		$home        = wp_parse_url( $home_url );
 		$target_host = strtolower( (string) ( $target['host'] ?? '' ) );
 		$home_host   = strtolower( (string) ( $home['host'] ?? '' ) );
 
@@ -63,7 +63,7 @@ final class CanonicalCheck {
 	 * @return string
 	 */
 	public static function path_and_query( string $url ): string {
-		$parts = parse_url( $url );
+		$parts = wp_parse_url( $url );
 		$path  = rtrim( (string) ( $parts['path'] ?? '' ), '/' );
 		$query = isset( $parts['query'] ) ? '?' . $parts['query'] : '';
 		return $path . $query;
@@ -92,7 +92,8 @@ final class CanonicalCheck {
 		foreach ( $ids as $id ) {
 			$canonical = $saved[ $id ] ?? '';
 			// The page's own address is only needed to judge a canonical that was set by hand.
-			$kind = self::classify( $canonical, '' === trim( $canonical ) ? '' : (string) get_permalink( $id ), $home );
+			$own  = '' === trim( $canonical ) ? '' : (string) get_permalink( $id );
+			$kind = self::classify( $canonical, $own, $home );
 
 			if ( 'default' !== $kind ) {
 				++$custom;

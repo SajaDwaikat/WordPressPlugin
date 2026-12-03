@@ -41,7 +41,7 @@ final class SpeedAjax {
 			wp_send_json_error( null, 403 );
 		}
 		if ( function_exists( 'set_time_limit' ) ) {
-			set_time_limit( 60 );
+			set_time_limit( 60 ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged -- A slow website needs some room to finish one step.
 		}
 
 		$strategy = PageSpeed::strategy( isset( $_POST['strategy'] ) ? sanitize_key( wp_unslash( (string) $_POST['strategy'] ) ) : '' );

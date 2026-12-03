@@ -25,6 +25,8 @@ final class Multilingual {
 	private const RTL = array( 'ar', 'he', 'fa', 'ur', 'ps', 'sd', 'ug', 'yi', 'dv', 'ku' );
 
 	/**
+	 * Language of each page, by page ID.
+	 *
 	 * @var array<int,string>
 	 */
 	private static array $page_lang = array();
@@ -40,6 +42,10 @@ final class Multilingual {
 		}
 		if ( defined( 'ICL_SITEPRESS_VERSION' ) || has_filter( 'wpml_active_languages' ) ) {
 			return 'wpml';
+		}
+		// A theme or small plugin can describe its own languages through the sos_* filters (see docs).
+		if ( has_filter( 'site_owner_seo_site_languages' ) ) {
+			return 'custom';
 		}
 		return 'none';
 	}
@@ -73,6 +79,16 @@ final class Multilingual {
 	}
 
 	/**
+	 * Name to show for where the languages come from: the translation plugin, or the theme when the theme provides them.
+	 *
+	 * @return string
+	 */
+	public static function source_name(): string {
+		$name = self::plugin_name();
+		return '' !== $name ? $name : __( 'your theme', 'site-owner-seo' );
+	}
+
+	/**
 	 * Languages of the site, each under its own code with its own name (for example العربية, Français).
 	 *
 	 * @return array<string,string> Code => name written in that language.
@@ -87,9 +103,13 @@ final class Multilingual {
 				$found[ (string) $code ] = (string) ( array_values( $names )[ $i ] ?? $code );
 			}
 		} elseif ( 'wpml' === $system ) {
-			$list = apply_filters( 'wpml_active_languages', null, array( 'skip_missing' => 0 ) );
+			$list = apply_filters( 'wpml_active_languages', null, array( 'skip_missing' => 0 ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own filter.
 			foreach ( is_array( $list ) ? $list : array() as $code => $info ) {
 				$found[ (string) $code ] = (string) ( is_array( $info ) ? ( $info['native_name'] ?? $code ) : $code );
+			}
+		} elseif ( 'custom' === $system ) {
+			foreach ( (array) apply_filters( 'site_owner_seo_site_languages', array() ) as $code => $name ) {
+				$found[ (string) $code ] = (string) $name;
 			}
 		}
 		return $found;
@@ -115,7 +135,9 @@ final class Multilingual {
 		if ( 'polylang' === $system && function_exists( 'pll_default_language' ) ) {
 			$code = (string) pll_default_language( 'slug' );
 		} elseif ( 'wpml' === $system ) {
-			$code = (string) apply_filters( 'wpml_default_language', null );
+			$code = (string) apply_filters( 'wpml_default_language', null ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own filter.
+		} elseif ( 'custom' === $system ) {
+			$code = (string) apply_filters( 'site_owner_seo_default_language', '' );
 		}
 		$languages = self::languages();
 		if ( '' === $code || ! isset( $languages[ $code ] ) ) {
@@ -140,8 +162,10 @@ final class Multilingual {
 			$value = pll_get_post_language( $post_id, 'slug' );
 			$code  = is_string( $value ) ? $value : '';
 		} elseif ( 'wpml' === $system ) {
-			$details = apply_filters( 'wpml_post_language_details', null, $post_id );
+			$details = apply_filters( 'wpml_post_language_details', null, $post_id ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own filter.
 			$code    = is_array( $details ) ? (string) ( $details['language_code'] ?? '' ) : '';
+		} elseif ( 'custom' === $system ) {
+			$code = (string) apply_filters( 'site_owner_seo_post_language', '', $post_id );
 		}
 		self::$page_lang[ $post_id ] = $code;
 		return $code;
@@ -164,7 +188,9 @@ final class Multilingual {
 			$found = (int) pll_get_post( $post_id, $lang );
 		} elseif ( 'wpml' === $system ) {
 			$type  = (string) get_post_type( $post_id );
-			$found = (int) apply_filters( 'wpml_object_id', $post_id, $type, false, $lang );
+			$found = (int) apply_filters( 'wpml_object_id', $post_id, $type, false, $lang ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own filter.
+		} elseif ( 'custom' === $system ) {
+			$found = (int) apply_filters( 'site_owner_seo_post_translation', 0, $post_id, $lang );
 		}
 		return $found;
 	}
@@ -181,7 +207,9 @@ final class Multilingual {
 		if ( 'polylang' === $system && function_exists( 'pll_home_url' ) ) {
 			$url = (string) pll_home_url( $lang );
 		} elseif ( 'wpml' === $system ) {
-			$url = (string) apply_filters( 'wpml_permalink', home_url( '/' ), $lang );
+			$url = (string) apply_filters( 'wpml_permalink', home_url( '/' ), $lang ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own filter.
+		} elseif ( 'custom' === $system ) {
+			$url = (string) apply_filters( 'site_owner_seo_language_home', '', $lang );
 		}
 		return '' !== $url ? trailingslashit( $url ) : trailingslashit( home_url( '/' ) );
 	}
@@ -235,15 +263,18 @@ final class Multilingual {
 	}
 
 	/**
-	 * Prints the language chooser. Up to four languages show as buttons, more as a list.
+	 * Prints the language chooser. Up to five languages show as buttons, more as a searchable list.
 	 *
-	 * @param string $page      Admin page slug.
-	 * @param string $selected  Selected code or "all".
-	 * @param bool   $allow_all Whether to offer "All languages".
-	 * @param array  $extra     Other address parameters to keep.
+	 * @param string            $page      Admin page slug.
+	 * @param string            $selected  Selected code or "all".
+	 * @param bool              $allow_all Whether to offer "All languages".
+	 * @param array             $extra     Other address parameters to keep.
+	 * @param array<string,int> $counts    Optional number of problems per language code (and "all"), shown beside each name.
+	 * @param string            $label     Words in front of the chooser.
+	 * @param bool              $dropdown  Always use the list, even for few languages.
 	 * @return void
 	 */
-	public static function render_selector( string $page, string $selected, bool $allow_all, array $extra = array() ): void {
+	public static function render_selector( string $page, string $selected, bool $allow_all, array $extra = array(), array $counts = array(), string $label = '', bool $dropdown = false ): void {
 		$languages = self::languages();
 		if ( count( $languages ) < 2 ) {
 			return;
@@ -252,33 +283,75 @@ final class Multilingual {
 		if ( $allow_all ) {
 			$options = array( self::ALL => __( 'All languages', 'site-owner-seo' ) ) + $options;
 		}
-		echo '<nav class="sos-langbar" aria-label="' . esc_attr__( 'Language', 'site-owner-seo' ) . '">';
-		echo '<span class="sos-langbar-label">' . esc_html__( 'Language', 'site-owner-seo' ) . '</span>';
-		if ( count( $options ) <= 5 ) {
+		$label = '' !== $label ? $label : __( 'Language', 'site-owner-seo' );
+		$url   = static function ( string $code ) use ( $page, $extra ): string {
+			return add_query_arg(
+				array_merge(
+					array(
+						'page'     => $page,
+						'sos_lang' => $code,
+					),
+					$extra
+				),
+				admin_url( 'admin.php' )
+			);
+		};
+		$badge = static function ( string $code ) use ( $counts ): string {
+			if ( empty( $counts[ $code ] ) ) { // Only a language that has problems gets a number.
+				return '';
+			}
+			/* translators: %s: number of problems */
+			$words = sprintf( __( '%s issues', 'site-owner-seo' ), number_format_i18n( (int) $counts[ $code ] ) );
+			return ' <span class="sos-count" aria-hidden="true">' . esc_html( number_format_i18n( (int) $counts[ $code ] ) ) . '</span><span class="screen-reader-text"> (' . esc_html( $words ) . ')</span>';
+		};
+
+		echo '<nav class="sos-langbar" aria-label="' . esc_attr( $label ) . '">';
+		echo '<span class="sos-langbar-label">' . esc_html( $label ) . '</span>';
+		if ( ! $dropdown && count( $options ) <= 5 ) {
 			echo '<span class="sos-seg">';
 			foreach ( $options as $code => $name ) {
-				$url = add_query_arg( array_merge( array( 'page' => $page, 'sos_lang' => $code ), $extra ), admin_url( 'admin.php' ) );
 				printf(
-					'<a href="%1$s" class="sos-seg-item%2$s"%3$s lang="%4$s" dir="auto">%5$s</a>',
-					esc_url( $url ),
+					'<a href="%1$s" class="sos-seg-item%2$s"%3$s lang="%4$s" dir="auto">%5$s%6$s</a>',
+					esc_url( $url( (string) $code ) ),
 					(string) $code === $selected ? ' is-on' : '',
 					(string) $code === $selected ? ' aria-current="true"' : '',
 					esc_attr( self::ALL === $code ? get_user_locale() : (string) $code ),
-					esc_html( $name )
+					esc_html( $name ),
+					$badge( (string) $code ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped inside.
 				);
 			}
 			echo '</span>';
 		} else {
-			echo '<form method="get" action="' . esc_url( admin_url( 'admin.php' ) ) . '" class="sos-langform">';
-			printf( '<input type="hidden" name="page" value="%s" />', esc_attr( $page ) );
-			foreach ( $extra as $key => $value ) {
-				printf( '<input type="hidden" name="%1$s" value="%2$s" />', esc_attr( (string) $key ), esc_attr( (string) $value ) );
+			$name = (string) ( $options[ $selected ] ?? reset( $options ) );
+			echo '<details class="sos-lang-dd">';
+			printf(
+				'<summary><bdi>%1$s</bdi>%2$s <span class="sos-muted">%3$s</span></summary>',
+				esc_html( $name ),
+				'', // The closed list shows no number; the numbers are only inside the full list.
+				/* translators: %s: number of languages */
+				esc_html( sprintf( __( '%s languages', 'site-owner-seo' ), number_format_i18n( count( $languages ) ) ) )
+			);
+			echo '<div class="sos-lang-panel">';
+			if ( count( $languages ) > 8 ) {
+				echo '<input type="search" class="sos-lang-search" placeholder="' . esc_attr__( 'Search languages', 'site-owner-seo' ) . '" aria-label="' . esc_attr__( 'Search languages', 'site-owner-seo' ) . '" />';
 			}
-			echo '<select name="sos_lang" aria-label="' . esc_attr__( 'Language', 'site-owner-seo' ) . '">';
-			foreach ( $options as $code => $name ) {
-				printf( '<option value="%1$s"%2$s>%3$s</option>', esc_attr( (string) $code ), (string) $code === $selected ? ' selected' : '', esc_html( $name ) );
+			/* translators: %s: number of languages */
+			echo '<p class="sos-muted sos-lang-total">' . esc_html( sprintf( __( '%s languages', 'site-owner-seo' ), number_format_i18n( count( $languages ) ) ) ) . '</p>';
+			echo '<ul class="sos-lang-list">';
+			foreach ( $options as $code => $option ) {
+				printf(
+					'<li><a href="%1$s"%2$s lang="%3$s" dir="auto" data-name="%4$s"><span>%5$s</span>%6$s</a></li>',
+					esc_url( $url( (string) $code ) ),
+					(string) $code === $selected ? ' class="is-on" aria-current="true"' : '',
+					esc_attr( self::ALL === $code ? get_user_locale() : (string) $code ),
+					esc_attr( mb_strtolower( (string) $option ) . ' ' . (string) $code ),
+					esc_html( $option ),
+					$badge( (string) $code ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped inside.
+				);
 			}
-			echo '</select> <button type="submit" class="button">' . esc_html__( 'Show', 'site-owner-seo' ) . '</button></form>';
+			echo '</ul>';
+			echo '<p class="sos-muted sos-lang-none" hidden>' . esc_html__( 'No language matches.', 'site-owner-seo' ) . '</p>';
+			echo '</div></details>';
 		}
 		echo '</nav>';
 	}

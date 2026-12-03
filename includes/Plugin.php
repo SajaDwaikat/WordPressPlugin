@@ -37,11 +37,14 @@ final class Plugin {
 			( new Admin\Menu() )->register();
 			( new Admin\SettingsPage() )->register();
 			( new Admin\FormPage() )->register();
+			( new Admin\BulkPage() )->register();
 			( new Admin\ScanAjax() )->register();
 			( new Admin\SpeedAjax() )->register();
+			( new Admin\GooglePanel() )->register();
+			( new Admin\GoogleSettings() )->register();
 			add_filter( 'plugin_action_links_' . plugin_basename( SOS_FILE ), array( self::class, 'action_links' ) );
 		} else {
-			// Decided on init, so a theme or plugin can still use the sos_output_enabled filter.
+			// Decided on init, so a theme or plugin can still use the site_owner_seo_output_enabled filter.
 			// If another SEO plugin is active it keeps control of the live pages, so nothing is printed twice.
 			add_action(
 				'init',

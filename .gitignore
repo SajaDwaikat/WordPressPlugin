@@ -30,3 +30,7 @@ desktop.ini
 .vscode/
 *.swp
 *.tmp
+
+# Sign in relay secrets
+relay/config.php
+relay-data/

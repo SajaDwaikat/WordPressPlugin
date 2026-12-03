@@ -20,6 +20,7 @@ final class Menu {
 
 	public const DASHBOARD_SLUG = 'site-owner-seo';
 	public const FORM_SLUG      = 'site-owner-seo-form';
+	public const BULK_SLUG      = 'site-owner-seo-bulk';
 	public const SETTINGS_SLUG  = 'site-owner-seo-settings';
 
 	/**
@@ -58,6 +59,7 @@ final class Menu {
 	public function add_menus(): void {
 		$dashboard = new DashboardPage();
 		$form      = new FormPage();
+		$bulk      = new BulkPage();
 		$settings  = new SettingsPage();
 
 		$this->screens[] = (string) add_menu_page(
@@ -91,6 +93,15 @@ final class Menu {
 
 		$this->screens[] = (string) add_submenu_page(
 			self::DASHBOARD_SLUG,
+			__( 'Bulk editor', 'site-owner-seo' ),
+			__( 'Bulk editor', 'site-owner-seo' ),
+			self::form_capability(),
+			self::BULK_SLUG,
+			array( $bulk, 'render' )
+		);
+
+		$this->screens[] = (string) add_submenu_page(
+			self::DASHBOARD_SLUG,
 			__( 'Settings', 'site-owner-seo' ),
 			__( 'Settings', 'site-owner-seo' ),
 			'manage_options',
@@ -110,5 +121,7 @@ final class Menu {
 			return;
 		}
 		wp_enqueue_style( 'sos-admin', SOS_URL . 'assets/css/admin.css', array(), SOS_VERSION );
+		$time = @filemtime( SOS_PATH . 'assets/js/lang-picker.js' ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+		wp_enqueue_script( 'sos-lang-picker', SOS_URL . 'assets/js/lang-picker.js', array(), SOS_VERSION . ( $time ? '.' . $time : '' ), true );
 	}
 }

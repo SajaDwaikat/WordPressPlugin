@@ -64,7 +64,7 @@ final class SettingsPage {
 		$name     = Settings::OPTION;
 		$key      = trim( (string) ( $settings['psi_key'] ?? '' ) );
 		// Only the last four characters are ever shown, so the key itself never reaches the page.
-		$masked   = '' !== $key ? '••••••••' . substr( $key, -4 ) : '';
+		$masked = '' !== $key ? '••••••••' . substr( $key, -4 ) : '';
 		?>
 		<div class="wrap sos-wrap sos-app">
 			<header class="sos-head">
@@ -90,9 +90,9 @@ final class SettingsPage {
 
 				<section class="sos-panel" aria-labelledby="sos-set-speed">
 					<h2 id="sos-set-speed"><?php esc_html_e( 'Page speed', 'site-owner-seo' ); ?></h2>
-					<p><?php esc_html_e( 'Page speed comes from Google PageSpeed. It works without a key, but Google limits how often a website may ask. A free key from Google avoids that limit.', 'site-owner-seo' ); ?></p>
+					<p><?php esc_html_e( 'Page speed comes from Google PageSpeed. Google expects a free key for this, and without one it often refuses the request. Add your free key below to see page speed.', 'site-owner-seo' ); ?></p>
 					<div class="sos-field">
-						<div class="sos-field-head"><label for="sos-psi-key"><?php esc_html_e( 'Google PageSpeed key (optional)', 'site-owner-seo' ); ?></label></div>
+						<div class="sos-field-head"><label for="sos-psi-key"><?php esc_html_e( 'Google PageSpeed key', 'site-owner-seo' ); ?></label></div>
 						<input type="password" id="sos-psi-key" class="sos-input sos-mono" name="<?php echo esc_attr( $name ); ?>[psi_key]" value="" autocomplete="off" dir="ltr" placeholder="<?php echo esc_attr( '' !== $key ? $masked : '' ); ?>" aria-describedby="sos-psi-help" />
 						<p class="sos-muted" id="sos-psi-help">
 							<?php
@@ -120,8 +120,15 @@ final class SettingsPage {
 					<p class="sos-muted" id="sos-set-del-help"><?php esc_html_e( 'Leave this unticked to keep your page titles, descriptions and canonical addresses if you remove the plugin.', 'site-owner-seo' ); ?></p>
 				</section>
 
+				<section class="sos-panel" aria-labelledby="sos-set-welcome">
+					<h2 id="sos-set-welcome"><?php esc_html_e( 'Welcome screen', 'site-owner-seo' ); ?></h2>
+					<p><a href="<?php echo esc_url( admin_url( 'admin.php?page=' . Menu::DASHBOARD_SLUG . '&sos_welcome=1' ) ); ?>"><?php esc_html_e( 'See the welcome screen again', 'site-owner-seo' ); ?></a></p>
+				</section>
+
 				<p class="sos-actions"><button type="submit" class="button button-primary sos-btn-primary"><?php esc_html_e( 'Save changes', 'site-owner-seo' ); ?></button></p>
 			</form>
+
+			<?php GoogleSettings::render(); ?>
 		</div>
 		<?php
 	}

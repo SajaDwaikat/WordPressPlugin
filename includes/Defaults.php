@@ -52,9 +52,9 @@ final class Defaults {
 	 * @return string
 	 */
 	public static function description( string $text, string $page, string $site, string $about = '' ): string {
-		$text = self::clean( $text );
-		$page = self::clean( $page );
-		$site = self::clean( $site );
+		$text  = self::clean( $text );
+		$page  = self::clean( $page );
+		$site  = self::clean( $site );
 		$about = self::clean( $about );
 
 		if ( mb_strlen( $text ) > self::DESC_MAX ) {
@@ -64,7 +64,7 @@ final class Defaults {
 			}
 			$space = mb_strrpos( $window, ' ' );
 			$cut   = ( false !== $space && $space >= self::DESC_MIN ) ? mb_substr( $window, 0, $space ) : mb_substr( $window, 0, self::DESC_MAX - 1 );
-			return rtrim( $cut, " ,;:-–—" ) . '…';
+			return rtrim( $cut, ' ,;:-–—' ) . '…';
 		}
 
 		$parts = array_filter( array( $text, $text === $page ? '' : $page ), 'strlen' );
@@ -121,7 +121,7 @@ final class Defaults {
 	public static function clean( string $text ): string {
 		$text = preg_replace( '/<(script|style)\b.*?<\/\1>/is', ' ', $text ) ?? $text;
 		$text = preg_replace( '/\[\/?[a-z_][^\]]*\]/i', ' ', $text ) ?? $text;
-		$text = html_entity_decode( strip_tags( $text ), ENT_QUOTES, 'UTF-8' );
+		$text = html_entity_decode( wp_strip_all_tags( $text ), ENT_QUOTES, 'UTF-8' );
 		return trim( preg_replace( '/\s+/u', ' ', $text ) ?? $text );
 	}
 
@@ -141,6 +141,6 @@ final class Defaults {
 		if ( false !== $space && $space > $max / 2 ) {
 			$head = mb_substr( $head, 0, $space );
 		}
-		return rtrim( $head, " ,;:-–—|" ) . '…';
+		return rtrim( $head, ' ,;:-–—|' ) . '…';
 	}
 }

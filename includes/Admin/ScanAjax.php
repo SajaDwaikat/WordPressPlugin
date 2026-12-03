@@ -42,7 +42,7 @@ final class ScanAjax {
 		}
 
 		if ( function_exists( 'set_time_limit' ) ) {
-			set_time_limit( 60 ); // A step opens at most a few pages, but a slow website needs some room.
+			set_time_limit( 60 ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged -- A step opens at most a few pages, but a slow website needs some room.
 		}
 
 		$scan = PageScan::run( PageScan::BATCH_SIZE );

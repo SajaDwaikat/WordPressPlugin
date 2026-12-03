@@ -131,7 +131,7 @@ final class PageScan {
 			array(
 				'timeout'     => 20,
 				'redirection' => 3,
-				'sslverify'   => apply_filters( 'https_local_ssl_verify', false ), // Same rule WordPress uses for requests to itself.
+				'sslverify'   => apply_filters( 'https_local_ssl_verify', false ), // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress core filter, used the same way core does for requests to itself.
 				'user-agent'  => 'SiteOwnerSEO/' . SOS_VERSION,
 			)
 		);
@@ -249,7 +249,13 @@ final class PageScan {
 		return array(
 			'total'   => count( $pages ) + count( $unread ),
 			'checked' => count( $pages ),
-			'pending' => count( array_filter( $unread, static function ( $reason ) { return 'later' === $reason; } ) ),
+			'pending' => count(
+				array_filter(
+					$unread,
+					static function ( $reason ) {
+						return 'later' === $reason; }
+				)
+			),
 			'pages'   => $pages,
 			'unread'  => $unread,
 		);

@@ -32,7 +32,7 @@ final class ImageAltCheck {
 				if ( isset( $attributes[ $name ] ) ) {
 					continue; // The first one wins, like in a browser.
 				}
-				$value              = $match[2] ?? '';
+				$value               = $match[2] ?? '';
 				$attributes[ $name ] = trim( $value, "\"'" );
 			}
 		}
@@ -115,7 +115,7 @@ final class ImageAltCheck {
 	 * @return string
 	 */
 	public static function file_name( string $src ): string {
-		$path = (string) parse_url( $src, PHP_URL_PATH );
+		$path = (string) wp_parse_url( $src, PHP_URL_PATH );
 		$name = '' !== $path ? basename( $path ) : '';
 		return '' !== $name ? rawurldecode( $name ) : '(inline image)';
 	}
@@ -149,7 +149,7 @@ final class ImageAltCheck {
 	 * @return string[] Possible values of the media library's file path, or none when it is not an upload.
 	 */
 	public static function attachment_paths( string $src ): array {
-		$path = rawurldecode( (string) parse_url( $src, PHP_URL_PATH ) );
+		$path = rawurldecode( (string) wp_parse_url( $src, PHP_URL_PATH ) );
 		$pos  = strpos( $path, '/uploads/' );
 		if ( false === $pos ) {
 			return array();
@@ -219,6 +219,8 @@ final class ImageAltCheck {
 	}
 
 	/**
+	 * Reads the alt text of an image.
+	 *
 	 * @param array<string,string> $attributes Attributes of the image.
 	 * @return bool
 	 */
@@ -241,7 +243,7 @@ final class ImageAltCheck {
 		foreach ( $scan['pages'] as $id => $page ) {
 			$images += (int) $page['images'];
 			if ( (int) $page['alt_missing'] > 0 ) {
-				$missing[]        = (int) $id;
+				$missing[]           = (int) $id;
 				$counts[ (int) $id ] = (int) $page['alt_missing'];
 				$files[ (int) $id ]  = array_slice( array_map( array( self::class, 'file_name' ), (array) ( $page['alt_srcs'] ?? array() ) ), 0, 3 );
 			}

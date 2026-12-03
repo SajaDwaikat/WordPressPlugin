@@ -44,12 +44,12 @@ final class Settings {
 	 * One setting.
 	 *
 	 * @param string $key     Setting name.
-	 * @param mixed  $default Value to return when the setting does not exist.
+	 * @param mixed  $fallback Value to return when the setting does not exist.
 	 * @return mixed
 	 */
-	public static function get( string $key, $default = null ) {
+	public static function get( string $key, $fallback = null ) {
 		$all = self::all();
-		return array_key_exists( $key, $all ) ? $all[ $key ] : $default;
+		return array_key_exists( $key, $all ) ? $all[ $key ] : $fallback;
 	}
 
 	/**

@@ -24,6 +24,7 @@ final class I18n {
 	 * @return void
 	 */
 	public static function load_textdomain(): void {
+		// phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- Kept so the bundled translations also load for copies installed outside WordPress.org.
 		load_plugin_textdomain(
 			self::TEXT_DOMAIN,
 			false,

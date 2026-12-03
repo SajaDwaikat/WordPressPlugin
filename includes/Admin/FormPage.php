@@ -88,7 +88,7 @@ final class FormPage {
 			array(
 				'post_type'      => self::post_types(),
 				'post_status'    => array( 'publish', 'future', 'draft', 'pending', 'private' ),
-				'posts_per_page' => 200,
+				'posts_per_page' => 200, // phpcs:ignore WordPress.WP.PostsPerPage.posts_per_page_posts_per_page -- Capped list for the page finder.
 				'orderby'        => 'title',
 				'order'          => 'ASC',
 				'no_found_rows'  => true,
@@ -385,9 +385,9 @@ final class FormPage {
 		$content = H1Check::strip_noise( $post->post_content );
 		$images  = array();
 		foreach ( array_unique( $scan['alt_srcs'] ) as $src ) {
-			$base         = ImageAltCheck::base_name( $src );
-			$attachment   = self::find_attachment( $src );
-			$images[]     = array(
+			$base       = ImageAltCheck::base_name( $src );
+			$attachment = self::find_attachment( $src );
+			$images[]   = array(
 				'key'        => md5( $src ),
 				'src'        => $src,
 				'file'       => ImageAltCheck::file_name( $src ),
@@ -424,7 +424,7 @@ final class FormPage {
 	 * @param string $value   Value to save.
 	 * @return void
 	 */
-	private static function store( int $post_id, string $key, string $value ): void {
+	public static function store( int $post_id, string $key, string $value ): void {
 		if ( '' === $value ) {
 			delete_post_meta( $post_id, $key );
 			return;
@@ -548,7 +548,8 @@ final class FormPage {
 	/**
 	 * Prints the result message after saving.
 	 *
-	 * @param string $message Message code from the address.
+	 * @param string        $message Message code from the address.
+	 * @param \WP_Post|null $post    Page the message refers to, if any.
 	 * @return void
 	 */
 	private function render_notice( string $message, ?\WP_Post $post = null ): void {
@@ -584,7 +585,8 @@ final class FormPage {
 	/**
 	 * Prints the list of pages with a search box (MF-02). Each page shows its state with an icon and a hidden word.
 	 *
-	 * @param int $selected Selected page ID, or 0.
+	 * @param int    $selected Selected page ID, or 0.
+	 * @param string $lang     Language code to show, or '' for all.
 	 * @return void
 	 */
 	private function render_finder( int $selected, string $lang = '' ): void {
@@ -599,8 +601,8 @@ final class FormPage {
 				)
 			);
 		}
-		$status  = DashboardPage::page_status();
-		$words   = array(
+		$status = DashboardPage::page_status();
+		$words  = array(
 			'critical' => __( 'Critical problem', 'site-owner-seo' ),
 			'warning'  => __( 'Needs work', 'site-owner-seo' ),
 			'good'     => __( 'Good', 'site-owner-seo' ),
@@ -672,9 +674,9 @@ final class FormPage {
 				'canonical'   => (string) get_post_meta( $post->ID, SeoFields::META_CANONICAL, true ),
 			);
 		}
-		$messages = self::error_messages();
+		$messages       = self::error_messages();
 		$this->defaults = self::suggest( $post );
-		$is_live  = in_array( $post->post_status, array( 'publish', 'private' ), true );
+		$is_live        = in_array( $post->post_status, array( 'publish', 'private' ), true );
 		wp_enqueue_script( 'sos-form-preview', SOS_URL . 'assets/js/form-preview.js', array(), self::asset_version( 'assets/js/form-preview.js' ), true );
 		wp_enqueue_script( 'sos-form-page', SOS_URL . 'assets/js/form-page.js', array(), self::asset_version( 'assets/js/form-page.js' ), true );
 		?>
@@ -801,11 +803,11 @@ final class FormPage {
 			(string) get_permalink( $post ),
 			array(
 				'timeout'    => 8,
-				'sslverify'  => apply_filters( 'https_local_ssl_verify', false ), // Same rule WordPress uses for requests to itself.
+				'sslverify'  => apply_filters( 'https_local_ssl_verify', false ), // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress core filter, used the same way core does for requests to itself.
 				'user-agent' => 'SiteOwnerSEO/' . SOS_VERSION,
 			)
 		);
-		$text = '';
+		$text     = '';
 		if ( ! is_wp_error( $response ) && 200 === (int) wp_remote_retrieve_response_code( $response ) ) {
 			$text = Defaults::body_text( (string) wp_remote_retrieve_body( $response ) );
 		}
@@ -923,7 +925,7 @@ final class FormPage {
 	 */
 	private function render_missing( \WP_Post $page, string $lang ): void {
 		$name   = Multilingual::languages()[ $lang ] ?? $lang;
-		$plugin = Multilingual::plugin_name();
+		$plugin = Multilingual::source_name();
 		$label  = '' !== trim( $page->post_title ) ? $page->post_title : __( '(no title)', 'site-owner-seo' );
 		echo '<div class="sos-panel sos-missing">';
 		/* translators: %s: language name */

@@ -26,7 +26,7 @@ final class NoindexCheck {
 	 * @return bool
 	 */
 	public static function directives_block( string $directives ): bool {
-		foreach ( preg_split( '/[\s,]+/', strtolower( $directives ) ) ?: array() as $token ) {
+		foreach ( (array) preg_split( '/[\s,]+/', strtolower( $directives ) ) as $token ) {
 			if ( 'noindex' === $token || 'none' === $token ) {
 				return true;
 			}

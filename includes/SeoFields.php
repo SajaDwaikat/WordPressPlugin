@@ -82,7 +82,7 @@ final class SeoFields {
 			return false;
 		}
 
-		$parts = parse_url( $url );
+		$parts = wp_parse_url( $url );
 		if ( ! is_array( $parts ) || empty( $parts['scheme'] ) || empty( $parts['host'] ) ) {
 			return false;
 		}

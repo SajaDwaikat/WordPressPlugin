@@ -48,7 +48,7 @@ require_once SOS_PATH . 'includes/Requirements.php';
  *
  * @return array
  */
-function sos_requirement_problems() {
+function site_owner_seo_requirement_problems() {
 	return \SiteOwnerSEO\Requirements::check( PHP_VERSION, $GLOBALS['wp_version'] );
 }
 
@@ -57,11 +57,11 @@ function sos_requirement_problems() {
  *
  * @return void
  */
-function sos_requirements_notice() {
+function site_owner_seo_requirements_notice() {
 	if ( ! current_user_can( 'activate_plugins' ) ) {
 		return;
 	}
-	$problems = sos_requirement_problems();
+	$problems = site_owner_seo_requirement_problems();
 	if ( isset( $problems['php'] ) ) {
 		printf(
 			'<div class="notice notice-error"><p>%s</p></div>',
@@ -95,8 +95,8 @@ function sos_requirements_notice() {
  *
  * @return void
  */
-function sos_activate() {
-	if ( sos_requirement_problems() ) {
+function site_owner_seo_activate() {
+	if ( site_owner_seo_requirement_problems() ) {
 		deactivate_plugins( plugin_basename( SOS_FILE ) );
 		wp_die(
 			esc_html(
@@ -119,18 +119,18 @@ function sos_activate() {
  *
  * @return void
  */
-function sos_deactivate() {
-	if ( sos_requirement_problems() ) {
+function site_owner_seo_deactivate() {
+	if ( site_owner_seo_requirement_problems() ) {
 		return;
 	}
 	\SiteOwnerSEO\Deactivator::deactivate();
 }
 
-register_activation_hook( __FILE__, 'sos_activate' );
-register_deactivation_hook( __FILE__, 'sos_deactivate' );
+register_activation_hook( __FILE__, 'site_owner_seo_activate' );
+register_deactivation_hook( __FILE__, 'site_owner_seo_deactivate' );
 
-if ( sos_requirement_problems() ) {
-	add_action( 'admin_notices', 'sos_requirements_notice' );
+if ( site_owner_seo_requirement_problems() ) {
+	add_action( 'admin_notices', 'site_owner_seo_requirements_notice' );
 	return;
 }
 

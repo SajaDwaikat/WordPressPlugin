@@ -20,7 +20,7 @@ final class PostTypes {
 	 * Public content types that have an edit screen: pages, posts, and any type the theme or another plugin adds
 	 * (for example a "Services" or "Work" type). Media files are left out.
 	 *
-	 * Developers can change the list with the `sos_post_types` filter.
+	 * Developers can change the list with the `site_owner_seo_post_types` filter.
 	 *
 	 * @return string[]
 	 */
@@ -34,7 +34,7 @@ final class PostTypes {
 		);
 		unset( $types['attachment'] );
 
-		$types = (array) apply_filters( 'sos_post_types', array_values( $types ) );
+		$types = (array) apply_filters( 'site_owner_seo_post_types', array_values( $types ) );
 		return array_values( array_filter( array_map( 'strval', $types ) ) );
 	}
 }

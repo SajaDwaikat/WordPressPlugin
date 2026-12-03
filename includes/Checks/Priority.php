@@ -58,7 +58,8 @@ final class Priority {
 	 * @return int
 	 */
 	public static function weight( string $key ): int {
-		if ( 0 === strpos( $key, 'meta_' ) || 0 === strpos( $key, 'title_' ) ) {
+		// Canonical counts as much as titles and descriptions: Google relies on it to decide which address to index.
+		if ( 0 === strpos( $key, 'meta_' ) || 0 === strpos( $key, 'title_' ) || 0 === strpos( $key, 'canonical_' ) ) {
 			return 30;
 		}
 		return 20;
@@ -68,9 +69,9 @@ final class Priority {
 	 * Ranks the problems and returns the first few.
 	 *
 	 * @param array<int,array{key:string,count:int,post_ids:int[]}> $all        Every problem, from Score::compute().
-	 * @param array<int,int>                                         $importance Page ID => importance (home 3, main menu 2, others 1).
-	 * @param int                                                    $limit      Most items to return.
-	 * @param string                                                 $only       Empty for all, or 'critical' or 'warning'.
+	 * @param array<int,int>                                        $importance Page ID => importance (home 3, main menu 2, others 1).
+	 * @param int                                                   $limit      Most items to return.
+	 * @param string                                                $only       Empty for all, or 'critical' or 'warning'.
 	 * @return array<int,array{key:string,post_id:int,count:int,grouped:bool,severity:string,priority:int}>
 	 */
 	public static function rank( array $all, array $importance, int $limit = 5, string $only = '' ): array {
