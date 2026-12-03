@@ -81,6 +81,17 @@ It is built to work on each site of a network, but it has been tested on single 
 
 No. This version focuses on titles, descriptions, canonical addresses and headings.
 
+== Screenshots ==
+
+1. The dashboard: one score for your site, how Google sees you, and a language chooser.
+2. The top 5 issues to fix first, each with a "Fix this" button and why it matters.
+3. All results by severity, grouped by the pages that need attention.
+4. Language coverage: every page with all its translations in one row.
+5. The SEO Management form with a live search result preview.
+6. The Bulk editor: change the titles and descriptions of many pages in one table.
+7. The Bulk editor in Arabic, showing a page that has no Arabic version yet.
+8. Details for each check, with a link to edit what needs fixing.
+
 == Changelog ==
 
 = 0.3.0 =
