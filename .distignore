@@ -1,0 +1,15 @@
+.git
+.github
+.gitignore
+.distignore
+bin
+tests
+relay
+relay-data
+docs
+CHANGELOG.md
+README.md
+*.zip
+*.log
+.DS_Store
+.wordpress-org
