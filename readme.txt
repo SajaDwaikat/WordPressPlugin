@@ -33,6 +33,13 @@ The SEO Management form lets you pick any page, post or other public content typ
 * Your SEO data is kept if you uninstall the plugin, unless you tick the option to delete it.
 * The heading and image checks open your own pages from your own server, like a visitor would. Nothing is sent to other websites.
 
+== External services ==
+
+The plugin works fully without contacting any outside service. Two features are optional and send requests to Google only after you turn them on:
+
+* Page speed: when you enter a PageSpeed Insights key, the public address of a page is sent to Google's PageSpeed Insights API (https://developers.google.com/speed/docs/insights/v5/about) to measure it. Terms: https://policies.google.com/terms. Privacy: https://policies.google.com/privacy.
+* Google Search Console: when you connect Google, your website asks the Search Console API (https://developers.google.com/webmaster-tools) for read only search data of your own website. If you use "Sign in with Google", the sign in goes through a small relay service run by the plugin author at the address set in the plugin; it passes the token to your website once and keeps nothing. Privacy policy: [WEBSITE]/privacy/. Terms: [WEBSITE]/terms/.
+
 == Installation ==
 
 1. Upload the `site-owner-seo` folder to `/wp-content/plugins/`, or install the zip from Plugins > Add New.
@@ -44,7 +51,7 @@ The SEO Management form lets you pick any page, post or other public content typ
 
 = Does it work with Yoast SEO or Rank Math? =
 
-When another SEO plugin is active (Yoast SEO, Rank Math, All in One SEO, SEOPress, The SEO Framework or SmartCrawl), Site Owner SEO stops printing titles, descriptions and canonical addresses on your live pages, so nothing appears twice, and shows a notice on its own pages. Turn the other plugin off if you want Site Owner SEO to control the live pages. Developers can override this with the `sos_output_enabled` filter.
+When another SEO plugin is active (Yoast SEO, Rank Math, All in One SEO, SEOPress, The SEO Framework or SmartCrawl), Site Owner SEO stops printing titles, descriptions and canonical addresses on your live pages, so nothing appears twice, and shows a notice on its own pages. Turn the other plugin off if you want Site Owner SEO to control the live pages. Developers can override this with the `site_owner_seo_output_enabled` filter.
 
 = Why does the dashboard say some pages could not be read? =
 
@@ -53,6 +60,22 @@ The heading and image checks open each page from your server, a few per visit, a
 = Where is the H1 heading set? =
 
 By your theme or your page content, not by this plugin. The dashboard tells you which pages need a fix.
+
+= Why do I need a Google key for page speed? =
+
+Page speed comes from Google PageSpeed Insights, and Google expects a free key for it. Create one in Google Cloud (enable "PageSpeed Insights API", then create an API key) and paste it in Site Owner SEO > Settings. Your other results work without it. Your website must be public: Google cannot reach a website on your own computer.
+
+= Can it show how Google sees my website? =
+
+Yes. Connect Google Search Console in Settings by signing in with Google, or with a service account under Advanced (both read only) and the dashboard shows how many of your pages appear in Google, clicks, impressions and the searches that bring people. Your website must be public.
+
+= Does it work on multilingual sites? =
+
+Yes. It works with Polylang, WPML and themes that have their own language system. The dashboard lets you view results for all languages or one, and the Bulk editor edits titles and descriptions for one language at a time.
+
+= Does it work on WordPress Multisite? =
+
+It is built to work on each site of a network, but it has been tested on single sites only. If you use it on a network and see a problem, please report it in the support forum.
 
 = Does it add an XML sitemap or structured data? =
 

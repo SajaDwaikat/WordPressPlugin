@@ -1,4 +1,6 @@
 <?php
+if ( ! function_exists( 'wp_parse_url' ) ) { function wp_parse_url( $u, $c = -1 ) { return parse_url( $u, $c ); } }
+if ( ! function_exists( 'wp_strip_all_tags' ) ) { function wp_strip_all_tags( $t ) { return trim( strip_tags( (string) $t ) ); } }
 /**
  * Unit test for NoindexCheck. No WordPress needed.
  * Run: php tests/noindex-check-test.php

@@ -1,4 +1,6 @@
 <?php
+if ( ! function_exists( 'wp_parse_url' ) ) { function wp_parse_url( $u, $c = -1 ) { return parse_url( $u, $c ); } }
+if ( ! function_exists( 'wp_strip_all_tags' ) ) { function wp_strip_all_tags( $t ) { return trim( strip_tags( (string) $t ) ); } }
 /**
  * Unit test for Multilingual, with stand-ins for Polylang and WPML. Run: php tests/multilingual-test.php
  * (WPML case is run in a second process: php tests/multilingual-test.php wpml)
@@ -17,6 +19,12 @@ if ( 'polylang' === $mode ) {
 	function pll_default_language( $f = 'slug' ) { return 'en'; }
 	function pll_get_post( $id, $lang ) { $map = array( 1 => array( 'ar' => 2 ), 2 => array( 'en' => 1 ) ); return $map[ $id ][ $lang ] ?? 0; }
 	function pll_home_url( $l ) { return 'en' === $l ? 'https://example.com/' : 'https://example.com/' . $l . '/'; }
+} elseif ( 'custom' === $mode ) {
+	$GLOBALS['filters']['site_owner_seo_site_languages'] = function () { return array( 'en' => 'English', 'ar' => 'العربية' ); };
+	$GLOBALS['filters']['site_owner_seo_default_language'] = function () { return 'en'; };
+	$GLOBALS['filters']['site_owner_seo_post_language'] = function ( $v, $id ) { return 1 === $id ? 'en' : 'ar'; };
+	$GLOBALS['filters']['site_owner_seo_post_translation'] = function ( $v, $id, $lang ) { return 1 === $id && 'ar' === $lang ? 2 : 0; };
+	$GLOBALS['filters']['site_owner_seo_language_home'] = function ( $v, $lang ) { return 'ar' === $lang ? 'https://example.com/ar/' : 'https://example.com/'; };
 } else {
 	$GLOBALS['filters']['wpml_active_languages'] = function () { return array( 'en' => array( 'native_name' => 'English' ), 'ar' => array( 'native_name' => 'العربية' ) ); };
 	$GLOBALS['filters']['wpml_default_language'] = function () { return 'ar'; };
@@ -33,7 +41,7 @@ check( 'system detected', $mode === M::system() );
 $l = M::languages();
 check( 'languages with own names', isset( $l['ar'] ) && 'العربية' === $l['ar'] && count( $l ) === ( 'polylang' === $mode ? 3 : 2 ) );
 check( 'active with 2+ languages', M::active() );
-check( 'default language', ( 'polylang' === $mode ? 'en' : 'ar' ) === M::default_language() );
+check( 'default language', ( in_array( $mode, array( 'polylang', 'custom' ), true ) ? 'en' : 'ar' ) === M::default_language() );
 check( 'page language', 'en' === M::post_language( 1 ) );
 check( 'translation found', 2 === M::translation( 1, 'ar' ) );
 check( 'translation of itself', 1 === M::translation( 1, 'en' ) );
