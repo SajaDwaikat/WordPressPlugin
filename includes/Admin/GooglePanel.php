@@ -178,6 +178,19 @@ final class GooglePanel {
 					<li><a href="<?php echo esc_url( (string) get_edit_post_link( (int) $id, 'raw' ) ); ?>"><?php echo esc_html( get_the_title( (int) $id ) ); ?></a></li>
 				<?php endforeach; ?>
 			</ul>
+			<?php if ( count( (array) $report['not_shown'] ) > 10 ) : ?>
+				<p class="sos-muted sos-tight">
+					<?php
+					echo esc_html(
+						sprintf(
+							/* translators: %s: number of pages not listed above. */
+							__( 'and %s more pages that did not appear.', 'site-owner-seo' ),
+							number_format_i18n( count( (array) $report['not_shown'] ) - 10 )
+						)
+					);
+					?>
+				</p>
+			<?php endif; ?>
 		<?php endif; ?>
 
 		<?php if ( ! empty( $report['queries'] ) ) : ?>

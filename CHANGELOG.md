@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.0 (2026-12-10)
+- First stable release. Includes everything from 0.3.0.
+- New: page speed is measured for the home page of each language (the card follows the chosen language). With all languages shown there is no single page to measure, so the card is hidden and the score says "Score excludes page speed".
+- Improved: the saved PageSpeed result is read safely when its value is not a number, and the speed card stops reloading the page after two automatic reloads in a minute.
+- Improved: "Pages that did not appear in Google" lists ten pages and says how many more there are (translated to Arabic).
+- Changed: the relay and the readme now state that the relay holds the refresh token for up to five minutes until the website collects it, then deletes it.
+- Google: the app's branding is verified and the app is published, so any site owner can sign in without the unverified app warning.
+
 ## 0.3.0 (2026-11-30)
 - New: "Sign in with Google" for Search Console. The owner signs in with a Google account and the website keeps only an encrypted, read only refresh token; the app secret stays on a small relay service (`relay/`, not part of the plugin zip). The button appears when a relay address is set (`SOS_GOOGLE_RELAY` or the `site_owner_seo_google_relay` filter). The service account option moved under "Advanced". Disconnecting also asks Google to cancel the token.
 - New: "How Google sees you" card on the dashboard (pages shown in Google, clicks, impressions, average position, pages that did not appear, top searches) from Google Search Console, kept separate from the score. Settings has a new Google Search Console section: paste the file of a service account (read only). The private key is stored encrypted and never shown again, and is removed on disconnect and on uninstall. No Google library is used.

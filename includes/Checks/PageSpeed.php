@@ -9,6 +9,7 @@ declare( strict_types=1 );
 
 namespace SiteOwnerSEO\Checks;
 
+use SiteOwnerSEO\Multilingual;
 use SiteOwnerSEO\Settings;
 
 defined( 'ABSPATH' ) || exit;
@@ -26,11 +27,15 @@ final class PageSpeed {
 	public const TIMEOUT = 25;
 
 	/**
-	 * The page that is measured.
+	 * The page that is measured: the home page, or the home page of one language on a site with several.
 	 *
+	 * @param string $lang Language code, or an empty string for the main home page.
 	 * @return string
 	 */
-	public static function url(): string {
+	public static function url( string $lang = '' ): string {
+		if ( '' !== $lang && Multilingual::active() && isset( Multilingual::languages()[ $lang ] ) ) {
+			return Multilingual::home_url( $lang );
+		}
 		return home_url( '/' );
 	}
 
@@ -122,21 +127,25 @@ final class PageSpeed {
 	 * Name of the saved answer. It changes when the website address or the key changes.
 	 *
 	 * @param string $strategy mobile or desktop.
+	 * @param string $lang     Language code, or an empty string.
 	 * @return string
 	 */
-	private static function cache_key( string $strategy ): string {
-		return 'sos_speed_' . md5( self::url() . self::strategy( $strategy ) . (string) Settings::get( 'psi_key', '' ) );
+	private static function cache_key( string $strategy, string $lang = '' ): string {
+		return 'sos_speed_' . md5( self::url( $lang ) . self::strategy( $strategy ) . (string) Settings::get( 'psi_key', '' ) );
 	}
 
 	/**
 	 * The saved score, or null when there is none.
 	 *
 	 * @param string $strategy mobile or desktop.
+	 * @param string $lang     Language code, or an empty string.
 	 * @return int|null
 	 */
-	public static function cached( string $strategy ): ?int {
-		$kept = get_transient( self::cache_key( $strategy ) );
-		return is_int( $kept ) ? $kept : null;
+	public static function cached( string $strategy, string $lang = '' ): ?int {
+		$kept = get_transient( self::cache_key( $strategy, $lang ) );
+		// Some hosts hand back numbers saved in the cache as text ("87"), so accept those too. Without this the
+		// card thinks nothing is saved and asks Google again on every visit.
+		return is_numeric( $kept ) ? max( 0, min( 100, (int) $kept ) ) : null;
 	}
 
 	/**
@@ -144,12 +153,14 @@ final class PageSpeed {
 	 *
 	 * @param string $strategy mobile or desktop.
 	 * @param bool   $force    Ask again even when there is a saved score.
+	 * @param string $lang     Language code, or an empty string for the main home page.
 	 * @return array{score:?int,error:string} Error is empty, or one of: quota, key, network.
 	 */
-	public static function fetch( string $strategy, bool $force = false ): array {
+	public static function fetch( string $strategy, bool $force = false, string $lang = '' ): array {
 		$strategy = self::strategy( $strategy );
+		$page     = self::url( $lang );
 		if ( ! $force ) {
-			$kept = self::cached( $strategy );
+			$kept = self::cached( $strategy, $lang );
 			if ( null !== $kept ) {
 				return array(
 					'score' => $kept,
@@ -158,7 +169,7 @@ final class PageSpeed {
 			}
 		}
 
-		if ( ! self::is_public( self::url() ) ) {
+		if ( ! self::is_public( $page ) ) {
 			return array(
 				'score' => null,
 				'error' => 'local',
@@ -166,7 +177,7 @@ final class PageSpeed {
 		}
 
 		$args = array(
-			'url'      => self::url(),
+			'url'      => $page,
 			'strategy' => $strategy,
 			'category' => 'performance',
 		);
@@ -215,7 +226,7 @@ final class PageSpeed {
 			);
 		}
 
-		set_transient( self::cache_key( $strategy ), $score, self::CACHE_SECONDS );
+		set_transient( self::cache_key( $strategy, $lang ), $score, self::CACHE_SECONDS );
 		update_option( 'sos_speed_time', time(), false );
 		return array(
 			'score' => $score,

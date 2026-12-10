@@ -21,6 +21,9 @@
 		body.append( 'action', data.action );
 		body.append( 'nonce', data.nonce );
 		body.append( 'strategy', strategy );
+		if ( data.lang ) {
+			body.append( 'lang', data.lang );
+		}
 		if ( force ) {
 			body.append( 'force', '1' );
 		}
@@ -66,9 +69,27 @@
 			} );
 		} );
 		chain.then( function () {
-			if ( ! failed ) {
-				window.location.reload();
+			if ( failed ) {
+				return;
 			}
+			// Reload to show the saved scores, but never more than twice in a minute. If the scores are not
+			// being saved, a reload loop would ask Google again and again and use up the daily limit.
+			var now = Date.now();
+			var recent = [];
+			try {
+				recent = JSON.parse( window.sessionStorage.getItem( 'sosSpeedReloads' ) || '[]' ).filter( function ( t ) {
+					return now - t < 60000;
+				} );
+				if ( recent.length >= 2 ) {
+					showError( 'network' );
+					return;
+				}
+				recent.push( now );
+				window.sessionStorage.setItem( 'sosSpeedReloads', JSON.stringify( recent ) );
+			} catch ( e ) {
+				// Storage is not available: reload once and let the saved scores show.
+			}
+			window.location.reload();
 		} ).catch( function () {
 			showError( 'network' );
 		} );

@@ -2,7 +2,7 @@
 
 WordPress plugin for site owners: SEO Insights Dashboard, SEO Management Form, Bulk editor and Google Search Console insights.
 
-- Version: 0.3.0
+- Version: 1.0.0
 - Target release v1.0: March 15, 2027
 - Default language: English. Bundled translation: Arabic.
 - Requires WordPress 6.8+ and PHP 8.3+. Tested on WordPress 6.8, 6.9, 7.0 and 7.1.

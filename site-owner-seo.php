@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Site Owner SEO
  * Description:       A simple SEO health check and editor for site owners: see your score, fix the five most important problems, and apply changes to your live pages.
- * Version:           0.3.0
+ * Version:           1.0.0
  * Requires at least: 6.8
  * Requires PHP:      8.3
  * Author:            Saja Mohammad
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SOS_VERSION', '0.3.0' );
+define( 'SOS_VERSION', '1.0.0' );
 define( 'SOS_FILE', __FILE__ );
 define( 'SOS_PATH', plugin_dir_path( __FILE__ ) );
 define( 'SOS_URL', plugin_dir_url( __FILE__ ) );

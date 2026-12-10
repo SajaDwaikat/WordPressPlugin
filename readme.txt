@@ -4,7 +4,7 @@ Tags: seo, meta description, canonical, page title, arabic
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.3
-Stable tag: 0.3.0
+Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -38,7 +38,7 @@ The SEO Management form lets you pick any page, post or other public content typ
 The plugin works fully without contacting any outside service. Two features are optional and send requests to Google only after you turn them on:
 
 * Page speed: when you enter a PageSpeed Insights key, the public address of a page is sent to Google's PageSpeed Insights API (https://developers.google.com/speed/docs/insights/v5/about) to measure it. Terms: https://policies.google.com/terms. Privacy: https://policies.google.com/privacy.
-* Google Search Console: when you connect Google, your website asks the Search Console API (https://developers.google.com/webmaster-tools) for read only search data of your own website. If you use "Sign in with Google", the sign in goes through a small relay service run by the plugin author at the address set in the plugin; it passes the token to your website once and keeps nothing. Privacy policy: [WEBSITE]/privacy/. Terms: [WEBSITE]/terms/.
+* Google Search Console: when you connect Google, your website asks the Search Console API (https://developers.google.com/webmaster-tools) for read only search data of your own website. If you use "Sign in with Google", the sign in goes through a small relay service run by the plugin author at the address set in the plugin; it holds the token for up to five minutes until your website collects it, then deletes it, and keeps no search data. Privacy policy: https://sajamohammad.site/privacy-policy/. Terms: https://sajamohammad.site/terms/.
 
 == Installation ==
 
@@ -94,6 +94,15 @@ No. This version focuses on titles, descriptions, canonical addresses and headin
 
 == Changelog ==
 
+= 1.0.0 =
+* New: "Sign in with Google" for Search Console (read only). The sign in goes through the plugin author's relay service, which keeps nothing permanent.
+* New: "How Google sees you" on the dashboard: pages shown in Google, clicks, impressions, average position and pages that did not appear.
+* New: Bulk editor, language coverage table and a language chooser for Polylang, WPML and themes with their own language system.
+* New: a score that weighs the home page and menu pages more, and includes page speed when it is available.
+* New: page speed is measured for the home page of each language; with all languages shown the card is hidden and the score says it excludes page speed.
+* Improved: the page speed card never reloads the page more than twice in a minute, so a failing test cannot use up your Google quota.
+* Improved: the list of pages that did not appear in Google shows ten and counts the rest.
+
 = 0.3.0 =
 * New: H1 check with a "Check again now" button.
 * New: Arabic translation.
@@ -107,6 +116,9 @@ No. This version focuses on titles, descriptions, canonical addresses and headin
 * SEO score with the top 5 issues, meta description, title and canonical checks, and saved values printed on live pages for every public content type.
 
 == Upgrade Notice ==
+
+= 1.0.0 =
+First stable release: Sign in with Google, Search Console insights, Bulk editor and multilingual support.
 
 = 0.3.0 =
 Adds the H1 check and the Arabic translation.

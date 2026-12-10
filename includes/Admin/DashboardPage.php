@@ -63,9 +63,11 @@ final class DashboardPage {
 		$h1        = H1Check::from_scan( $scan );
 		$alt       = ImageAltCheck::from_scan( $scan );
 		$noindex   = NoindexCheck::from_scan( $scan );
+		// With every language shown there is no single page to measure, so speed stays out.
+		$all_langs = $multi && Multilingual::ALL === $lang;
 		$speed     = array(
-			'mobile'  => PageSpeed::cached( 'mobile' ),
-			'desktop' => PageSpeed::cached( 'desktop' ),
+			'mobile'  => $all_langs ? null : PageSpeed::cached( 'mobile', $multi ? $lang : '' ),
+			'desktop' => $all_langs ? null : PageSpeed::cached( 'desktop', $multi ? $lang : '' ),
 		);
 		$has_speed = null !== $speed['mobile'] || null !== $speed['desktop'];
 		$summary   = Score::compute( $meta, $titles, $canonical, $h1, $alt, $noindex, self::importance(), PageIndex::ids(), $has_speed ? $speed : null );
@@ -981,7 +983,7 @@ final class DashboardPage {
 				<p class="sos-muted"><?php esc_html_e( 'The score is the share of checks your pages pass: a good description, a good title, a sound canonical address, a single H1 heading, a description for every image, and being open to search engines, on every published page.', 'site-owner-seo' ); ?></p>
 			</section>
 
-			<?php $this->render_speed_card(); ?>
+			<?php $this->render_speed_card( $lang ); ?>
 		</div>
 
 		<?php GooglePanel::render(); ?>
@@ -1303,12 +1305,16 @@ final class DashboardPage {
 	 * The page speed card: shows the saved scores, or asks Google in the background and fills them in.
 	 * The score for phones and for computers each get a band with an icon and a word.
 	 *
+	 * @param string $lang Language code, or an empty string. With the all-languages value the main home page is measured.
 	 * @return void
 	 */
-	private function render_speed_card(): void {
+	private function render_speed_card( string $lang = '' ): void {
+		if ( Multilingual::active() && Multilingual::ALL === $lang ) {
+			return;
+		}
 		$tiles   = array(
-			'mobile'  => array( __( 'On phones', 'site-owner-seo' ), PageSpeed::cached( 'mobile' ) ),
-			'desktop' => array( __( 'On computers', 'site-owner-seo' ), PageSpeed::cached( 'desktop' ) ),
+			'mobile'  => array( __( 'On phones', 'site-owner-seo' ), PageSpeed::cached( 'mobile', $lang ) ),
+			'desktop' => array( __( 'On computers', 'site-owner-seo' ), PageSpeed::cached( 'desktop', $lang ) ),
 		);
 		$pending = array();
 		foreach ( $tiles as $strategy => $tile ) {
@@ -1330,11 +1336,12 @@ final class DashboardPage {
 				data-pending="<?php echo esc_attr( implode( ',', $pending ) ); ?>"
 				data-url="<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>"
 				data-action="<?php echo esc_attr( SpeedAjax::ACTION ); ?>"
+				data-lang="<?php echo esc_attr( $lang ); ?>"
 				data-nonce="<?php echo esc_attr( wp_create_nonce( SpeedAjax::ACTION ) ); ?>"
 			<?php endif; ?>
 		>
 			<h2 id="sos-speed-h"><?php esc_html_e( 'Page speed', 'site-owner-seo' ); ?></h2>
-			<p class="sos-muted sos-tight"><?php esc_html_e( 'How fast your home page opens, from Google PageSpeed:', 'site-owner-seo' ); ?> <bdi dir="ltr" class="sos-mono"><?php echo esc_html( PageSpeed::url() ); ?></bdi></p>
+			<p class="sos-muted sos-tight"><?php esc_html_e( 'How fast your home page opens, from Google PageSpeed:', 'site-owner-seo' ); ?> <bdi dir="ltr" class="sos-mono"><?php echo esc_html( PageSpeed::url( $lang ) ); ?></bdi></p>
 			<div class="sos-tiles">
 				<?php foreach ( $tiles as $strategy => $tile ) : ?>
 					<div class="sos-tile">

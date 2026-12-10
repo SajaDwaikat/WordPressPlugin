@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Site Owner SEO 0.3.0\n"
+"Project-Id-Version: Site Owner SEO 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/site-owner-seo\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1881,4 +1881,9 @@ msgstr ""
 msgid ""
 "A simple SEO health check and editor for site owners: see your score, fix "
 "the five most important problems, and apply changes to your live pages."
+msgstr ""
+
+#. translators: %s: number of pages not listed above.
+#: includes/Admin/GooglePanel.php:185
+msgid "and %s more pages that did not appear."
 msgstr ""

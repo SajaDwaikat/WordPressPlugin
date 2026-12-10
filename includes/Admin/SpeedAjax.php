@@ -46,7 +46,8 @@ final class SpeedAjax {
 
 		$strategy = PageSpeed::strategy( isset( $_POST['strategy'] ) ? sanitize_key( wp_unslash( (string) $_POST['strategy'] ) ) : '' );
 		$force    = ! empty( $_POST['force'] );
-		$result   = PageSpeed::fetch( $strategy, $force );
+		$lang     = isset( $_POST['lang'] ) ? sanitize_key( wp_unslash( (string) $_POST['lang'] ) ) : '';
+		$result   = PageSpeed::fetch( $strategy, $force, $lang );
 
 		if ( null === $result['score'] ) {
 			wp_send_json_error( array( 'reason' => $result['error'] ) );
