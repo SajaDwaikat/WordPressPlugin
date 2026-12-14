@@ -81,6 +81,10 @@ Page speed comes from Google PageSpeed Insights, and Google expects a free key f
 
 Yes. Connect Google Search Console in Settings by signing in with Google, or with a service account under Advanced (both read only) and the dashboard shows how many of your pages appear in Google, clicks, impressions and the searches that bring people. Your website must be public.
 
+= What do I need for "How Google sees you"? =
+
+A Google account that has your website in Google Search Console, with the website verified. If your website is not there yet, add and verify it at https://search.google.com/search-console, then sign in with that same Google account. If the website is not found in the account you sign in with, the dashboard says so and changes nothing in your Google account. A new website can show zeros for a few days until Google has collected data.
+
 = Does it work on multilingual sites? =
 
 Yes. It works with Polylang, WPML and themes that have their own language system. The dashboard lets you view results for all languages or one, and the Bulk editor edits titles and descriptions for one language at a time.
