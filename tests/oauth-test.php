@@ -42,7 +42,7 @@ function check( string $name, bool $ok ): void {
 }
 
 // Relay address.
-check( 'relay empty by default', '' === OAuthFlow::relay() );
+check( 'relay is the author relay by default', 'https://sajamohammad.site/seo-relay' === OAuthFlow::relay() );
 $GLOBALS['filter'] = 'https://relay.example.com/';
 check( 'relay https trimmed', 'https://relay.example.com' === OAuthFlow::relay() );
 $GLOBALS['filter'] = 'http://relay.example.com';
@@ -53,6 +53,8 @@ $GLOBALS['filter'] = 'http://localhost.evil.com';
 check( 'relay refuses lookalike localhost', '' === OAuthFlow::relay() );
 $GLOBALS['filter'] = 'javascript:alert(1)';
 check( 'relay refuses other schemes', '' === OAuthFlow::relay() );
+$GLOBALS['filter'] = '';
+check( 'filter can turn sign in off', '' === OAuthFlow::relay() );
 $GLOBALS['filter'] = null;
 
 // State.

@@ -16,9 +16,9 @@ refresh token passes through once, to the website that asked for it, and is not 
 2. Put this folder on any PHP 7.4+ host with HTTPS and the curl extension.
 3. Copy `config.sample.php` to `config.php` and fill in `client_id`, `client_secret`, `public_url` and a `storage`
    folder outside the web root that PHP can write to.
-4. Ship the plugin with `define( 'SOS_GOOGLE_RELAY', 'https://<your relay>' );` (or use the
-   `site_owner_seo_google_relay` filter). Without it the plugin hides the sign in button and shows the
-   service account option only.
+4. The plugin uses `OAuthFlow::DEFAULT_RELAY` (the author's relay). To use your own, define
+   `SOS_GOOGLE_RELAY` or use the `site_owner_seo_google_relay` filter. If the filter returns an empty string the
+   plugin hides the sign in button and shows the service account option only.
 
 ## Endpoints
 

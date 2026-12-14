@@ -33,7 +33,7 @@ Changes are listed in [CHANGELOG.md](CHANGELOG.md). The WordPress.org descriptio
 
 Search Console data is read through the REST API with `wp_remote_request`; no Google library is used. Two ways to connect:
 
-1. **Sign in with Google** (needs the relay address in `SOS_GOOGLE_RELAY` or the `site_owner_seo_google_relay` filter).
+1. **Sign in with Google** (uses the author's relay at `https://sajamohammad.site/seo-relay` by default; override it with `SOS_GOOGLE_RELAY` or the `site_owner_seo_google_relay` filter).
 2. **Service account** (under Advanced in Settings).
 
 Both are read only. Keys and tokens are stored encrypted and removed on disconnect and on uninstall.

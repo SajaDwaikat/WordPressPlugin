@@ -20,13 +20,18 @@ defined( 'ABSPATH' ) || exit;
 final class OAuthFlow {
 
 	/**
-	 * The relay address, or an empty string when sign in is not set up. Set it with the SOS_GOOGLE_RELAY constant
-	 * or the site_owner_seo_google_relay filter.
+	 * The plugin author's relay, used when the website does not set its own address.
+	 */
+	const DEFAULT_RELAY = 'https://sajamohammad.site/seo-relay';
+
+	/**
+	 * The relay address. It is the plugin author's relay unless the website sets its own with the SOS_GOOGLE_RELAY
+	 * constant or the site_owner_seo_google_relay filter (return an empty string to turn sign in off).
 	 *
 	 * @return string Address without a trailing slash, always https.
 	 */
 	public static function relay(): string {
-		$url = defined( 'SOS_GOOGLE_RELAY' ) ? (string) SOS_GOOGLE_RELAY : '';
+		$url = defined( 'SOS_GOOGLE_RELAY' ) ? (string) SOS_GOOGLE_RELAY : self::DEFAULT_RELAY;
 		$url = (string) apply_filters( 'site_owner_seo_google_relay', $url );
 		$url = rtrim( trim( $url ), '/' );
 		return 0 === strpos( $url, 'https://' ) || self::is_local_test( $url ) ? $url : '';
