@@ -1,6 +1,6 @@
 === Site Owner SEO ===
 Contributors: sajadwaikat
-Tags: seo, meta description, canonical, page title, arabic
+Tags: seo, multilingual, meta description, canonical, arabic
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.3
@@ -8,11 +8,23 @@ Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-See your SEO score, fix the top 5 problems, and edit each page's title, description and canonical address. English and Arabic.
+Your SEO score and top fixes for every language of your site, with per-language titles, descriptions and canonicals. English and Arabic.
 
 == Description ==
 
 Site Owner SEO is made for people who own a website but are not SEO specialists. It checks your published pages, gives you one score from 0 to 100, and tells you which problems to fix first.
+
+**Why it is different**
+
+Most SEO plugins treat a second language as an afterthought. Site Owner SEO keeps the SEO fields of each language separate, shows which pages are missing a translation, and works with Polylang, WPML and themes that have their own built-in languages, so no translation plugin is needed. The plugin itself comes in English and Arabic (right-to-left supported), every feature is free, and there is nothing to upgrade to.
+
+**Main features**
+
+* One score from 0 to 100, the top 5 problems with a "Fix this" button and a plain explanation of why each one matters.
+* A separate score and page speed result for each language of your site.
+* Language coverage: every page with all its translations in one table, so you can see what has no version in a language.
+* SEO Management form with a live search result preview, and a Bulk editor to change the titles and descriptions of many pages in one table.
+* "How Google sees you": pages shown in Google, clicks, impressions and average position, read from your own Google Search Console with one Sign in with Google (read only).
 
 **What it checks**
 
@@ -28,7 +40,7 @@ The SEO Management form lets you pick any page, post or other public content typ
 
 **Good to know**
 
-* Works in English and Arabic (right-to-left supported).
+* The plugin is available in English and Arabic (right-to-left supported); your site can use any languages your theme or translation plugin provides.
 * Editors can use the form only for pages they are already allowed to edit. You can turn this off in Settings.
 * Your SEO data is kept if you uninstall the plugin, unless you tick the option to delete it.
 * The heading and image checks open your own pages from your own server, like a visitor would. Nothing is sent to other websites.
@@ -38,7 +50,7 @@ The SEO Management form lets you pick any page, post or other public content typ
 The plugin works fully without contacting any outside service. Two features are optional and send requests to Google only after you turn them on:
 
 * Page speed: when you enter a PageSpeed Insights key, the public address of a page is sent to Google's PageSpeed Insights API (https://developers.google.com/speed/docs/insights/v5/about) to measure it. Terms: https://policies.google.com/terms. Privacy: https://policies.google.com/privacy.
-* Google Search Console: when you connect Google, your website asks the Search Console API (https://developers.google.com/webmaster-tools) for read only search data of your own website. If you use "Sign in with Google", the sign in goes through a small relay service run by the plugin author at the address set in the plugin; it holds the token for up to five minutes until your website collects it, then deletes it, and keeps no search data. Privacy policy: https://sajamohammad.site/privacy-policy/. Terms: https://sajamohammad.site/terms/.
+* Google Search Console: when you connect Google, your website asks the Search Console API (https://developers.google.com/webmaster-tools) for read only search data of your own website. If you use "Sign in with Google", the sign in goes through a small relay service run by the plugin author ; it holds the token for up to five minutes until your website collects it, then deletes it, and keeps no search data. The relay is at https://sajamohammad.site/seo-relay and a website can use its own with the `SOS_GOOGLE_RELAY` constant. Privacy policy: https://sajamohammad.site/privacy-policy/. Terms: https://sajamohammad.site/terms/.
 
 == Installation ==
 
